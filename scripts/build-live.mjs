@@ -44,6 +44,17 @@ html=html.replace("'Extracted regions'","'Recorded extracted regions'");
 html=html.replace("'Moria ready'","'Recorded samples'");
 html=html.replace('id="analysis-target" type="text"','id="analysis-target" type="text" readonly');
 for(const [format,extension] of [['json','json'],['md','md'],['sbom','sbom.json']])html=html.replace(`<a :href="exportURL('${format}')">`,`<a :href="exportURL('${format}')" :download="'defile-demo-'+selectedId+'.${extension}'">`);
+// Live-only page frame. Keep the shared application components and bindings intact.
+function frame(marker, replacement) {
+  if (html.split(marker).length !== 2) throw new Error('Unexpected Live shell markup: '+marker);
+  html=html.replace(marker,()=>replacement);
+}
+frame('<header aria-label="Application">','<div class="live-frame"><header aria-label="Application">');
+frame('</main>','</main></div>');
+frame('<nav class="segnav" aria-label="Workspace tools">','<nav class="segnav" aria-label="Workspace tools"><span class="rail-caption">Workspace</span>');
+frame('<div class="scanctx" x-show="selJob">','<div class="scanctx" x-show="selJob"><span class="live-path">Workspace <span aria-hidden="true">/</span></span>');
+frame('<div class="sample-intro" x-show="isDemo"><h2>Explore DEFILE</h2>', '<details class="sample-intro" x-show="isDemo"><summary>Explore DEFILE</summary>');
+frame('no live execution</span></div>', 'no live execution</span></details>');
 fs.writeFileSync(path.join(out,'index.html'),html);
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
 fs.writeFileSync(path.join(out,'404.html'),html);
