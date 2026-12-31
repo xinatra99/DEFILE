@@ -70,6 +70,25 @@ each documentation edit. The eight Python skips cover six cross-compiler cases,
 live Ghidra and a populated external CVE database. CUDA/GPU execution, native macOS,
 remote AI providers and exhaustive firmware-format coverage remain unverified.
 
+## Expanded Live library — 2026-12-31
+
+Twelve additional scenarios were compiled and recorded with the existing engine.
+Their real ELF variants cover x86-64, ARMv7, Thumb-2, AArch64 and MIPS32 LE/BE;
+MIPS probes use Clang/LLD shared objects. This adds recorded architecture evidence
+without claiming that all separate cross-compiler regression fixtures or native
+platforms were exercised.
+
+Live now exposes 15 analysis reports and 17 sample/workflow entries, family and
+architecture filters, four baseline/hardened pairs and scenario investigation guides.
+Its curated catalogue contains 18 distinct public CVEs across eight components.
+Reference-only entries are excluded from engine correlation; actual synthetic-banner
+matches retain their applicability limits. See [sample provenance](demo/README.md).
+
+The expanded frontend/data suite has **35 passing tests**, including export identity,
+recorded architecture metadata, correlation boundaries, composed filters, clean
+navigation, comparison and edition isolation. This documentation update does not
+claim a new run of the Full Python or Go suites above.
+
 ## Development checks
 
 From the DEFILE directory, using the documented toolchains:

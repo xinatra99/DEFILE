@@ -1,0 +1,2680 @@
+{
+  "target": "samples/sample-vista-applicability",
+  "binaries": [
+    {
+      "path": "samples/sample-vista-applicability/bin/busybox",
+      "sha256": "b3612a75312760883a64053cbd104b00139328afff4fc10d4d45a111f24c3715",
+      "md5": "95d39a0a372a39a0ae3a32987f60a3da",
+      "format": "elf",
+      "arch": "x86_64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "partial",
+        "pie": false,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "getenv",
+        "getenv@GLIBC_2.2.5",
+        "printf",
+        "printf@GLIBC_2.2.5",
+        "puts",
+        "puts@GLIBC_2.2.5",
+        "strcpy",
+        "strcpy@GLIBC_2.2.5"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_dl_relocate_static_pie",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 4198400,
+          "size": 27,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "575ddedc6cc30841"
+        },
+        {
+          "name": "sub_401070",
+          "address": 4198512,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_401080",
+          "address": 4198528,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_401090",
+          "address": 4198544,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_4010a0",
+          "address": 4198560,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "_start",
+          "address": 4198576,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2a2be31c48fcf9d3"
+        },
+        {
+          "name": "_dl_relocate_static_pie",
+          "address": 4198624,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "ee5e3d605da4b252"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 4198640,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e746a2891e6e8edf"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 4198688,
+          "size": 64,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "de2e0122e6781ff1"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 4198752,
+          "size": 48,
+          "calls": [
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "f7fb6d68bdf8ba6a"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 4198800,
+          "size": 6,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5d01be73cec95531"
+        },
+        {
+          "name": "copy_profile",
+          "address": 4198806,
+          "size": 59,
+          "calls": [
+            "strcpy",
+            "puts"
+          ],
+          "callees_imported": [
+            "strcpy",
+            "puts"
+          ],
+          "fingerprint": "8c180e1ddf2446c4"
+        },
+        {
+          "name": "format_event",
+          "address": 4198865,
+          "size": 36,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "104382cfd2491830"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 4198901,
+          "size": 43,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "f3851d33591ef5e1"
+        },
+        {
+          "name": "review_request_path",
+          "address": 4198944,
+          "size": 55,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "68bd67991cda5fd0"
+        },
+        {
+          "name": "main",
+          "address": 4198999,
+          "size": 45,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "e9afac3df947e965"
+        }
+      ],
+      "strings": [
+        "Kx/lib64/ld-linux-x86-64.so.2",
+        "strcpy",
+        "puts",
+        "__libc_start_main",
+        "getenv",
+        "printf",
+        "libc.so.6",
+        "GLIBC_2.34",
+        "GLIBC_2.2.5",
+        "__gmon_start__",
+        "PTE1",
+        "H=0@@",
+        "BusyBox v1.38.0 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "echo",
+        "printf",
+        "httpd",
+        "wget",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "9*3$\"",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "crt1.o",
+        "__abi_tag",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "getenv@GLIBC_2.2.5",
+        "__libc_start_main@GLIBC_2.34",
+        "strcpy@GLIBC_2.2.5",
+        "puts@GLIBC_2.2.5",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "component_banner",
+        "printf@GLIBC_2.2.5",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "_dl_relocate_static_pie",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".plt.sec",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.gnu.property",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".got.plt",
+        ".data",
+        ".bss",
+        ".comment"
+      ],
+      "warnings": [
+        "cve-bin-tool unavailable or disabled (required dependency; pip install cve-bin-tool) \u2014 CVE coverage limited to the small built-in banner DB"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "sha256": "d8131334cf9a24d0ef3f13ad377f880057aa28cd704ffcd7ad60b5342c7768e7",
+      "md5": "8c8551726c0865af833f753bf4ac36e4",
+      "format": "elf",
+      "arch": "x86_64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "partial",
+        "pie": false,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "getenv",
+        "getenv@GLIBC_2.2.5",
+        "printf",
+        "printf@GLIBC_2.2.5",
+        "puts",
+        "puts@GLIBC_2.2.5",
+        "strcpy",
+        "strcpy@GLIBC_2.2.5"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_dl_relocate_static_pie",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 4198400,
+          "size": 27,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "575ddedc6cc30841"
+        },
+        {
+          "name": "sub_401070",
+          "address": 4198512,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_401080",
+          "address": 4198528,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_401090",
+          "address": 4198544,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_4010a0",
+          "address": 4198560,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "_start",
+          "address": 4198576,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2a2be31c48fcf9d3"
+        },
+        {
+          "name": "_dl_relocate_static_pie",
+          "address": 4198624,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "ee5e3d605da4b252"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 4198640,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e746a2891e6e8edf"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 4198688,
+          "size": 64,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "de2e0122e6781ff1"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 4198752,
+          "size": 48,
+          "calls": [
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "f7fb6d68bdf8ba6a"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 4198800,
+          "size": 6,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5d01be73cec95531"
+        },
+        {
+          "name": "copy_profile",
+          "address": 4198806,
+          "size": 59,
+          "calls": [
+            "strcpy",
+            "puts"
+          ],
+          "callees_imported": [
+            "strcpy",
+            "puts"
+          ],
+          "fingerprint": "8c180e1ddf2446c4"
+        },
+        {
+          "name": "format_event",
+          "address": 4198865,
+          "size": 36,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "104382cfd2491830"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 4198901,
+          "size": 43,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "f3851d33591ef5e1"
+        },
+        {
+          "name": "review_request_path",
+          "address": 4198944,
+          "size": 55,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "68bd67991cda5fd0"
+        },
+        {
+          "name": "main",
+          "address": 4198999,
+          "size": 45,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "e9afac3df947e965"
+        }
+      ],
+      "strings": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "strcpy",
+        "puts",
+        "__libc_start_main",
+        "getenv",
+        "printf",
+        "libc.so.6",
+        "GLIBC_2.34",
+        "GLIBC_2.2.5",
+        "__gmon_start__",
+        "PTE1",
+        "H=0@@",
+        "libxml2 2.13.5 libarchive 3.7.9 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "9*3$\"",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "crt1.o",
+        "__abi_tag",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "getenv@GLIBC_2.2.5",
+        "__libc_start_main@GLIBC_2.34",
+        "strcpy@GLIBC_2.2.5",
+        "puts@GLIBC_2.2.5",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "component_banner",
+        "printf@GLIBC_2.2.5",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "_dl_relocate_static_pie",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".plt.sec",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.gnu.property",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".got.plt",
+        ".data",
+        ".bss",
+        ".comment"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/bin/curl",
+      "sha256": "c08cc1f82b361534596fa9eaa4e0ef84b73a741f9a4e1db4e40279ba9858d904",
+      "md5": "37e0993c85bf0f6d7ea94d6765dc8f6b",
+      "format": "elf",
+      "arch": "x86_64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "partial",
+        "pie": false,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "getenv",
+        "getenv@GLIBC_2.2.5",
+        "printf",
+        "printf@GLIBC_2.2.5",
+        "puts",
+        "puts@GLIBC_2.2.5",
+        "strcpy",
+        "strcpy@GLIBC_2.2.5"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_dl_relocate_static_pie",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 4198400,
+          "size": 27,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "575ddedc6cc30841"
+        },
+        {
+          "name": "sub_401070",
+          "address": 4198512,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_401080",
+          "address": 4198528,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_401090",
+          "address": 4198544,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "sub_4010a0",
+          "address": 4198560,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "0b31eeff3480a7d0"
+        },
+        {
+          "name": "_start",
+          "address": 4198576,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2a2be31c48fcf9d3"
+        },
+        {
+          "name": "_dl_relocate_static_pie",
+          "address": 4198624,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "ee5e3d605da4b252"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 4198640,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e746a2891e6e8edf"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 4198688,
+          "size": 64,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "de2e0122e6781ff1"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 4198752,
+          "size": 48,
+          "calls": [
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "f7fb6d68bdf8ba6a"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 4198800,
+          "size": 6,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5d01be73cec95531"
+        },
+        {
+          "name": "copy_profile",
+          "address": 4198806,
+          "size": 59,
+          "calls": [
+            "strcpy",
+            "puts"
+          ],
+          "callees_imported": [
+            "strcpy",
+            "puts"
+          ],
+          "fingerprint": "8c180e1ddf2446c4"
+        },
+        {
+          "name": "format_event",
+          "address": 4198865,
+          "size": 36,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "104382cfd2491830"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 4198901,
+          "size": 43,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "f3851d33591ef5e1"
+        },
+        {
+          "name": "review_request_path",
+          "address": 4198944,
+          "size": 55,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "68bd67991cda5fd0"
+        },
+        {
+          "name": "main",
+          "address": 4198999,
+          "size": 45,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "e9afac3df947e965"
+        }
+      ],
+      "strings": [
+        "L/lib64/ld-linux-x86-64.so.2",
+        "strcpy",
+        "puts",
+        "__libc_start_main",
+        "getenv",
+        "printf",
+        "libc.so.6",
+        "GLIBC_2.34",
+        "GLIBC_2.2.5",
+        "__gmon_start__",
+        "PTE1",
+        "H=0@@",
+        "curl 8.11.1 libcurl/8.11.1 zlib/1.3.1 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "9*3$\"",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "crt1.o",
+        "__abi_tag",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "getenv@GLIBC_2.2.5",
+        "__libc_start_main@GLIBC_2.34",
+        "strcpy@GLIBC_2.2.5",
+        "puts@GLIBC_2.2.5",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "component_banner",
+        "printf@GLIBC_2.2.5",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "_dl_relocate_static_pie",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".plt.sec",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.gnu.property",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".got.plt",
+        ".data",
+        ".bss",
+        ".comment"
+      ],
+      "warnings": []
+    }
+  ],
+  "scripts": [
+    {
+      "path": "samples/sample-vista-applicability/www/cgi-bin/diagnostics.cgi",
+      "kind": "shell",
+      "findings": 1,
+      "sha256": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+      "md5": "b6ecf3e2dea3e02b2bf3007ea8eebdd8"
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/init.d/S20management",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+    },
+    {
+      "path": "samples/sample-vista-applicability/www/status.php",
+      "kind": "php",
+      "findings": 1,
+      "sha256": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+      "md5": "79f34d438b57e555fc5b77fa735ca2e4"
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/lib/maintenance.py",
+      "kind": "python",
+      "findings": 1,
+      "sha256": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5",
+      "md5": "1e3329daf4cb919dfa1948a01a5c9abf"
+    }
+  ],
+  "components": [
+    {
+      "name": "busybox",
+      "version": "1.38.0",
+      "binaries": [
+        "samples/sample-vista-applicability/bin/busybox"
+      ],
+      "cve_ids": [
+        "CVE-2026-157324",
+        "CVE-2026-38753",
+        "CVE-2026-38754",
+        "CVE-2026-38755"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ff040e7d9621da79",
+      "title": "World-readable shadow",
+      "vuln_class": "weak_permissions",
+      "severity": "high",
+      "confidence": 0.85,
+      "component": "/etc/shadow",
+      "rule": "fs-hardening",
+      "description": "/etc/shadow contains password hashes and is world-readable.",
+      "remediation": "chmod 600 (root-only).",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/shadow",
+          "function": "",
+          "address": 0,
+          "snippet": "-rw-r--r--",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "0b70657487bc47aa",
+      "title": "Call to unsafe function strcpy() in copy_profile",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.8,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "unsafe-api",
+      "description": "strcpy: unbounded copy into fixed buffer.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "copy_profile",
+          "address": 4198845,
+          "snippet": "call 0x401080  <strcpy>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "439de21b8cdfe818",
+      "title": "Call to unsafe function strcpy() in copy_profile",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.8,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "unsafe-api",
+      "description": "strcpy: unbounded copy into fixed buffer.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "copy_profile",
+          "address": 4198845,
+          "snippet": "call 0x401080  <strcpy>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "fe07d2c9f26182a0",
+      "title": "Call to unsafe function strcpy() in copy_profile",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.8,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "unsafe-api",
+      "description": "strcpy: unbounded copy into fixed buffer.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "copy_profile",
+          "address": 4198845,
+          "snippet": "call 0x401080  <strcpy>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1ced1c0f57d2170a",
+      "title": "eval on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-vista-applicability/www/cgi-bin/diagnostics.cgi",
+      "rule": "script-cmd-injection",
+      "description": "eval re-parses and executes a constructed string; if any part is attacker-influenced this is command injection.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; quote variables; use fixed argument vectors.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/www/cgi-bin/diagnostics.cgi",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "eval \"$query\"",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "51cfaf2229898ef1",
+      "title": "PHP command execution on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-vista-applicability/www/status.php",
+      "rule": "script-cmd-injection:php",
+      "description": "Untrusted/dynamic data reaches a PHP shell-exec sink; shell metacharacters in the input yield command injection.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/www/status.php",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "system($query);",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "f737ebcd62c34739",
+      "title": "Python os.system/os.popen on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-vista-applicability/usr/lib/maintenance.py",
+      "rule": "script-cmd-injection:python",
+      "description": "Dynamic data passed to os.system/os.popen runs through the shell.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/lib/maintenance.py",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "os.system(command)",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "062852e1c1f88439",
+      "title": "passwd: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/passwd",
+      "rule": "non-busybox-command",
+      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/passwd",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5c763a06353750b5",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/config/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/config/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c793413cca5b6d2f",
+      "title": "httpd: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/conf.d/httpd",
+      "rule": "non-busybox-command",
+      "description": "/etc/conf.d/httpd is a standalone file implementing 'httpd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/conf.d/httpd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/conf.d/httpd",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d9274237395f61c2",
+      "title": "Hardcoded credential (admin_password)",
+      "vuln_class": "hardcoded_credential",
+      "severity": "high",
+      "confidence": 0.6,
+      "component": "samples/sample-vista-applicability/etc/config/management.conf",
+      "rule": "embedded-secret",
+      "description": "Assignment of admin_password to a literal value.",
+      "remediation": "Do not ship literal credentials; load from provisioned secure storage.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/config/management.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "admin_password=DEM\u2026RD (len 29)",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c50a6a467505291b",
+      "title": "Telnet service enabled in config",
+      "vuln_class": "insecure_service_enabled",
+      "severity": "high",
+      "confidence": 0.6,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: Telnet service enabled in config -- `telnet_enable=1`",
+      "remediation": "Disable telnet; use SSH with key auth or a local-only management interface instead.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "telnet_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c8483cba493187b5",
+      "title": "Untrusted input from getenv() may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.5,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink strcpy() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() -> ... -> strcpy()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "copy_profile",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "791f7cceca14bfff",
+      "title": "Untrusted input from getenv() may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.5,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink strcpy() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() -> ... -> strcpy()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "copy_profile",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "595dd1d1405c9d4c",
+      "title": "Untrusted input from getenv() may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.5,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink strcpy() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() -> ... -> strcpy()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "copy_profile",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "70c2a77263c4960d",
+      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "copy_profile @ document-agent (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "41282fc4b482320a",
+      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "copy_profile @ curl (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "0c9684590ec80779",
+      "title": "Cross-binary: getenv() in document-agent may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ document-agent",
+            "normalize_profile @ document-agent",
+            "copy_profile @ busybox (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d4f74ea135febc75",
+      "title": "Cross-binary: getenv() in document-agent may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ document-agent",
+            "normalize_profile @ document-agent",
+            "copy_profile @ curl (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5b1df834816e3b4f",
+      "title": "Cross-binary: getenv() in curl may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ curl",
+            "normalize_profile @ curl",
+            "copy_profile @ busybox (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "9f6d103b2df3423a",
+      "title": "Cross-binary: getenv() in curl may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ curl",
+            "normalize_profile @ curl",
+            "copy_profile @ document-agent (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "2bd6fda49be449e8",
+      "title": "busybox 1.38.0: CVE-2026-157324",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "CGI proxy-environment injection in BusyBox httpd; review whether CGI invokes outbound HTTP clients.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-157324"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "98c73308b7de4fc9",
+      "title": "busybox 1.38.0: CVE-2026-38754",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash word-splitting heap overflow; review untrusted shell-script handling.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38754"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b5c6678b9ee480f1",
+      "title": "busybox 1.38.0: CVE-2026-38753",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox awk substitution use-after-free with crafted AWK input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38753"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "04336b3b81f22f13",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "02b4bde631f61dc6",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "decf823d64c00c24",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c0d3640a4f0f457d",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ document-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "2d8df815f63612fc",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ curl (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5b7118938322be09",
+      "title": "Cross-binary: getenv() in document-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ document-agent",
+            "normalize_profile @ document-agent",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "217697eeef4b9a4e",
+      "title": "Cross-binary: getenv() in document-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ document-agent",
+            "normalize_profile @ document-agent",
+            "format_event @ curl (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d19279367f463eff",
+      "title": "Cross-binary: getenv() in curl may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ curl",
+            "normalize_profile @ curl",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b2010585ca6fc6cf",
+      "title": "Cross-binary: getenv() in curl may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "review_request_path",
+          "address": 4198944,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ curl",
+            "normalize_profile @ curl",
+            "format_event @ document-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "96aa1a60860383b5",
+      "title": "WPS enabled in config",
+      "vuln_class": "weak_wifi_config",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: WPS enabled in config -- `wps_enable=1`",
+      "remediation": "Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "wps_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "0346b707fead0fe3",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-vista-applicability/bin/busybox",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "format_event",
+          "address": 4198893,
+          "snippet": "call 0x4010a0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1e12865b3bd88913",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
+          "function": "format_event",
+          "address": 4198893,
+          "snippet": "call 0x4010a0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "65bc613de22f45dc",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-vista-applicability/usr/bin/curl",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/usr/bin/curl",
+          "function": "format_event",
+          "address": 4198893,
+          "snippet": "call 0x4010a0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "68cc08bf71ef2cf8",
+      "title": "busybox 1.38.0: CVE-2026-38755",
+      "vuln_class": "known_cve",
+      "severity": "low",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash command-evaluation memory corruption with crafted shell input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38755"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "3a8916115128ac08",
+      "title": "Debug/verbose mode enabled in config",
+      "vuln_class": "debug_mode_enabled",
+      "severity": "low",
+      "confidence": 0.4,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: Debug/verbose mode enabled in config -- `debug_enable=1`",
+      "remediation": "Disable debug logging in production builds; it can leak internal state and credentials.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "debug_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1c85d15ce446958f",
+      "title": "UPnP enabled in config",
+      "vuln_class": "expanded_attack_surface",
+      "severity": "low",
+      "confidence": 0.35,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: UPnP enabled in config -- `upnp_enable=1`",
+      "remediation": "Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "upnp_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "35cdcb165498dcea",
+      "title": "Startup/service script: S20management",
+      "vuln_class": "init_script",
+      "severity": "info",
+      "confidence": 0.6,
+      "component": "/etc/init.d/S20management",
+      "rule": "fs-hardening",
+      "description": "/etc/init.d/S20management runs at boot/service start; review the services it launches as part of the attack surface.",
+      "remediation": "Disable unnecessary services.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-vista-applicability/etc/init.d/S20management",
+          "function": "",
+          "address": 0,
+          "snippet": "-rwxr-xr-x",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "samples/sample-vista-applicability/www/status.php",
+      "kind": "script",
+      "size": 144,
+      "md5": "79f34d438b57e555fc5b77fa735ca2e4",
+      "strings": [
+        "<?php",
+        "// STATIC-ANALYSIS FIXTURE. Never served or executed.",
+        "function status_fixture() {",
+        "    $query = $_GET[\"diagnostic\"];",
+        "    system($query);"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/www/cgi-bin/diagnostics.cgi",
+      "kind": "script",
+      "size": 153,
+      "md5": "b6ecf3e2dea3e02b2bf3007ea8eebdd8",
+      "strings": [
+        "#!/bin/sh",
+        "# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.",
+        "diagnostic_fixture() {",
+        "    query=\"$QUERY_STRING\"",
+        "    eval \"$query\""
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/bin/busybox",
+      "kind": "binary",
+      "size": 16296,
+      "md5": "95d39a0a372a39a0ae3a32987f60a3da",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/services",
+      "kind": "config",
+      "size": 89,
+      "md5": "ea3cb176ce690cd6c7c3773b3a940265",
+      "strings": [
+        "ssh 22/tcp",
+        "http 80/tcp",
+        "https 443/tcp",
+        "snmp 161/udp",
+        "domain 53/udp",
+        "ftp 21/tcp",
+        "telnet 23/tcp"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/shadow",
+      "kind": "config",
+      "size": 55,
+      "md5": "6190678a48623c347ee96c619a35f214",
+      "strings": [
+        "root:!:20000:0:99999:7:::",
+        "service:!:20000:0:99999:7:::"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/passwd",
+      "kind": "config",
+      "size": 118,
+      "md5": "88311186aaf9a34c6369e049bc6fbfe2",
+      "strings": [
+        "root:x:0:0:DEFILE educational root:/root:/bin/sh",
+        "service:x:1000:1000:DEFILE educational service:/var/empty:/bin/false"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/init.d/S20management",
+      "kind": "script",
+      "size": 125,
+      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational startup script; recording does not execute it.",
+        "/usr/sbin/lighttpd -p 8080",
+        "/usr/sbin/dropbear -p 2222"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/config/management.conf",
+      "kind": "config",
+      "size": 130,
+      "md5": "eddc8b8c4011d1611e2a1e017cf537a3",
+      "strings": [
+        "# Static configuration fixture",
+        "management_network=192.0.2.0/24",
+        "admin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD",
+        "log_remote=192.0.2.20"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/config/dropbear",
+      "kind": "config",
+      "size": 63,
+      "md5": "99cfc701d49b8b86d857475474d9c7cb",
+      "strings": [
+        "config dropbear",
+        " option Port '2222'",
+        " option PasswordAuth 'off'"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/config/device.conf",
+      "kind": "config",
+      "size": 223,
+      "md5": "14f86c3984e34c13cb8ea43def0e6e37",
+      "strings": [
+        "# DEFILE educational Vista advisory review ",
+        " conditional exposure; fictional device, no real credentials.",
+        "device_name=Vista advisory review ",
+        " conditional exposure",
+        "telnet_enable=1",
+        "debug_enable=1",
+        "upnp_enable=1",
+        "wps_enable=1"
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/config/lighttpd.conf",
+      "kind": "config",
+      "size": 74,
+      "md5": "4cdab36432e19a3f1f7db48e87ea115d",
+      "strings": [
+        "server.port = 8080",
+        "server.document-root = \"/www\"",
+        "server.username = \"root\""
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/etc/conf.d/httpd",
+      "kind": "other",
+      "size": 107,
+      "md5": "cf89f212da15127aca64bf1c1a8a76cd",
+      "strings": [
+        "# Educational comparison of an explicit safe startup configuration",
+        "HTTPD_OPTS=\"-h /www -u service -p 8080\""
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/share/applicability-notes.md",
+      "kind": "other",
+      "size": 595,
+      "md5": "3ceaf6fd8ed43d349bfc63d55892dce2",
+      "strings": [
+        "# Analyst exercise",
+        "- The curl banner names zlib 1.3.1. CVE-2025-0725 requires zlib 1.2.0.3 or older, so the stated dependency condition is absent in this authored example.",
+        "- CVE-2026-140044 is about Alpine busybox-extras-openrc 1.38.0-r8 packaging. A generic BusyBox 1.38.0 banner does not prove that package or startup configuration exists.",
+        "- XML and archive advisories require the relevant parsing code paths and an affected build. The demo bundles neither library implementation.",
+        "- Related advisories are research context. Only the small curated matcher's actual output appears in Findings."
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/share/DEFILE-SAMPLE.txt",
+      "kind": "other",
+      "size": 401,
+      "md5": "dfe5e24721f26d072307287a530ab321",
+      "strings": [
+        "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+        "Practice applicability review: distinguish a component banner from vulnerable code, required features, linked-library prerequisites and packaging-specific defaults."
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/share/release-notes.txt",
+      "kind": "other",
+      "size": 180,
+      "md5": "6f0239e935c1f84938c3cf18c3815dc2",
+      "strings": [
+        "Fictional Vista advisory review ",
+        " conditional exposure research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed."
+      ]
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/sbin/document-agent",
+      "kind": "binary",
+      "size": 16296,
+      "md5": "8c8551726c0865af833f753bf4ac36e4",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/bin/curl",
+      "kind": "binary",
+      "size": 16296,
+      "md5": "37e0993c85bf0f6d7ea94d6765dc8f6b",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-vista-applicability/usr/lib/maintenance.py",
+      "kind": "script",
+      "size": 178,
+      "md5": "1e3329daf4cb919dfa1948a01a5c9abf",
+      "strings": [
+        "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.",
+        "import os",
+        "def maintenance_fixture():",
+        "    command = os.environ.get(\"QUERY_STRING\", \"\")",
+        "    os.system(command)"
+      ]
+    }
+  ],
+  "busybox_audit": {
+    "has_busybox": true,
+    "busybox_paths": [
+      "samples/sample-vista-applicability/bin/busybox"
+    ],
+    "compiled_in": [
+      "[",
+      "awk",
+      "echo",
+      "httpd",
+      "printf",
+      "tar",
+      "wget"
+    ],
+    "missing": [
+      "[[",
+      "acpid",
+      "add-shell",
+      "addgroup",
+      "adduser",
+      "adjtimex",
+      "ar",
+      "arp",
+      "arping",
+      "ash",
+      "base32",
+      "base64",
+      "basename",
+      "beep",
+      "blkdiscard",
+      "blkid",
+      "blockdev",
+      "bootchartd",
+      "brctl",
+      "bunzip2",
+      "bzcat",
+      "bzip2",
+      "cal",
+      "cat",
+      "catv",
+      "chat",
+      "chattr",
+      "chgrp",
+      "chmod",
+      "chown",
+      "chpasswd",
+      "chpst",
+      "chroot",
+      "chrt",
+      "chvt",
+      "cksum",
+      "clear",
+      "cmp",
+      "comm",
+      "conspy",
+      "cp",
+      "cpio",
+      "crc32",
+      "create-shell",
+      "crond",
+      "crontab",
+      "cryptpw",
+      "cttyhack",
+      "cut",
+      "date",
+      "dc",
+      "dd",
+      "deallocvt",
+      "delgroup",
+      "deluser",
+      "depmod",
+      "devmem",
+      "df",
+      "dhcprelay",
+      "diff",
+      "dirname",
+      "dmesg",
+      "dnsd",
+      "dnsdomainname",
+      "dos2unix",
+      "dpkg",
+      "dpkg-deb",
+      "du",
+      "dumpkmap",
+      "dumpleases",
+      "ed",
+      "egrep",
+      "eject",
+      "env",
+      "envdir",
+      "envuidgid",
+      "ether-wake",
+      "expand",
+      "expr",
+      "factor",
+      "fakeidentd",
+      "fallocate",
+      "false",
+      "fatattr",
+      "fbset",
+      "fbsplash",
+      "fdflush",
+      "fdformat",
+      "fdisk",
+      "fgconsole",
+      "fgrep",
+      "find",
+      "findfs",
+      "flock",
+      "fold",
+      "free",
+      "freeramdisk",
+      "fsck",
+      "fsck.minix",
+      "fsfreeze",
+      "fstrim",
+      "fsync",
+      "ftpd",
+      "ftpget",
+      "ftpput",
+      "fuser",
+      "getopt",
+      "getty",
+      "grep",
+      "groups",
+      "gunzip",
+      "gzip",
+      "halt",
+      "hd",
+      "hdparm",
+      "head",
+      "hexdump",
+      "hexedit",
+      "hostid",
+      "hostname",
+      "hush",
+      "hwclock",
+      "i2cdump",
+      "i2cget",
+      "i2cset",
+      "i2ctransfer",
+      "id",
+      "ifconfig",
+      "ifdown",
+      "ifenslave",
+      "ifplugd",
+      "ifup",
+      "inetd",
+      "init",
+      "insmod",
+      "install",
+      "ionice",
+      "iostat",
+      "ip",
+      "ipaddr",
+      "ipcalc",
+      "ipcrm",
+      "ipcs",
+      "iplink",
+      "ipneigh",
+      "iproute",
+      "iprule",
+      "iptunnel",
+      "kbd_mode",
+      "kill",
+      "killall",
+      "killall5",
+      "klogd",
+      "last",
+      "less",
+      "link",
+      "linux32",
+      "linux64",
+      "linuxrc",
+      "ln",
+      "loadfont",
+      "loadkmap",
+      "logger",
+      "login",
+      "logname",
+      "logread",
+      "losetup",
+      "lpd",
+      "lpq",
+      "lpr",
+      "ls",
+      "lsattr",
+      "lsmod",
+      "lsof",
+      "lspci",
+      "lsscsi",
+      "lsusb",
+      "lzcat",
+      "lzma",
+      "lzop",
+      "makedevs",
+      "makemime",
+      "man",
+      "md5sum",
+      "mdev",
+      "mesg",
+      "microcom",
+      "mkdir",
+      "mkdosfs",
+      "mke2fs",
+      "mkfifo",
+      "mkfs.ext2",
+      "mkfs.minix",
+      "mkfs.vfat",
+      "mknod",
+      "mkpasswd",
+      "mkswap",
+      "mktemp",
+      "modinfo",
+      "modprobe",
+      "more",
+      "mount",
+      "mountpoint",
+      "mpstat",
+      "mt",
+      "mv",
+      "nameif",
+      "nanddump",
+      "nandwrite",
+      "nbd-client",
+      "nc",
+      "netstat",
+      "nice",
+      "nl",
+      "nmeter",
+      "nohup",
+      "nologin",
+      "nproc",
+      "nsenter",
+      "nslookup",
+      "ntpd",
+      "od",
+      "openvt",
+      "partprobe",
+      "passwd",
+      "paste",
+      "patch",
+      "pgrep",
+      "pidof",
+      "ping",
+      "ping6",
+      "pipe_progress",
+      "pivot_root",
+      "pkill",
+      "pmap",
+      "popmaildir",
+      "poweroff",
+      "printenv",
+      "ps",
+      "pscan",
+      "pstree",
+      "pwd",
+      "pwdx",
+      "raidautorun",
+      "rdate",
+      "rdev",
+      "readahead",
+      "readlink",
+      "readprofile",
+      "realpath",
+      "reboot",
+      "reformime",
+      "remove-shell",
+      "renice",
+      "reset",
+      "resize",
+      "resume",
+      "rev",
+      "rm",
+      "rmdir",
+      "rmmod",
+      "route",
+      "rpm",
+      "rpm2cpio",
+      "rtcwake",
+      "run-init",
+      "run-parts",
+      "runlevel",
+      "runsv",
+      "runsvdir",
+      "rx",
+      "script",
+      "scriptreplay",
+      "sed",
+      "sendmail",
+      "seq",
+      "setarch",
+      "setconsole",
+      "setfattr",
+      "setfont",
+      "setkeycodes",
+      "setlogcons",
+      "setpriv",
+      "setserial",
+      "setsid",
+      "setuidgid",
+      "sh",
+      "sha1sum",
+      "sha256sum",
+      "sha3sum",
+      "sha512sum",
+      "showkey",
+      "shred",
+      "shuf",
+      "slattach",
+      "sleep",
+      "smemcap",
+      "softlimit",
+      "sort",
+      "split",
+      "ssl_client",
+      "start-stop-daemon",
+      "stat",
+      "strings",
+      "stty",
+      "su",
+      "sulogin",
+      "sum",
+      "sv",
+      "svc",
+      "svlogd",
+      "svok",
+      "swapoff",
+      "swapon",
+      "switch_root",
+      "sync",
+      "sysctl",
+      "syslogd",
+      "tac",
+      "tail",
+      "taskset",
+      "tc",
+      "tcpsvd",
+      "tee",
+      "telnet",
+      "telnetd",
+      "test",
+      "tftp",
+      "tftpd",
+      "time",
+      "timeout",
+      "top",
+      "touch",
+      "tr",
+      "traceroute",
+      "traceroute6",
+      "true",
+      "truncate",
+      "ts",
+      "tty",
+      "ttysize",
+      "tunctl",
+      "ubiattach",
+      "ubidetach",
+      "ubimkvol",
+      "ubirename",
+      "ubirmvol",
+      "ubirsvol",
+      "ubiupdatevol",
+      "udhcpc",
+      "udhcpc6",
+      "udhcpd",
+      "udpsvd",
+      "uevent",
+      "umount",
+      "uname",
+      "unexpand",
+      "uniq",
+      "unix2dos",
+      "unlink",
+      "unlzma",
+      "unshare",
+      "unxz",
+      "unzip",
+      "uptime",
+      "users",
+      "usleep",
+      "uudecode",
+      "uuencode",
+      "vconfig",
+      "vi",
+      "vlock",
+      "volname",
+      "wall",
+      "watch",
+      "watchdog",
+      "wc",
+      "which",
+      "who",
+      "whoami",
+      "whois",
+      "xargs",
+      "xxd",
+      "xz",
+      "xzcat",
+      "yes",
+      "zcat",
+      "zcip"
+    ],
+    "extra_commands": [
+      {
+        "path": "samples/sample-vista-applicability/usr/sbin/document-agent",
+        "name": "document-agent",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      },
+      {
+        "path": "samples/sample-vista-applicability/usr/bin/curl",
+        "name": "curl",
+        "kind": "binary",
+        "dir": "/usr/bin"
+      }
+    ],
+    "init_scripts": [
+      {
+        "path": "samples/sample-vista-applicability/etc/init.d/S20management",
+        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "truncated": false
+      }
+    ],
+    "truncated_extra": false,
+    "truncated_init": false
+  },
+  "services": [],
+  "tool_version": "2.8.0+defile.2",
+  "generated_at": "2026-12-31T11:46:27.000226+00:00",
+  "kernel_version": "",
+  "arch_summary": "x86_64",
+  "endian_summary": "little",
+  "file_count": 18,
+  "firmware_size": 51523,
+  "cert_count": 0,
+  "rsa_cert_count": 0,
+  "dir_breakdown": [
+    {
+      "name": "/usr",
+      "bytes": 33946,
+      "pct": 65.88513867593115
+    },
+    {
+      "name": "/bin",
+      "bytes": 16296,
+      "pct": 31.628593055528597
+    },
+    {
+      "name": "/etc",
+      "bytes": 984,
+      "pct": 1.909826679347088
+    },
+    {
+      "name": "/www",
+      "bytes": 297,
+      "pct": 0.5764415891931759
+    }
+  ],
+  "dir_chart_renderer": "",
+  "demo_provenance": {
+    "recorded": true,
+    "educational_fixture": true,
+    "synthetic_version_banners": true,
+    "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_reviewed_at": "2026-12-31",
+    "binaries_executed": false
+  }
+}

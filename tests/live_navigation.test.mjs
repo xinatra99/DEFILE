@@ -5,6 +5,7 @@ import vm from 'node:vm';
 
 const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const data=JSON.parse(read('demo/data/data.json'));
+const defaultSample=data.default_sample || 'sample-original';
 const navigationKey='defile-live:navigation';
 
 // Run the Live bootstrap with the real workbench and recorded-data transport.
@@ -51,8 +52,9 @@ async function load({url='https://defile-demo.austinbc.dev/',session=new Map(),b
 test('clean initial loading selects a usable sample without writing URL state',async()=>{
   const page=await load();
   assert.equal(page.location.href,'https://defile-demo.austinbc.dev/');
-  assert.equal(page.app.selectedId,'sample-original');assert.equal(page.app.tab,'dashboard');
-  assert.equal(page.app.findingsPage.items.length,5);
+  assert.equal(page.app.selectedId,defaultSample);assert.equal(page.app.tab,'dashboard');
+  assert.equal(page.app.findingsPage.total,data.reports[defaultSample].report.findings.length);
+  assert.equal(page.app.findingsPage.items.length,Math.min(page.app.findingsPage.limit,page.app.findingsPage.total));
   assert.equal(page.replacements.length,0);
 });
 
@@ -80,7 +82,7 @@ test('ordinary sample, tab, tool, and evidence navigation stays clean and refres
   app.openReportTab('ai');await app.loadAIAnalysis();assert.equal(app.aiAnalysis.status,'done');
   refreshed=await load({session:page.session});assert.equal(refreshed.app.tab,'ai');assert.equal(refreshed.app.aiAnalysis.status,'done');
   assert.equal(page.location.href,'https://defile-demo.austinbc.dev/');assert.equal(page.replacements.length,0);
-  assert.equal((await load()).app.selectedId,'sample-original','A new session does not inherit navigation');
+  assert.equal((await load()).app.selectedId,defaultSample,'A new session does not inherit navigation');
 });
 
 test('legacy deep links override session navigation and are normalized once without losing their destination',async()=>{
@@ -105,10 +107,10 @@ test('legacy deep links override session navigation and are normalized once with
 test('invalid, stale, malformed, or unavailable session state cannot break a clean startup',async()=>{
   for(const saved of ['{invalid','null','42',JSON.stringify({scan:'removed',tab:'missing',view:'missing',compareA:'removed'})]){
     const page=await load({session:new Map([[navigationKey,saved]])});
-    assert.equal(page.app.selectedId,'sample-original');assert.equal(page.app.tab,'dashboard');assert.equal(page.location.hash,'');
+    assert.equal(page.app.selectedId,defaultSample);assert.equal(page.app.tab,'dashboard');assert.equal(page.location.hash,'');
   }
   const page=await load({blocked:true,url:'https://defile-demo.austinbc.dev/#scan=unknown&tab=unknown&view=unknown'});
-  assert.equal(page.app.selectedId,'sample-original');assert.equal(page.app.tab,'dashboard');assert.equal(page.location.hash,'');
+  assert.equal(page.app.selectedId,defaultSample);assert.equal(page.app.tab,'dashboard');assert.equal(page.location.hash,'');
   page.app.openReportTab('reports');assert.equal(page.app.tab,'reports');assert.equal(page.location.hash,'');
 });
 

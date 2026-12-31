@@ -345,6 +345,694 @@
         "usr/share/sample-179.txt": "c021dd274ecae639c02d0ea3dd31019f5bef4df32aec36c8b497847830a94a9c"
       },
       "report_sha256": "60ec2228ff23dfafcb40088233a81bb51fb0ce75f47b7ca6fbd086132e949a2d"
+    },
+    {
+      "id": "sample-forge-baseline",
+      "label": "Forge industrial gateway \u00b7 baseline",
+      "binaries": 4,
+      "findings": 57,
+      "functions": 76,
+      "files": 19,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "ae015aee61bcf9f8124e0921654b492cedd7b15c33cb6044dc5cc38b2a875ffa",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/fieldbus.conf": "f17879ee48438453ac2fbe83d49120613251ed34809d7413578ed99b2b6d4f9d",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "1316dff6dfa742ef53bfbb1011b0d8602ef37be5c2f72d7476224356cd12bb80",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "usr/share/DEFILE-SAMPLE.txt": "1427691fd78a83aa0c951799b5eb2765fcf02e475854ab0ad022dc8b0d644ca9",
+        "usr/share/release-notes.txt": "1d435cbd3b02f204b469f520b8509a13448891ba8a49c3f0ae276a1b71e65012",
+        "usr/share/operations-note.txt": "3d476d64aecfe4778fe629c245e65759a42533ce644901c7b4839a335030356f",
+        "usr/sbin/dropbear": "efc514a9c4b32645e07e6daa51232e46008b2a9920d4a96530ac451f4d92d028",
+        "usr/sbin/field-agent": "c2d52f29d38498b099ca8a818124af34b9289a4b3eaa24287569945236bf9e2f",
+        "usr/sbin/lighttpd": "ddecaf032526168bfa7c42c2aa48fd0f75ca98e88d63672f204a7d6f371f2a4b",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "3702141f8e5a287cf9a280590270369dfdacef2466d48a6b8eadc2c1a6291d44",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/dropbear",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/field-agent",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "AArch64",
+      "family": "Industrial gateway"
+    },
+    {
+      "id": "sample-forge-hardened",
+      "label": "Forge industrial gateway \u00b7 hardened",
+      "binaries": 4,
+      "findings": 28,
+      "functions": 80,
+      "files": 18,
+      "input_hashes": {
+        "bin/busybox": "78f907e672ca78aeab756b5b277aafd4299960b8125cb66aaf19b356290187e9",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "e58b578f04c6a1688ce7f19ff3807767cabd8edaa74c6aae69229abd35c44e22",
+        "etc/init.d/S20management": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
+        "etc/config/management.conf": "fe395e054f4f46537b208f1259c7548402edaae65c255af0c3c359a697018a5c",
+        "etc/config/fieldbus.conf": "aca94809cfd162c012d59f0ce4664f4036d61b4bfc97ad0e1d4f6dc9f27f1a31",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "ad2ffe9a0310d8295c627ce9418c054ba21d6f79806b628098c7d97f69e6e42e",
+        "etc/config/lighttpd.conf": "d9b6f81c58c742efc84e1989dced5b421667458135d71d8dfe90b359a81bc8ed",
+        "usr/share/DEFILE-SAMPLE.txt": "1427691fd78a83aa0c951799b5eb2765fcf02e475854ab0ad022dc8b0d644ca9",
+        "usr/share/release-notes.txt": "46da243f6ed91cd11c8ad7d6440fa0e2691cfdf3184922e438159f8098287579",
+        "usr/share/operations-note.txt": "3d476d64aecfe4778fe629c245e65759a42533ce644901c7b4839a335030356f",
+        "usr/sbin/dropbear": "d468d65c55390a3d32a97b93d4e042ac0a69dd0f548af6f03fb7f8c9759b096e",
+        "usr/sbin/field-agent": "28f02dac908e968d630ce798e0b5613d667c9ea91a76d9b921cadedf5c5e529b",
+        "usr/sbin/lighttpd": "f5107ee0b0769c27bf0de1e46d824c81b4a41a3c4359893d9d91ad239d7f1c79",
+        "usr/lib/maintenance.py": "da3379d9d46d9030b35607a7de9793c326499ce9b35e4108c139e4eb6f932215"
+      },
+      "report_sha256": "4315d675087224b31228af4d34457d289d30a93a2594fc549d347b4b6f82ffaa",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/dropbear",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/field-agent",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "AArch64",
+      "family": "Industrial gateway"
+    },
+    {
+      "id": "sample-kestrel-baseline",
+      "label": "Kestrel router \u00b7 baseline",
+      "binaries": 3,
+      "findings": 21,
+      "functions": 15,
+      "files": 17,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "a04980ba204175bfd53960cbacd230864a0492f2278f04145aaff3be04a7e1db",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "078d4fad24c29aceb429f29a68acf12e37f29a496ebf84194f7579ff4aa30306",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "etc/config/wireless": "e5abf5055f5a5a32d1f313d3103fadec01f44966b15e09cca3e4e65da1546c4f",
+        "usr/share/DEFILE-SAMPLE.txt": "3920e99a1f2696cec95552322ae43214afc9f997cd1f9e10f31a2a0159496509",
+        "usr/share/release-notes.txt": "acc0be6d4d6a4180d69f5b1aaa20438a2d79ba1ab6f98ede22dd5d3e69233bc1",
+        "usr/sbin/lighttpd": "7b5d3d0bb3fc88180b9b990ac383c2ae324ce4077b409abc3f07eb6f69d5cde8",
+        "usr/sbin/route-agent": "e4a9c64f878182e2635fb260536c3cab20d2b4531abc3e6858c8ebd1e9005edb",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "55768440b07e94447574ec933b8b243e0591a1f4a879e39ed3eb3c9e75b184a9",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/route-agent",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        }
+      ],
+      "architecture": "MIPS32 LE",
+      "family": "Network router"
+    },
+    {
+      "id": "sample-kestrel-hardened",
+      "label": "Kestrel router \u00b7 hardened",
+      "binaries": 3,
+      "findings": 7,
+      "functions": 15,
+      "files": 16,
+      "input_hashes": {
+        "bin/busybox": "7ea43595538c6c90046c92c05b84a04922ad372c8dc1b1355113f700f1650bf4",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "e58b578f04c6a1688ce7f19ff3807767cabd8edaa74c6aae69229abd35c44e22",
+        "etc/init.d/S20management": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
+        "etc/config/management.conf": "fe395e054f4f46537b208f1259c7548402edaae65c255af0c3c359a697018a5c",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "b8053265269d1f53aec93c54a2325620566d498e00f315babb1e6ff7d570d61f",
+        "etc/config/lighttpd.conf": "d9b6f81c58c742efc84e1989dced5b421667458135d71d8dfe90b359a81bc8ed",
+        "etc/config/wireless": "2ce0e020b258a575468984c1f91c11aa47814337bbdc0e9c16982efdcdc62e92",
+        "usr/share/DEFILE-SAMPLE.txt": "3920e99a1f2696cec95552322ae43214afc9f997cd1f9e10f31a2a0159496509",
+        "usr/share/release-notes.txt": "e660d76e68d77e2d2512267aad84f184ca3b57c98142eee292232b6396e6dd7c",
+        "usr/sbin/lighttpd": "b06380a204ead649edff263b49c29d96a14ba4ce37095afe5ff027dda8e0e256",
+        "usr/sbin/route-agent": "475a9c8b1f8591ca21f2ced403985d1955d16fe417857ceb6967065441e60100",
+        "usr/lib/maintenance.py": "da3379d9d46d9030b35607a7de9793c326499ce9b35e4108c139e4eb6f932215"
+      },
+      "report_sha256": "314379a085485749886e73ee054ff5560e0b2a951b6d42d087e21935ae15be20",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/route-agent",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        }
+      ],
+      "architecture": "MIPS32 LE",
+      "family": "Network router"
+    },
+    {
+      "id": "sample-lumen-baseline",
+      "label": "Lumen camera \u00b7 baseline",
+      "binaries": 3,
+      "findings": 42,
+      "functions": 60,
+      "files": 17,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "6ebdf42ea41e31c0c009af7c413aca92a7b13089369e40d966d7814f8040aa2f",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/video.conf": "c0547321940f725c4fa6a10d30ccfd150e0ad281ff9925bce07c9b7368e0ac7f",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "c31e61f9136393dce2ded96b9a6937000d6690de3a1fa3826e19a0e005137629",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "usr/share/DEFILE-SAMPLE.txt": "67a57f8c5d754d438dfdee5807571c0edb6ced22154281183de734035aea6af2",
+        "usr/share/release-notes.txt": "37d5ff3dc4888bbbcfaa93318e3879eee086c042ae482382251165625e164663",
+        "usr/sbin/video-agent": "8e75d9f5816bc0698da559f1b725ee31d0fa86269c6a145eb9beeedaca2bb455",
+        "usr/sbin/lighttpd": "75607f87c886c2ae3eead0d2ffd5255de5571b548dd54d8fbad0638e5be0355b",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "1502cb5b053732b2697648d624e8c0df9f7db3d4a6285528710b7cb4276af48d",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/video-agent",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "ARMv7",
+      "family": "IP camera"
+    },
+    {
+      "id": "sample-lumen-hardened",
+      "label": "Lumen camera \u00b7 hardened",
+      "binaries": 3,
+      "findings": 19,
+      "functions": 63,
+      "files": 16,
+      "input_hashes": {
+        "bin/busybox": "74c505045834a88cba11dd69b3ede49e647eed25ca2c4109711841d3babf9ba9",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "e58b578f04c6a1688ce7f19ff3807767cabd8edaa74c6aae69229abd35c44e22",
+        "etc/init.d/S20management": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
+        "etc/config/management.conf": "fe395e054f4f46537b208f1259c7548402edaae65c255af0c3c359a697018a5c",
+        "etc/config/video.conf": "e769d3176b6ec55775d75451a5566456d8cb9377ceb762867ea202001d2f2cb5",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "07786c0d529684f8cde042850d5c58385160dd5e07806c446c3610092c138c6a",
+        "etc/config/lighttpd.conf": "d9b6f81c58c742efc84e1989dced5b421667458135d71d8dfe90b359a81bc8ed",
+        "usr/share/DEFILE-SAMPLE.txt": "67a57f8c5d754d438dfdee5807571c0edb6ced22154281183de734035aea6af2",
+        "usr/share/release-notes.txt": "1f275e3f33e44748afb97d450432520b3113124dfe895f3f990aec21ad4c1543",
+        "usr/sbin/video-agent": "6d2e6581fc20871123a6816c164b8bb130532186b5679c60ac49e95dd1876964",
+        "usr/sbin/lighttpd": "9169ebe26408aaff99d18bd201946123256947e4b165399f425fd787ea92f478",
+        "usr/lib/maintenance.py": "da3379d9d46d9030b35607a7de9793c326499ce9b35e4108c139e4eb6f932215"
+      },
+      "report_sha256": "b3668b3868d71c858a6b42249819d05f44bb5255e8ce924004bcbb9ba1d579c1",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/video-agent",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "ARMv7",
+      "family": "IP camera"
+    },
+    {
+      "id": "sample-relay-sensor",
+      "label": "Relay telemetry hub \u00b7 Thumb-2",
+      "binaries": 3,
+      "findings": 42,
+      "functions": 60,
+      "files": 17,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "d40d359ce365e1b25b172d32b0b34a8f6e0642d9a5a74a5da596be211061159c",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/telemetry.conf": "d01c7bbb2e85625fe14acf3cc625a641b04f4d49654c3a4cee28c8e8afae4c69",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "6c6e71b9355a3e1cce2008b662721e00a569625b30c54d3c9a7484e6903e278e",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "usr/share/DEFILE-SAMPLE.txt": "61d1520afd4ee93d067042173f76cc7eab5bac8d13c925dd12c7ce133ecb1d8f",
+        "usr/share/release-notes.txt": "0baa293d26573a42bf293f5063069d3b16a02dfd0bd7a7356c6754b742197ba9",
+        "usr/sbin/dropbear": "86428dd670e24cd57fc4af9ab8028acff9a0d85bb8161b44ea4b85cc17d0e607",
+        "usr/sbin/telemetry-agent": "c10b1614a39612975f9e8f4581762b25837b6293309da1bd2f29da7499e2a790",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "9dedb665eac731705514c651e016e9c94fcada044b912c837441748b0d2d17ba",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "Thumb-2",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/dropbear",
+          "architecture": "Thumb-2",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/telemetry-agent",
+          "architecture": "Thumb-2",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "Thumb-2",
+      "family": "Telemetry hub"
+    },
+    {
+      "id": "sample-harbor-baseline",
+      "label": "Harbor edge appliance \u00b7 baseline",
+      "binaries": 4,
+      "findings": 58,
+      "functions": 64,
+      "files": 20,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "b3612a75312760883a64053cbd104b00139328afff4fc10d4d45a111f24c3715",
+        "etc/sudoers": "b332145d64b48bd1e6a3a9a30442a58f39fa9c9f268771348cdaee924ea19f06",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/ssh/sshd_config": "6ef97409bec1cd167c718c0fd02501658cd90261ef72000078d1631068d0c368",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "6f115c76e012d728ede001def5305c19083c09b2170cce61b9f9898c1dbfadb9",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "usr/share/DEFILE-SAMPLE.txt": "630f505b123eaa61d57c4f849dcdc4d5f71e22ab217f31a846206e572c2d9015",
+        "usr/share/release-notes.txt": "28dd2287468c59b36959f4ca337a96e1bc4a01670b9777669a2c8de8b9b921e7",
+        "usr/share/advisory-context.txt": "1781f67e911b0ddfa2c5c9429a62f9d11650cb3e1fa59b50492bd85a000a9051",
+        "usr/sbin/sshd": "f2b1bdcf24e974c1e3c8256e68b39b23ff2a0ec6a00c75299407a7b69d0847de",
+        "usr/sbin/edge-agent": "8e0eef05fc818d9abadbe5c0a5d86cda20f543196cfce045b2f25fa2d708cf7d",
+        "usr/bin/sudo": "b7c9996df8bd8e82b0a33ce11b760a6af2f2a706a92736508eb7550d6929a6ba",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "e465a2024bb48875d506c50b5184162f7901b13494de4a0b21021c7a4e13a5ed",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/sshd",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/bin/sudo",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/edge-agent",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "x86_64",
+      "family": "Edge appliance"
+    },
+    {
+      "id": "sample-harbor-hardened",
+      "label": "Harbor edge appliance \u00b7 hardened",
+      "binaries": 4,
+      "findings": 28,
+      "functions": 68,
+      "files": 19,
+      "input_hashes": {
+        "bin/busybox": "be59913342b97267f4f1c32edbd71ff650f5acd0eb9c4b1f7d05d4f175d83922",
+        "etc/sudoers": "b332145d64b48bd1e6a3a9a30442a58f39fa9c9f268771348cdaee924ea19f06",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "e58b578f04c6a1688ce7f19ff3807767cabd8edaa74c6aae69229abd35c44e22",
+        "etc/ssh/sshd_config": "6ef97409bec1cd167c718c0fd02501658cd90261ef72000078d1631068d0c368",
+        "etc/init.d/S20management": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
+        "etc/config/management.conf": "fe395e054f4f46537b208f1259c7548402edaae65c255af0c3c359a697018a5c",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "b40890166f17f7a48c09156be3f55dd460f779ec7864f637f14887fd94e12137",
+        "etc/config/lighttpd.conf": "d9b6f81c58c742efc84e1989dced5b421667458135d71d8dfe90b359a81bc8ed",
+        "usr/share/DEFILE-SAMPLE.txt": "630f505b123eaa61d57c4f849dcdc4d5f71e22ab217f31a846206e572c2d9015",
+        "usr/share/release-notes.txt": "58972ae6dc78955a51549093aea78b173c7369cf6e8a7453d1f6affb2c9af4df",
+        "usr/share/advisory-context.txt": "1781f67e911b0ddfa2c5c9429a62f9d11650cb3e1fa59b50492bd85a000a9051",
+        "usr/sbin/sshd": "f01fefe04e41e0aa88faebe32e8a8bc46a2db5de4609eef73adb5d1f0ed49ba4",
+        "usr/sbin/edge-agent": "bd8419cd2140d9ab99ec3a7ea30bc6fea7d85ffec47095f6a5f124e928c1ac10",
+        "usr/bin/sudo": "bebc6f5fb7459edeb3668f1aef55e735ebf2c60899940c65be26c70f1bf45049",
+        "usr/lib/maintenance.py": "da3379d9d46d9030b35607a7de9793c326499ce9b35e4108c139e4eb6f932215"
+      },
+      "report_sha256": "e78770af85fb9e62c5014ab9798c0320a6b5f50d9582ffd95057900f583b7be6",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/sshd",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/bin/sudo",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/edge-agent",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "x86_64",
+      "family": "Edge appliance"
+    },
+    {
+      "id": "sample-drift-recovery",
+      "label": "Drift recovery image \u00b7 MIPS BE",
+      "binaries": 2,
+      "findings": 20,
+      "functions": 10,
+      "files": 17,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "sbin/recovery-agent": "7b3f578b0883ca24435378cdec1ab65ed20e515d0580dc43eb4399ec8e81456f",
+        "bin/busybox": "b162d6d4ce343ad98d8a0a6e8a50badd5ec08b7eaf80a02cf736d511a792b248",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/init.d/S90recovery": "4ad9c7fc4e7d3167386f0a564f5640fafb06b9d87387cb2d6649e6cc3b205895",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "4ff4ac22b7be0ebfb85c6b8338e561709475c3889d0b66e2d4f669eca8fc374d",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "etc/config/recovery.conf": "31a3a0aa7587d5f6cb42b57aa5428b5f6476124d2e8cc11463887c1b74d4e440",
+        "usr/share/DEFILE-SAMPLE.txt": "600b27eada314f0c9f96db598a998b78f475d875900e5a0439882c3b5f02ce1c",
+        "usr/share/release-notes.txt": "e62ff9044c0178a4a6bc99e1b9e5636cd8c011268fd2e97003f411e0c57d2e09",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "d4712642f270c4f0315c38566d2373602c6fcf5ce769c9b236bf7dc9ab2c2492",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "MIPS32 BE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "sbin/recovery-agent",
+          "architecture": "MIPS32 BE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        }
+      ],
+      "architecture": "MIPS32 BE",
+      "family": "Recovery environment"
+    },
+    {
+      "id": "sample-atlas-fleet",
+      "label": "Atlas fleet bundle \u00b7 mixed architectures",
+      "binaries": 6,
+      "findings": 60,
+      "functions": 85,
+      "files": 20,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "b3612a75312760883a64053cbd104b00139328afff4fc10d4d45a111f24c3715",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "opt/mips/usr/sbin/router-agent": "8338cd9ce49e284bf3bf600f4ae78fcaec99055fd8e6eca7b4ab2bddad821f1d",
+        "opt/arm/usr/sbin/camera-agent": "455a10b8bef14af7129f516d1270b62fb55fc9d0b9a2eadc000390d5731462d4",
+        "opt/arm64/usr/sbin/gateway-agent": "bfc3da0b905743762fdd0afe8baa7762bfb1a1300a2359a7ad8163f52dbb1329",
+        "opt/thumb/usr/sbin/sensor-agent": "fd52a4a34ff1b961183abf3d8ac202ffea150170068c32800a56c15c1f723367",
+        "opt/mipsbe/usr/sbin/recovery-agent": "2b662c4f0f8c01c8614fca64f06a8d99edb367e6402502c75be9393fcc89868f",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "0357f6b9425c07613805bdba68177bd8cd083e8c37621be51b25bc16c3f26abd",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "usr/share/DEFILE-SAMPLE.txt": "42a76177fbbefc4d8d2194ae29ba34765873a0c4179591cfdeae071c9fd00811",
+        "usr/share/fleet-manifest.json": "258177f73fdd059c7e9715203e44916a0e54565398d8934b431ec7cd0f8cac17",
+        "usr/share/release-notes.txt": "b12046a37d3c74c16a6ed74e7bcba1483eea8aceea1461e834be2a84fb877611",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "d8fd1931b1bb3ea678ff175eb9500a3a101bbcc3a603bd55d2f393bd888d955b",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "opt/arm/usr/sbin/camera-agent",
+          "architecture": "ARMv7",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "opt/arm64/usr/sbin/gateway-agent",
+          "architecture": "AArch64",
+          "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "opt/mips/usr/sbin/router-agent",
+          "architecture": "MIPS32 LE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "opt/mipsbe/usr/sbin/recovery-agent",
+          "architecture": "MIPS32 BE",
+          "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "format": "ELF shared object",
+          "executed": false
+        },
+        {
+          "path": "opt/thumb/usr/sbin/sensor-agent",
+          "architecture": "Thumb-2",
+          "compiler": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "Mixed",
+      "family": "Mixed fleet"
+    },
+    {
+      "id": "sample-vista-applicability",
+      "label": "Vista advisory review \u00b7 conditional exposure",
+      "binaries": 3,
+      "findings": 41,
+      "functions": 48,
+      "files": 18,
+      "input_hashes": {
+        "www/status.php": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+        "bin/busybox": "b3612a75312760883a64053cbd104b00139328afff4fc10d4d45a111f24c3715",
+        "etc/services": "32d0ca7fc223584b9a7eefb4d9c594e0d1c27316faa28b3427d762305d1cef42",
+        "etc/shadow": "83abcc36eb843b0e75a6dbbbeb8a9dc1cc135bfaf9255ea329a25957181eeb34",
+        "etc/passwd": "dc84e0f273cb026c76ff894feaec29c90ef80e9667c974c79c0953c45ca24452",
+        "www/cgi-bin/diagnostics.cgi": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+        "etc/init.d/S20management": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+        "etc/config/management.conf": "2383a4acfe8b724a557bb39d1ecc6c0143acd8367b208ac4642d93db7274fd2a",
+        "etc/config/dropbear": "998d6e0305333654a1a62951f5e94262fc3411084fac6480031f19961e74fa6e",
+        "etc/config/device.conf": "932eb1a357ebed1f6ed080abda7b7ccbbdd2a98cec78cf50cd427a1653321b68",
+        "etc/config/lighttpd.conf": "2d2b68de65058c88f0461a2f4059b9695a6574161f18fb8c6fd94f17fa508ff1",
+        "etc/conf.d/httpd": "ba5f4ada2c11b8d77912c51315347e13af3698aa38be5ec3acfa07a2415868af",
+        "usr/share/applicability-notes.md": "44be91e40b928baaf76b3b0e193ad4b8b856625dddb537b7d4e4ee5ad6bedc58",
+        "usr/share/DEFILE-SAMPLE.txt": "63d31e73b89cff0b08fd15726aa42fbd49ce2a2506d35c13268f907035600c4b",
+        "usr/share/release-notes.txt": "29fb510bb94f7572a92dcfa863f71ec7d73d5af5b987ab862bd450bcc1778006",
+        "usr/sbin/document-agent": "d8131334cf9a24d0ef3f13ad377f880057aa28cd704ffcd7ad60b5342c7768e7",
+        "usr/bin/curl": "c08cc1f82b361534596fa9eaa4e0ef84b73a741f9a4e1db4e40279ba9858d904",
+        "usr/lib/maintenance.py": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5"
+      },
+      "report_sha256": "575e0810887458ab3da96ccf73adbaaa2fb78cedf4a23d51ff744dba55e29fba",
+      "builds": [
+        {
+          "path": "bin/busybox",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/bin/curl",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        },
+        {
+          "path": "usr/sbin/document-agent",
+          "architecture": "x86_64",
+          "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "format": "ELF executable",
+          "executed": false
+        }
+      ],
+      "architecture": "x86_64",
+      "family": "Advisory investigation"
     }
   ],
   "recorded_at": "2026-11-19T06:50:08.289869+00:00",
@@ -354,5 +1042,8 @@
     "Private absolute path prefixes replaced with samples/...",
     "Finding IDs re-keyed from sanitized content"
   ],
-  "distribution": "No compiled executables, private runtime, credentials or third-party libraries are included in Live."
+  "distribution": "No compiled executables, private runtime, credentials or third-party libraries are included in Live.",
+  "library_recorded_at": "2026-12-31T11:46:27.118789+00:00",
+  "library_spec_sha256": "935ba342de11737733af160b280f4d002918b2ec6e68f71c8f292d8e96b96883",
+  "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb"
 }

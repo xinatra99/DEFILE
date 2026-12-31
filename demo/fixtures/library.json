@@ -1,0 +1,1547 @@
+{
+  "schema": 1,
+  "default_sample": "sample-forge-baseline",
+  "default_compare": [
+    "sample-forge-baseline",
+    "sample-forge-hardened"
+  ],
+  "notice": "All device names and filesystems are project-authored educational scenarios. They are not vendor firmware images.",
+  "samples": [
+    {
+      "id": "sample-forge-baseline",
+      "label": "Forge industrial gateway · baseline",
+      "family": "Industrial gateway",
+      "architecture": "AArch64",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "AArch64",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk",
+            "telnetd",
+            "tftpd"
+          ]
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "arch": "AArch64",
+          "banner": "lighttpd/1.4.76 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/dropbear",
+          "arch": "AArch64",
+          "banner": "dropbear_2025.88 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/field-agent",
+          "arch": "AArch64",
+          "banner": "DEFILE field protocol controller — educational fixture",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Investigate an industrial edge gateway across service configuration, request-handling call paths, startup scripts and current BusyBox advisory context.",
+      "topics": [
+        "Service exposure",
+        "Call-graph candidates",
+        "Configuration hardening",
+        "2026 CVEs"
+      ],
+      "related_cves": [
+        "CVE-2026-157324",
+        "CVE-2026-38754",
+        "CVE-2026-38753"
+      ],
+      "compare_with": "sample-forge-hardened",
+      "investigation": [
+        "Start with the industrial gateway inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Forge industrial gateway · baseline; fictional device, no real credentials.\ndevice_name=Forge industrial gateway · baseline\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Forge industrial gateway · baseline research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/fieldbus.conf",
+          "content": "# No hardware or live fieldbus interaction\nprotocol=modbus-tcp\nlisten_address=192.0.2.40\nport=502\nremote_write=enabled\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/operations-note.txt",
+          "content": "Static service detection is signature-based. The field protocol settings are configuration evidence, not a network probe or confirmed exposed Modbus service.\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-forge-hardened",
+      "label": "Forge industrial gateway · hardened",
+      "family": "Industrial gateway",
+      "architecture": "AArch64",
+      "revision": "Hardened",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "AArch64",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": [
+            "echo",
+            "printf",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "arch": "AArch64",
+          "banner": "lighttpd/1.4.76 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/dropbear",
+          "arch": "AArch64",
+          "banner": "dropbear_2025.88 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/field-agent",
+          "arch": "AArch64",
+          "banner": "DEFILE field protocol controller — educational fixture",
+          "hardened": true,
+          "applets": []
+        }
+      ],
+      "purpose": "Investigate an industrial edge gateway across service configuration, request-handling call paths, startup scripts and current BusyBox advisory context.",
+      "topics": [
+        "Service exposure",
+        "Call-graph candidates",
+        "Configuration hardening",
+        "2026 CVEs"
+      ],
+      "related_cves": [
+        "CVE-2026-157324",
+        "CVE-2026-38754",
+        "CVE-2026-38753"
+      ],
+      "compare_with": "sample-forge-baseline",
+      "investigation": [
+        "Start with the industrial gateway inventory and review each finding's actual file, function and confidence.",
+        "Compare against the baseline to distinguish removed configuration/API leads from remaining version-banner matches.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Forge industrial gateway · hardened; fictional device, no real credentials.\ndevice_name=Forge industrial gateway · hardened\ntelnet_enable=0\ndebug_enable=0\nupnp_enable=0\nwps_enable=0\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_auth=disabled_for_demo\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "600"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8443\nserver.document-root = \"/www\"\nserver.username = \"service\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Forge industrial gateway · hardened research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# Educational fixed-operation handler; never executed by the recorder.\nprintf \"Content-Type: text/plain\\n\\n\"\nprintf \"%s\\n\" \"Diagnostic operation unavailable in this fixture\"\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# Educational fixed-operation implementation; no execution in recording.\ndef describe_maintenance():\n    return {\"operation\": \"status\", \"network\": False}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/fieldbus.conf",
+          "content": "# No hardware or live fieldbus interaction\nprotocol=modbus-tcp\nlisten_address=192.0.2.40\nport=502\nremote_write=disabled\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/operations-note.txt",
+          "content": "Static service detection is signature-based. The field protocol settings are configuration evidence, not a network probe or confirmed exposed Modbus service.\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-kestrel-baseline",
+      "label": "Kestrel router · baseline",
+      "family": "Network router",
+      "architecture": "MIPS32 LE",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "MIPS32 LE",
+          "banner": "BusyBox v1.30.1 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "telnetd",
+            "tftpd"
+          ]
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "arch": "MIPS32 LE",
+          "banner": "lighttpd/1.4.76 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/route-agent",
+          "arch": "MIPS32 LE",
+          "banner": "DEFILE route controller — educational fixture",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Review a little-endian MIPS router image with CGI patterns, management defaults and version-dependent BusyBox findings.",
+      "topics": [
+        "MIPS little endian",
+        "CGI review",
+        "Legacy components",
+        "Before/after"
+      ],
+      "related_cves": [
+        "CVE-2026-76014",
+        "CVE-2025-46394",
+        "CVE-2026-157324"
+      ],
+      "compare_with": "sample-kestrel-hardened",
+      "investigation": [
+        "Start with the network router inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Kestrel router · baseline; fictional device, no real credentials.\ndevice_name=Kestrel router · baseline\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Kestrel router · baseline research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/wireless",
+          "content": "config wifi-device 'radio0'\n option country 'US'\n option wps_enable '1'\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-kestrel-hardened",
+      "label": "Kestrel router · hardened",
+      "family": "Network router",
+      "architecture": "MIPS32 LE",
+      "revision": "Hardened",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "MIPS32 LE",
+          "banner": "BusyBox v1.37.1 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar"
+          ]
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "arch": "MIPS32 LE",
+          "banner": "lighttpd/1.4.76 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/route-agent",
+          "arch": "MIPS32 LE",
+          "banner": "DEFILE route controller — educational fixture",
+          "hardened": true,
+          "applets": []
+        }
+      ],
+      "purpose": "Review a little-endian MIPS router image with CGI patterns, management defaults and version-dependent BusyBox findings.",
+      "topics": [
+        "MIPS little endian",
+        "CGI review",
+        "Legacy components",
+        "Before/after"
+      ],
+      "related_cves": [
+        "CVE-2026-76014",
+        "CVE-2025-46394",
+        "CVE-2026-157324"
+      ],
+      "compare_with": "sample-kestrel-baseline",
+      "investigation": [
+        "Start with the network router inventory and review each finding's actual file, function and confidence.",
+        "Compare against the baseline to distinguish removed configuration/API leads from remaining version-banner matches.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Kestrel router · hardened; fictional device, no real credentials.\ndevice_name=Kestrel router · hardened\ntelnet_enable=0\ndebug_enable=0\nupnp_enable=0\nwps_enable=0\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_auth=disabled_for_demo\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "600"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8443\nserver.document-root = \"/www\"\nserver.username = \"service\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Kestrel router · hardened research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# Educational fixed-operation handler; never executed by the recorder.\nprintf \"Content-Type: text/plain\\n\\n\"\nprintf \"%s\\n\" \"Diagnostic operation unavailable in this fixture\"\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# Educational fixed-operation implementation; no execution in recording.\ndef describe_maintenance():\n    return {\"operation\": \"status\", \"network\": False}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/wireless",
+          "content": "config wifi-device 'radio0'\n option country 'US'\n option wps_enable '0'\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-lumen-baseline",
+      "label": "Lumen camera · baseline",
+      "family": "IP camera",
+      "architecture": "ARMv7",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "ARMv7",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "arch": "ARMv7",
+          "banner": "lighttpd/1.4.76 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/video-agent",
+          "arch": "ARMv7",
+          "banner": "DEFILE capture controller — no camera or media implementation",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Follow ARM camera management evidence from a CGI entry point into scripts, configuration and executable protections.",
+      "topics": [
+        "ARM32",
+        "Web management",
+        "Script analysis",
+        "Executable protections"
+      ],
+      "related_cves": [
+        "CVE-2026-157324",
+        "CVE-2026-38754"
+      ],
+      "compare_with": "sample-lumen-hardened",
+      "investigation": [
+        "Start with the ip camera inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Lumen camera · baseline; fictional device, no real credentials.\ndevice_name=Lumen camera · baseline\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Lumen camera · baseline research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/video.conf",
+          "content": "# Fictional capture configuration\nrtsp_port=8554\nanonymous_ftp_enable=1\ndebug_capture=1\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-lumen-hardened",
+      "label": "Lumen camera · hardened",
+      "family": "IP camera",
+      "architecture": "ARMv7",
+      "revision": "Hardened",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "ARMv7",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/sbin/lighttpd",
+          "arch": "ARMv7",
+          "banner": "lighttpd/1.4.76 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/video-agent",
+          "arch": "ARMv7",
+          "banner": "DEFILE capture controller — no camera or media implementation",
+          "hardened": true,
+          "applets": []
+        }
+      ],
+      "purpose": "Follow ARM camera management evidence from a CGI entry point into scripts, configuration and executable protections.",
+      "topics": [
+        "ARM32",
+        "Web management",
+        "Script analysis",
+        "Executable protections"
+      ],
+      "related_cves": [
+        "CVE-2026-157324",
+        "CVE-2026-38754"
+      ],
+      "compare_with": "sample-lumen-baseline",
+      "investigation": [
+        "Start with the ip camera inventory and review each finding's actual file, function and confidence.",
+        "Compare against the baseline to distinguish removed configuration/API leads from remaining version-banner matches.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Lumen camera · hardened; fictional device, no real credentials.\ndevice_name=Lumen camera · hardened\ntelnet_enable=0\ndebug_enable=0\nupnp_enable=0\nwps_enable=0\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_auth=disabled_for_demo\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "600"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8443\nserver.document-root = \"/www\"\nserver.username = \"service\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Lumen camera · hardened research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# Educational fixed-operation handler; never executed by the recorder.\nprintf \"Content-Type: text/plain\\n\\n\"\nprintf \"%s\\n\" \"Diagnostic operation unavailable in this fixture\"\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# Educational fixed-operation implementation; no execution in recording.\ndef describe_maintenance():\n    return {\"operation\": \"status\", \"network\": False}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/video.conf",
+          "content": "# Fictional capture configuration\nrtsp_port=8554\nanonymous_ftp_enable=0\ndebug_capture=0\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-relay-sensor",
+      "label": "Relay telemetry hub · Thumb-2",
+      "family": "Telemetry hub",
+      "architecture": "Thumb-2",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "Thumb-2",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/sbin/dropbear",
+          "arch": "Thumb-2",
+          "banner": "dropbear_2025.88 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/telemetry-agent",
+          "arch": "Thumb-2",
+          "banner": "DEFILE telemetry collector — no real sensor implementation",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Inspect mixed-width Thumb instructions, recovered function metadata and a small telemetry service filesystem.",
+      "topics": [
+        "Thumb-2",
+        "Function recovery",
+        "Telemetry configuration",
+        "BusyBox applets"
+      ],
+      "related_cves": [
+        "CVE-2026-38753",
+        "CVE-2026-124737"
+      ],
+      "compare_with": "",
+      "investigation": [
+        "Start with the telemetry hub inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Relay telemetry hub · Thumb-2; fictional device, no real credentials.\ndevice_name=Relay telemetry hub · Thumb-2\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Relay telemetry hub · Thumb-2 research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/telemetry.conf",
+          "content": "# Documentation-only endpoint; no requests are made\ncollector=https://telemetry.example.invalid\nbatch_size=64\ndebug_enable=1\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-harbor-baseline",
+      "label": "Harbor edge appliance · baseline",
+      "family": "Edge appliance",
+      "architecture": "x86_64",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "x86_64",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/sbin/sshd",
+          "arch": "x86_64",
+          "banner": "OpenSSH_9.9p1 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/bin/sudo",
+          "arch": "x86_64",
+          "banner": "Sudo version 1.9.17 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/edge-agent",
+          "arch": "x86_64",
+          "banner": "DEFILE edge controller — educational fixture",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Review a richer x86-64 appliance with privilege-boundary evidence and explicitly manual OpenSSH/Sudo advisory context.",
+      "topics": [
+        "x86-64",
+        "Privilege boundaries",
+        "Reference applicability",
+        "Before/after"
+      ],
+      "related_cves": [
+        "CVE-2025-26466",
+        "CVE-2025-32463",
+        "CVE-2026-157324"
+      ],
+      "compare_with": "sample-harbor-hardened",
+      "investigation": [
+        "Start with the edge appliance inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Harbor edge appliance · baseline; fictional device, no real credentials.\ndevice_name=Harbor edge appliance · baseline\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Harbor edge appliance · baseline research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/ssh/sshd_config",
+          "content": "Port 2222\nPermitRootLogin no\nPasswordAuthentication no\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/sudoers",
+          "content": "# Educational fixture, not installed as host policy\nroot ALL=(ALL:ALL) ALL\n",
+          "mode": "666"
+        },
+        {
+          "path": "usr/share/advisory-context.txt",
+          "content": "The engine's small banner matcher does not detect Sudo or OpenSSH components. Their version strings and related advisory links are manual investigation context, not generated CVE findings. Packaging backports and actual service code must be checked.\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-harbor-hardened",
+      "label": "Harbor edge appliance · hardened",
+      "family": "Edge appliance",
+      "architecture": "x86_64",
+      "revision": "Hardened",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "x86_64",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/sbin/sshd",
+          "arch": "x86_64",
+          "banner": "OpenSSH_9.9p2 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": []
+        },
+        {
+          "path": "usr/bin/sudo",
+          "arch": "x86_64",
+          "banner": "Sudo version 1.9.17p1 — synthetic DEFILE fixture",
+          "hardened": true,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/edge-agent",
+          "arch": "x86_64",
+          "banner": "DEFILE edge controller — educational fixture",
+          "hardened": true,
+          "applets": []
+        }
+      ],
+      "purpose": "Review a richer x86-64 appliance with privilege-boundary evidence and explicitly manual OpenSSH/Sudo advisory context.",
+      "topics": [
+        "x86-64",
+        "Privilege boundaries",
+        "Reference applicability",
+        "Before/after"
+      ],
+      "related_cves": [
+        "CVE-2025-26466",
+        "CVE-2025-32463",
+        "CVE-2026-157324"
+      ],
+      "compare_with": "sample-harbor-baseline",
+      "investigation": [
+        "Start with the edge appliance inventory and review each finding's actual file, function and confidence.",
+        "Compare against the baseline to distinguish removed configuration/API leads from remaining version-banner matches.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Harbor edge appliance · hardened; fictional device, no real credentials.\ndevice_name=Harbor edge appliance · hardened\ntelnet_enable=0\ndebug_enable=0\nupnp_enable=0\nwps_enable=0\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_auth=disabled_for_demo\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "600"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8443\nserver.document-root = \"/www\"\nserver.username = \"service\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Harbor edge appliance · hardened research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# Educational fixed-operation handler; never executed by the recorder.\nprintf \"Content-Type: text/plain\\n\\n\"\nprintf \"%s\\n\" \"Diagnostic operation unavailable in this fixture\"\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# Educational fixed-operation implementation; no execution in recording.\ndef describe_maintenance():\n    return {\"operation\": \"status\", \"network\": False}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/ssh/sshd_config",
+          "content": "Port 2222\nPermitRootLogin no\nPasswordAuthentication no\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/sudoers",
+          "content": "# Educational fixture, not installed as host policy\nroot ALL=(ALL:ALL) ALL\n",
+          "mode": "440"
+        },
+        {
+          "path": "usr/share/advisory-context.txt",
+          "content": "The engine's small banner matcher does not detect Sudo or OpenSSH components. Their version strings and related advisory links are manual investigation context, not generated CVE findings. Packaging backports and actual service code must be checked.\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-drift-recovery",
+      "label": "Drift recovery image · MIPS BE",
+      "family": "Recovery environment",
+      "architecture": "MIPS32 BE",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "MIPS32 BE",
+          "banner": "BusyBox v1.30.1 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "wget",
+            "tar",
+            "tftpd",
+            "blkid",
+            "mount"
+          ]
+        },
+        {
+          "path": "sbin/recovery-agent",
+          "arch": "MIPS32 BE",
+          "banner": "DEFILE recovery controller — educational fixture",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Inspect big-endian MIPS metadata, recovery scripts, filesystem permissions and archive/media-processing advisory conditions.",
+      "topics": [
+        "MIPS big endian",
+        "Recovery workflow",
+        "Storage metadata",
+        "Legacy components"
+      ],
+      "related_cves": [
+        "CVE-2026-76014",
+        "CVE-2026-124746",
+        "CVE-2026-26157"
+      ],
+      "compare_with": "",
+      "investigation": [
+        "Start with the recovery environment inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Drift recovery image · MIPS BE; fictional device, no real credentials.\ndevice_name=Drift recovery image · MIPS BE\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Drift recovery image · MIPS BE research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S90recovery",
+          "content": "#!/bin/sh\n# Fixture only. No transfer, extraction or mount is executed.\nprintf \"%s\\n\" \"Recovery image audit fixture\"\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/recovery.conf",
+          "content": "# Documentation-only transfer source\nrecovery_source=tftp://recovery.example.invalid/image.tar\nallow_removable_media=1\ndebug_enable=1\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-atlas-fleet",
+      "label": "Atlas fleet bundle · mixed architectures",
+      "family": "Mixed fleet",
+      "architecture": "Mixed",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "x86_64",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "opt/arm/usr/sbin/camera-agent",
+          "arch": "ARMv7",
+          "banner": "DEFILE ARM fleet module",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "opt/arm64/usr/sbin/gateway-agent",
+          "arch": "AArch64",
+          "banner": "DEFILE AArch64 fleet module",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "opt/mips/usr/sbin/router-agent",
+          "arch": "MIPS32 LE",
+          "banner": "DEFILE MIPS little-endian fleet module",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "opt/mipsbe/usr/sbin/recovery-agent",
+          "arch": "MIPS32 BE",
+          "banner": "DEFILE MIPS big-endian fleet module",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "opt/thumb/usr/sbin/sensor-agent",
+          "arch": "Thumb-2",
+          "banner": "DEFILE Thumb-2 fleet module",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Compare genuinely different ELF architectures within one educational collection and follow per-binary function, protection and string evidence.",
+      "topics": [
+        "Multiarchitecture corpus",
+        "Component inventory",
+        "Evidence navigation",
+        "Endian diversity"
+      ],
+      "related_cves": [
+        "CVE-2026-157324",
+        "CVE-2026-38753"
+      ],
+      "compare_with": "",
+      "investigation": [
+        "Start with the mixed fleet inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Atlas fleet bundle · mixed architectures; fictional device, no real credentials.\ndevice_name=Atlas fleet bundle · mixed architectures\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Atlas fleet bundle · mixed architectures research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/fleet-manifest.json",
+          "content": "{\n  \"notice\": \"Educational collection, not one bootable firmware image.\",\n  \"modules\": [\n    \"x86_64\",\n    \"ARMv7\",\n    \"AArch64\",\n    \"MIPS32 LE\",\n    \"MIPS32 BE\",\n    \"Thumb-2\"\n  ]\n}\n",
+          "mode": "644"
+        }
+      ]
+    },
+    {
+      "id": "sample-vista-applicability",
+      "label": "Vista advisory review · conditional exposure",
+      "family": "Advisory investigation",
+      "architecture": "x86_64",
+      "revision": "Baseline",
+      "binaries": [
+        {
+          "path": "bin/busybox",
+          "arch": "x86_64",
+          "banner": "BusyBox v1.38.0 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": [
+            "echo",
+            "printf",
+            "httpd",
+            "wget",
+            "tar",
+            "awk"
+          ]
+        },
+        {
+          "path": "usr/bin/curl",
+          "arch": "x86_64",
+          "banner": "curl 8.11.1 libcurl/8.11.1 zlib/1.3.1 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        },
+        {
+          "path": "usr/sbin/document-agent",
+          "arch": "x86_64",
+          "banner": "libxml2 2.13.5 libarchive 3.7.9 — synthetic DEFILE fixture",
+          "hardened": false,
+          "applets": []
+        }
+      ],
+      "purpose": "Practice applicability review: distinguish a component banner from vulnerable code, required features, linked-library prerequisites and packaging-specific defaults.",
+      "topics": [
+        "Conditional CVEs",
+        "Backport validation",
+        "Packaging context",
+        "False-positive review"
+      ],
+      "related_cves": [
+        "CVE-2026-140044",
+        "CVE-2026-124747",
+        "CVE-2025-0725",
+        "CVE-2025-24928",
+        "CVE-2025-5914"
+      ],
+      "compare_with": "",
+      "investigation": [
+        "Start with the advisory investigation inventory and review each finding's actual file, function and confidence.",
+        "Follow source-to-sink candidates into function metadata, then inspect configuration and startup evidence.",
+        "CVE IDs describe real public advisories. Synthetic banners exercise correlation; they do not reproduce vulnerable third-party code.",
+        "Verify enabled applets, linked dependencies, vendor patches and actual exposure before concluding that an advisory applies."
+      ],
+      "files": [
+        {
+          "path": "etc/config/device.conf",
+          "content": "# DEFILE educational Vista advisory review · conditional exposure; fictional device, no real credentials.\ndevice_name=Vista advisory review · conditional exposure\ntelnet_enable=1\ndebug_enable=1\nupnp_enable=1\nwps_enable=1\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/management.conf",
+          "content": "# Static configuration fixture\nmanagement_network=192.0.2.0/24\nadmin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD\nlog_remote=192.0.2.20\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/passwd",
+          "content": "root:x:0:0:DEFILE educational root:/root:/bin/sh\nservice:x:1000:1000:DEFILE educational service:/var/empty:/bin/false\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/shadow",
+          "content": "root:!:20000:0:99999:7:::\nservice:!:20000:0:99999:7:::\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/services",
+          "content": "ssh 22/tcp\nhttp 80/tcp\nhttps 443/tcp\nsnmp 161/udp\ndomain 53/udp\nftp 21/tcp\ntelnet 23/tcp\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/init.d/S20management",
+          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "mode": "755"
+        },
+        {
+          "path": "etc/config/dropbear",
+          "content": "config dropbear\n option Port '2222'\n option PasswordAuth 'off'\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/config/lighttpd.conf",
+          "content": "server.port = 8080\nserver.document-root = \"/www\"\nserver.username = \"root\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/release-notes.txt",
+          "content": "Fictional Vista advisory review · conditional exposure research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed.\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/cgi-bin/diagnostics.cgi",
+          "content": "#!/bin/sh\n# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.\ndiagnostic_fixture() {\n    query=\"$QUERY_STRING\"\n    eval \"$query\"\n}\n",
+          "mode": "755"
+        },
+        {
+          "path": "usr/lib/maintenance.py",
+          "content": "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.\nimport os\ndef maintenance_fixture():\n    command = os.environ.get(\"QUERY_STRING\", \"\")\n    os.system(command)\n",
+          "mode": "644"
+        },
+        {
+          "path": "www/status.php",
+          "content": "<?php\n// STATIC-ANALYSIS FIXTURE. Never served or executed.\nfunction status_fixture() {\n    $query = $_GET[\"diagnostic\"];\n    system($query);\n}\n",
+          "mode": "644"
+        },
+        {
+          "path": "etc/conf.d/httpd",
+          "content": "# Educational comparison of an explicit safe startup configuration\nHTTPD_OPTS=\"-h /www -u service -p 8080\"\n",
+          "mode": "644"
+        },
+        {
+          "path": "usr/share/applicability-notes.md",
+          "content": "# Analyst exercise\n\n- The curl banner names zlib 1.3.1. CVE-2025-0725 requires zlib 1.2.0.3 or older, so the stated dependency condition is absent in this authored example.\n- CVE-2026-140044 is about Alpine busybox-extras-openrc 1.38.0-r8 packaging. A generic BusyBox 1.38.0 banner does not prove that package or startup configuration exists.\n- XML and archive advisories require the relevant parsing code paths and an affected build. The demo bundles neither library implementation.\n- Related advisories are research context. Only the small curated matcher's actual output appears in Findings.\n",
+          "mode": "644"
+        }
+      ]
+    }
+  ]
+}

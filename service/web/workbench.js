@@ -135,10 +135,32 @@ function app() {
 
     mobileScans: false, notice: "", noticeTimer: null,
     isDemo: !!globalThis.DEFILE_TRANSPORT,
-    scanSearch: "", evidenceReturn: null, demoPreviewReturn: null, focusedBinaryPath: "", binaryFunctionQuery: "",
+    scanSearch: "", sampleFamily: "", sampleArchitecture: "", sampleRevision: "", evidenceReturn: null, demoPreviewReturn: null, focusedBinaryPath: "", binaryFunctionQuery: "",
     get visibleJobs() {
       const q = this.scanSearch.trim().toLowerCase();
-      return this.jobs.filter(j => !q || [j.label, j.target, j.id, this.statusLabel(j.status)].join(' ').toLowerCase().includes(q));
+      return this.jobs.filter(j => {
+        const sample = j.sample || {};
+        if (this.isDemo && ((this.sampleFamily && sample.family !== this.sampleFamily) ||
+            (this.sampleArchitecture && sample.architecture !== this.sampleArchitecture && !(sample.builds || []).some(build => build.architecture === this.sampleArchitecture)) ||
+            (this.sampleRevision && sample.revision !== this.sampleRevision))) return false;
+        return !q || [j.label, j.target, j.id, this.statusLabel(j.status), sample.family,
+          sample.architecture, sample.purpose, ...(sample.builds || []).map(build => build.architecture), ...(sample.topics || []), ...(sample.related_cves || []), ...(sample.matched_cves || [])]
+          .join(' ').toLowerCase().includes(q);
+      });
+    },
+    get sampleFamilies() { return [...new Set(this.jobs.map(j => j.sample?.family).filter(Boolean))].sort(); },
+    get sampleArchitectures() { return [...new Set(this.jobs.map(j => j.sample?.architecture).filter(Boolean))].sort(); },
+    get selectedSample() { return this.selJob?.sample || null; },
+    clearSampleFilters() { this.scanSearch = ''; this.sampleFamily = ''; this.sampleArchitecture = ''; this.sampleRevision = ''; },
+    async compareSamplePair() {
+      const other = this.selectedSample?.compare_with;
+      if (!other) return;
+      const hardened = this.selectedSample.revision === 'Hardened';
+      this.compareA = hardened ? other : this.selectedId;
+      this.compareB = hardened ? this.selectedId : other;
+      this.toggleCompare();
+      if (this.$nextTick) await new Promise(resolve => this.$nextTick(resolve));
+      await this.runCompare();
     },
     scanName(job) {
       if (!job) return 'Analysis';
@@ -147,6 +169,7 @@ function app() {
       return parts.at(-1) === 'rootfs' ? parts.slice(-2).join('/') : this.targetName(job.target);
     },
     scanHint(job) {
+      if (this.isDemo && job.sample) return [job.sample.architecture, job.sample.revision].filter(Boolean).join(' · ');
       if (this.isDemo) return ({'sample-original':'Start here · original sample', 'sample-hardened':'Compare with the original', 'sample-corpus':'Larger sample · test pagination', 'sample-timeline':'Completed process events', 'sample-extraction':'Extracted firmware regions'})[job.id] || 'Recorded sample';
       return job.kind === 'extract' ? 'Firmware extraction' : 'Static analysis';
     },
@@ -1349,17 +1372,21 @@ function app() {
         if (el) el.scrollTop = el.scrollHeight;
       });
     },
+    vulnDBCveFilter: '',
     get vulnDBRows() {
       const rows = [];
       for (const [component, entries] of Object.entries(this.vulnDB?.curated || {})) {
         for (const e of (entries || [])) {
-          const versionText = e.versions ? e.versions.join(", ")
-            : [e.version_ge ? `>= ${e.version_ge}` : "", e.version_lt ? `< ${e.version_lt}` : ""].filter(Boolean).join(", ");
-          rows.push({component, cve: e.cve, severity: e.severity, summary: e.summary, versionText});
+          const versionText = e.affected_text || (e.versions ? e.versions.join(", ")
+            : [e.version_ge ? `>= ${e.version_ge}` : "", e.version_lt ? `< ${e.version_lt}` : ""].filter(Boolean).join(", "));
+          rows.push({component, cve: e.cve, severity: e.severity, summary: e.summary, versionText,
+            applicability: e.applicability || '', referenceOnly: !!e.reference_only,
+            reviewedAt: e.reviewed_at || '', sourceUpdatedAt: e.source_updated_at || '', sources: e.sources || []});
         }
       }
-      rows.sort((a, b) => a.component.localeCompare(b.component) || a.cve.localeCompare(b.cve));
-      return rows;
+      rows.sort((a, b) => a.component.localeCompare(b.component) || b.cve.localeCompare(a.cve));
+      const query = this.vulnDBCveFilter.trim().toLowerCase();
+      return query ? rows.filter(row => [row.component, row.cve, row.summary, row.versionText, row.applicability].join(' ').toLowerCase().includes(query)) : rows;
     },
     get vulnDBCoverage() { return this.vulnDB?.cve_bin_tool || null; },
     get filteredCheckers() {

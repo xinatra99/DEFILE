@@ -1,0 +1,2335 @@
+{
+  "target": "samples/sample-lumen-hardened",
+  "binaries": [
+    {
+      "path": "samples/sample-lumen-hardened/bin/busybox",
+      "sha256": "74c505045834a88cba11dd69b3ede49e647eed25ca2c4109711841d3babf9ba9",
+      "md5": "2fb70814bbeeaef0d92aac5076ceb298",
+      "format": "elf",
+      "arch": "arm",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv+hardfloat",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.4",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.4",
+        "abort",
+        "abort@GLIBC_2.4",
+        "getenv",
+        "getenv@GLIBC_2.4",
+        "printf",
+        "printf@GLIBC_2.4",
+        "puts",
+        "puts@GLIBC_2.4",
+        "snprintf",
+        "snprintf@GLIBC_2.4"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1172,
+          "size": 12,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "8e431540294c9011"
+        },
+        {
+          "name": "sub_4b4",
+          "address": 1204,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4c0",
+          "address": 1216,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4cc",
+          "address": 1228,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4d8",
+          "address": 1240,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4e4",
+          "address": 1252,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4f0",
+          "address": 1264,
+          "size": 24,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e0e05df6b8697c0a"
+        },
+        {
+          "name": "sub_508",
+          "address": 1288,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_514",
+          "address": 1300,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "_start",
+          "address": 1312,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a698717016d043dd"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 1364,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "9fe8919f4f865608"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 1400,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "76200cafa0836828"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 1444,
+          "size": 52,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2b5fafa8baf43f78"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 1496,
+          "size": 64,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "efc9c812aa5d9851"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 1560,
+          "size": 4,
+          "calls": [
+            "register_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "cde7027a2bd73e0e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 1564,
+          "size": 148,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "3394d46bae1367cc"
+        },
+        {
+          "name": "format_event",
+          "address": 1712,
+          "size": 52,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "2eeff425c9ce8ae3"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 1764,
+          "size": 44,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "ed7ac257882cb6ce"
+        },
+        {
+          "name": "review_request_path",
+          "address": 1808,
+          "size": 88,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "b450db579b3ccf70"
+        },
+        {
+          "name": "main",
+          "address": 1896,
+          "size": 80,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "bc494445eeb50060"
+        },
+        {
+          "name": "_fini",
+          "address": 1976,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f99382934bf653a3"
+        }
+      ],
+      "strings": [
+        "D/lib/ld-linux-armhf.so.3",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-armhf.so.3",
+        "GLIBC_2.4",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "JxD{DzD",
+        "J{DzD",
+        "BusyBox v1.38.0 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "echo",
+        "printf",
+        "httpd",
+        "wget",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "all_implied_fbits",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "__cxa_finalize@GLIBC_2.4",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__stack_chk_guard@GLIBC_2.4",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "__bss_end__",
+        "__stack_chk_fail@GLIBC_2.4",
+        "component_banner",
+        "format_event",
+        "getenv@GLIBC_2.4",
+        "review_request_path",
+        "__data_start",
+        "puts@GLIBC_2.4",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "snprintf@GLIBC_2.4",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "abort@GLIBC_2.4",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rel.dyn",
+        ".rel.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".ARM.exidx",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": [
+        "cve-bin-tool unavailable or disabled (required dependency; pip install cve-bin-tool) \u2014 CVE coverage limited to the small built-in banner DB"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+      "sha256": "6d2e6581fc20871123a6816c164b8bb130532186b5679c60ac49e95dd1876964",
+      "md5": "a42c845a2094e9513a4a07bf877651de",
+      "format": "elf",
+      "arch": "arm",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv+hardfloat",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.4",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.4",
+        "abort",
+        "abort@GLIBC_2.4",
+        "getenv",
+        "getenv@GLIBC_2.4",
+        "printf",
+        "printf@GLIBC_2.4",
+        "puts",
+        "puts@GLIBC_2.4",
+        "snprintf",
+        "snprintf@GLIBC_2.4"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1172,
+          "size": 12,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "8e431540294c9011"
+        },
+        {
+          "name": "sub_4b4",
+          "address": 1204,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4c0",
+          "address": 1216,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4cc",
+          "address": 1228,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4d8",
+          "address": 1240,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4e4",
+          "address": 1252,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4f0",
+          "address": 1264,
+          "size": 24,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e0e05df6b8697c0a"
+        },
+        {
+          "name": "sub_508",
+          "address": 1288,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_514",
+          "address": 1300,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "_start",
+          "address": 1312,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a698717016d043dd"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 1364,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "9fe8919f4f865608"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 1400,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "76200cafa0836828"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 1444,
+          "size": 52,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2b5fafa8baf43f78"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 1496,
+          "size": 64,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "efc9c812aa5d9851"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 1560,
+          "size": 4,
+          "calls": [
+            "register_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "cde7027a2bd73e0e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 1564,
+          "size": 148,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "3394d46bae1367cc"
+        },
+        {
+          "name": "format_event",
+          "address": 1712,
+          "size": 52,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "2eeff425c9ce8ae3"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 1764,
+          "size": 44,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "ed7ac257882cb6ce"
+        },
+        {
+          "name": "review_request_path",
+          "address": 1808,
+          "size": 88,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "b450db579b3ccf70"
+        },
+        {
+          "name": "main",
+          "address": 1896,
+          "size": 80,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "bc494445eeb50060"
+        },
+        {
+          "name": "_fini",
+          "address": 1976,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f99382934bf653a3"
+        }
+      ],
+      "strings": [
+        "/lib/ld-linux-armhf.so.3",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-armhf.so.3",
+        "GLIBC_2.4",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "JxD{DzD",
+        "J{DzD",
+        "DEFILE capture controller ",
+        " no camera or media implementation",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "all_implied_fbits",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "__cxa_finalize@GLIBC_2.4",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__stack_chk_guard@GLIBC_2.4",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "__bss_end__",
+        "__stack_chk_fail@GLIBC_2.4",
+        "component_banner",
+        "format_event",
+        "getenv@GLIBC_2.4",
+        "review_request_path",
+        "__data_start",
+        "puts@GLIBC_2.4",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "snprintf@GLIBC_2.4",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "abort@GLIBC_2.4",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rel.dyn",
+        ".rel.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".ARM.exidx",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "sha256": "9169ebe26408aaff99d18bd201946123256947e4b165399f425fd787ea92f478",
+      "md5": "9c6f58f24572438c023a9ab680f75d61",
+      "format": "elf",
+      "arch": "arm",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv+hardfloat",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.4",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.4",
+        "abort",
+        "abort@GLIBC_2.4",
+        "getenv",
+        "getenv@GLIBC_2.4",
+        "printf",
+        "printf@GLIBC_2.4",
+        "puts",
+        "puts@GLIBC_2.4",
+        "snprintf",
+        "snprintf@GLIBC_2.4"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1172,
+          "size": 12,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "8e431540294c9011"
+        },
+        {
+          "name": "sub_4b4",
+          "address": 1204,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4c0",
+          "address": 1216,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4cc",
+          "address": 1228,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4d8",
+          "address": 1240,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4e4",
+          "address": 1252,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_4f0",
+          "address": 1264,
+          "size": 24,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e0e05df6b8697c0a"
+        },
+        {
+          "name": "sub_508",
+          "address": 1288,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_514",
+          "address": 1300,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "_start",
+          "address": 1312,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a698717016d043dd"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 1364,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "9fe8919f4f865608"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 1400,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "76200cafa0836828"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 1444,
+          "size": 52,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2b5fafa8baf43f78"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 1496,
+          "size": 64,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "efc9c812aa5d9851"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 1560,
+          "size": 4,
+          "calls": [
+            "register_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "cde7027a2bd73e0e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 1564,
+          "size": 148,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "3394d46bae1367cc"
+        },
+        {
+          "name": "format_event",
+          "address": 1712,
+          "size": 52,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "2eeff425c9ce8ae3"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 1764,
+          "size": 44,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "ed7ac257882cb6ce"
+        },
+        {
+          "name": "review_request_path",
+          "address": 1808,
+          "size": 88,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "b450db579b3ccf70"
+        },
+        {
+          "name": "main",
+          "address": 1896,
+          "size": 80,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "bc494445eeb50060"
+        },
+        {
+          "name": "_fini",
+          "address": 1976,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f99382934bf653a3"
+        }
+      ],
+      "strings": [
+        "/lib/ld-linux-armhf.so.3",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-armhf.so.3",
+        "GLIBC_2.4",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "JxD{DzD",
+        "J{DzD",
+        "lighttpd/1.4.76 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "all_implied_fbits",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "__cxa_finalize@GLIBC_2.4",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__stack_chk_guard@GLIBC_2.4",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "__bss_end__",
+        "__stack_chk_fail@GLIBC_2.4",
+        "component_banner",
+        "format_event",
+        "getenv@GLIBC_2.4",
+        "review_request_path",
+        "__data_start",
+        "puts@GLIBC_2.4",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "snprintf@GLIBC_2.4",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "abort@GLIBC_2.4",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rel.dyn",
+        ".rel.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".ARM.exidx",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    }
+  ],
+  "scripts": [
+    {
+      "path": "samples/sample-lumen-hardened/www/cgi-bin/diagnostics.cgi",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "e58b578f04c6a1688ce7f19ff3807767cabd8edaa74c6aae69229abd35c44e22",
+      "md5": "0c3c3d73358af3be33471d15fc7fdaa4"
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/init.d/S20management",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
+      "md5": "d1e158a3ffc6dc3ee7594b020199c789"
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/lib/maintenance.py",
+      "kind": "python",
+      "findings": 0,
+      "sha256": "da3379d9d46d9030b35607a7de9793c326499ce9b35e4108c139e4eb6f932215",
+      "md5": "ceadd1e44e678630546173a092d1adac"
+    }
+  ],
+  "components": [
+    {
+      "name": "busybox",
+      "version": "1.38.0",
+      "binaries": [
+        "samples/sample-lumen-hardened/bin/busybox"
+      ],
+      "cve_ids": [
+        "CVE-2026-157324",
+        "CVE-2026-38753",
+        "CVE-2026-38754",
+        "CVE-2026-38755"
+      ]
+    },
+    {
+      "name": "lighttpd",
+      "version": "1.4.76",
+      "binaries": [
+        "samples/sample-lumen-hardened/usr/sbin/lighttpd"
+      ],
+      "cve_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "d4321dc47cb7ab17",
+      "title": "passwd: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/passwd",
+      "rule": "non-busybox-command",
+      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/etc/passwd",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "beac90b60190dcfb",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/config/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/etc/config/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "f841862320725750",
+      "title": "busybox 1.38.0: CVE-2026-157324",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "CGI proxy-environment injection in BusyBox httpd; review whether CGI invokes outbound HTTP clients.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-157324"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1af613c4772550cb",
+      "title": "busybox 1.38.0: CVE-2026-38754",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash word-splitting heap overflow; review untrusted shell-script handling.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38754"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "6943f170359ae16c",
+      "title": "busybox 1.38.0: CVE-2026-38753",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox awk substitution use-after-free with crafted AWK input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38753"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d3b2281a077247b7",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-lumen-hardened/bin/busybox",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "85deb48f97391d85",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "dcf265355fe48bf4",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "f21cf95675e5155a",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-lumen-hardened/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ video-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b376647eff982339",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-lumen-hardened/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ lighttpd (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "0b58494ea978559b",
+      "title": "Cross-binary: getenv() in video-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ video-agent",
+            "normalize_profile @ video-agent",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "a550abce28ad79ab",
+      "title": "Cross-binary: getenv() in video-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ video-agent",
+            "normalize_profile @ video-agent",
+            "format_event @ lighttpd (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "64cd492305f21a6d",
+      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ lighttpd",
+            "normalize_profile @ lighttpd",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "bf8b7d43e017c1c9",
+      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 1808,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ lighttpd",
+            "normalize_profile @ lighttpd",
+            "format_event @ video-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "647f8960fd2b6366",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-lumen-hardened/bin/busybox",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "format_event",
+          "address": 1744,
+          "snippet": "bl #0x4cc  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "20a50270b188db15",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+          "function": "format_event",
+          "address": 1744,
+          "snippet": "bl #0x4cc  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "cac1f2c7eddf1b2e",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+          "function": "format_event",
+          "address": 1744,
+          "snippet": "bl #0x4cc  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "8e38be077b4c7fe2",
+      "title": "busybox 1.38.0: CVE-2026-38755",
+      "vuln_class": "known_cve",
+      "severity": "low",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash command-evaluation memory corruption with crafted shell input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38755"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1c86446e02f1fa7d",
+      "title": "Startup/service script: S20management",
+      "vuln_class": "init_script",
+      "severity": "info",
+      "confidence": 0.6,
+      "component": "/etc/init.d/S20management",
+      "rule": "fs-hardening",
+      "description": "/etc/init.d/S20management runs at boot/service start; review the services it launches as part of the attack surface.",
+      "remediation": "Disable unnecessary services.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-lumen-hardened/etc/init.d/S20management",
+          "function": "",
+          "address": 0,
+          "snippet": "-rwxr-xr-x",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "samples/sample-lumen-hardened/www/cgi-bin/diagnostics.cgi",
+      "kind": "script",
+      "size": 184,
+      "md5": "0c3c3d73358af3be33471d15fc7fdaa4",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational fixed-operation handler; never executed by the recorder.",
+        "printf \"Content-Type: text/plain\\n\\n\"",
+        "printf \"%s\\n\" \"Diagnostic operation unavailable in this fixture\""
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/bin/busybox",
+      "kind": "binary",
+      "size": 69740,
+      "md5": "2fb70814bbeeaef0d92aac5076ceb298",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/services",
+      "kind": "config",
+      "size": 89,
+      "md5": "ea3cb176ce690cd6c7c3773b3a940265",
+      "strings": [
+        "ssh 22/tcp",
+        "http 80/tcp",
+        "https 443/tcp",
+        "snmp 161/udp",
+        "domain 53/udp",
+        "ftp 21/tcp",
+        "telnet 23/tcp"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/shadow",
+      "kind": "config",
+      "size": 55,
+      "md5": "6190678a48623c347ee96c619a35f214",
+      "strings": [
+        "root:!:20000:0:99999:7:::",
+        "service:!:20000:0:99999:7:::"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/passwd",
+      "kind": "config",
+      "size": 118,
+      "md5": "88311186aaf9a34c6369e049bc6fbfe2",
+      "strings": [
+        "root:x:0:0:DEFILE educational root:/root:/bin/sh",
+        "service:x:1000:1000:DEFILE educational service:/var/empty:/bin/false"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/init.d/S20management",
+      "kind": "script",
+      "size": 125,
+      "md5": "d1e158a3ffc6dc3ee7594b020199c789",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational startup script; recording does not execute it.",
+        "/usr/sbin/lighttpd -p 8443",
+        "/usr/sbin/dropbear -p 2222"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/config/management.conf",
+      "kind": "config",
+      "size": 114,
+      "md5": "24c86350fc59315efda539ee642f6e84",
+      "strings": [
+        "# Static configuration fixture",
+        "management_network=192.0.2.0/24",
+        "admin_auth=disabled_for_demo",
+        "log_remote=192.0.2.20"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/config/video.conf",
+      "kind": "config",
+      "size": 88,
+      "md5": "649dfd85e0ee170122f1812419340b97",
+      "strings": [
+        "# Fictional capture configuration",
+        "rtsp_port=8554",
+        "anonymous_ftp_enable=0",
+        "debug_capture=0"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/config/dropbear",
+      "kind": "config",
+      "size": 63,
+      "md5": "99cfc701d49b8b86d857475474d9c7cb",
+      "strings": [
+        "config dropbear",
+        " option Port '2222'",
+        " option PasswordAuth 'off'"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/config/device.conf",
+      "kind": "config",
+      "size": 181,
+      "md5": "9291c9df2fed5ff94f47ffbc8977dc70",
+      "strings": [
+        "# DEFILE educational Lumen camera ",
+        " hardened; fictional device, no real credentials.",
+        "device_name=Lumen camera ",
+        " hardened",
+        "telnet_enable=0",
+        "debug_enable=0",
+        "upnp_enable=0",
+        "wps_enable=0"
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/etc/config/lighttpd.conf",
+      "kind": "config",
+      "size": 77,
+      "md5": "75e5d0a916450dbadfdd5c7076cf32ad",
+      "strings": [
+        "server.port = 8443",
+        "server.document-root = \"/www\"",
+        "server.username = \"service\""
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/share/DEFILE-SAMPLE.txt",
+      "kind": "other",
+      "size": 353,
+      "md5": "1d4d555566d860817e1e9fe9c416cd3c",
+      "strings": [
+        "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+        "Follow ARM camera management evidence from a CGI entry point into scripts, configuration and executable protections."
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/share/release-notes.txt",
+      "kind": "other",
+      "size": 159,
+      "md5": "5c26a667146f9a89537d3cc228bfbd7c",
+      "strings": [
+        "Fictional Lumen camera ",
+        " hardened research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed."
+      ]
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+      "kind": "binary",
+      "size": 69740,
+      "md5": "a42c845a2094e9513a4a07bf877651de",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "kind": "binary",
+      "size": 69740,
+      "md5": "9c6f58f24572438c023a9ab680f75d61",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-lumen-hardened/usr/lib/maintenance.py",
+      "kind": "script",
+      "size": 154,
+      "md5": "ceadd1e44e678630546173a092d1adac",
+      "strings": [
+        "# Educational fixed-operation implementation; no execution in recording.",
+        "def describe_maintenance():",
+        "    return {\"operation\": \"status\", \"network\": False}"
+      ]
+    }
+  ],
+  "busybox_audit": {
+    "has_busybox": true,
+    "busybox_paths": [
+      "samples/sample-lumen-hardened/bin/busybox"
+    ],
+    "compiled_in": [
+      "[",
+      "awk",
+      "echo",
+      "httpd",
+      "printf",
+      "tar",
+      "wget"
+    ],
+    "missing": [
+      "[[",
+      "acpid",
+      "add-shell",
+      "addgroup",
+      "adduser",
+      "adjtimex",
+      "ar",
+      "arp",
+      "arping",
+      "ash",
+      "base32",
+      "base64",
+      "basename",
+      "beep",
+      "blkdiscard",
+      "blkid",
+      "blockdev",
+      "bootchartd",
+      "brctl",
+      "bunzip2",
+      "bzcat",
+      "bzip2",
+      "cal",
+      "cat",
+      "catv",
+      "chat",
+      "chattr",
+      "chgrp",
+      "chmod",
+      "chown",
+      "chpasswd",
+      "chpst",
+      "chroot",
+      "chrt",
+      "chvt",
+      "cksum",
+      "clear",
+      "cmp",
+      "comm",
+      "conspy",
+      "cp",
+      "cpio",
+      "crc32",
+      "create-shell",
+      "crond",
+      "crontab",
+      "cryptpw",
+      "cttyhack",
+      "cut",
+      "date",
+      "dc",
+      "dd",
+      "deallocvt",
+      "delgroup",
+      "deluser",
+      "depmod",
+      "devmem",
+      "df",
+      "dhcprelay",
+      "diff",
+      "dirname",
+      "dmesg",
+      "dnsd",
+      "dnsdomainname",
+      "dos2unix",
+      "dpkg",
+      "dpkg-deb",
+      "du",
+      "dumpkmap",
+      "dumpleases",
+      "ed",
+      "egrep",
+      "eject",
+      "env",
+      "envdir",
+      "envuidgid",
+      "ether-wake",
+      "expand",
+      "expr",
+      "factor",
+      "fakeidentd",
+      "fallocate",
+      "false",
+      "fatattr",
+      "fbset",
+      "fbsplash",
+      "fdflush",
+      "fdformat",
+      "fdisk",
+      "fgconsole",
+      "fgrep",
+      "find",
+      "findfs",
+      "flock",
+      "fold",
+      "free",
+      "freeramdisk",
+      "fsck",
+      "fsck.minix",
+      "fsfreeze",
+      "fstrim",
+      "fsync",
+      "ftpd",
+      "ftpget",
+      "ftpput",
+      "fuser",
+      "getopt",
+      "getty",
+      "grep",
+      "groups",
+      "gunzip",
+      "gzip",
+      "halt",
+      "hd",
+      "hdparm",
+      "head",
+      "hexdump",
+      "hexedit",
+      "hostid",
+      "hostname",
+      "hush",
+      "hwclock",
+      "i2cdump",
+      "i2cget",
+      "i2cset",
+      "i2ctransfer",
+      "id",
+      "ifconfig",
+      "ifdown",
+      "ifenslave",
+      "ifplugd",
+      "ifup",
+      "inetd",
+      "init",
+      "insmod",
+      "install",
+      "ionice",
+      "iostat",
+      "ip",
+      "ipaddr",
+      "ipcalc",
+      "ipcrm",
+      "ipcs",
+      "iplink",
+      "ipneigh",
+      "iproute",
+      "iprule",
+      "iptunnel",
+      "kbd_mode",
+      "kill",
+      "killall",
+      "killall5",
+      "klogd",
+      "last",
+      "less",
+      "link",
+      "linux32",
+      "linux64",
+      "linuxrc",
+      "ln",
+      "loadfont",
+      "loadkmap",
+      "logger",
+      "login",
+      "logname",
+      "logread",
+      "losetup",
+      "lpd",
+      "lpq",
+      "lpr",
+      "ls",
+      "lsattr",
+      "lsmod",
+      "lsof",
+      "lspci",
+      "lsscsi",
+      "lsusb",
+      "lzcat",
+      "lzma",
+      "lzop",
+      "makedevs",
+      "makemime",
+      "man",
+      "md5sum",
+      "mdev",
+      "mesg",
+      "microcom",
+      "mkdir",
+      "mkdosfs",
+      "mke2fs",
+      "mkfifo",
+      "mkfs.ext2",
+      "mkfs.minix",
+      "mkfs.vfat",
+      "mknod",
+      "mkpasswd",
+      "mkswap",
+      "mktemp",
+      "modinfo",
+      "modprobe",
+      "more",
+      "mount",
+      "mountpoint",
+      "mpstat",
+      "mt",
+      "mv",
+      "nameif",
+      "nanddump",
+      "nandwrite",
+      "nbd-client",
+      "nc",
+      "netstat",
+      "nice",
+      "nl",
+      "nmeter",
+      "nohup",
+      "nologin",
+      "nproc",
+      "nsenter",
+      "nslookup",
+      "ntpd",
+      "od",
+      "openvt",
+      "partprobe",
+      "passwd",
+      "paste",
+      "patch",
+      "pgrep",
+      "pidof",
+      "ping",
+      "ping6",
+      "pipe_progress",
+      "pivot_root",
+      "pkill",
+      "pmap",
+      "popmaildir",
+      "poweroff",
+      "printenv",
+      "ps",
+      "pscan",
+      "pstree",
+      "pwd",
+      "pwdx",
+      "raidautorun",
+      "rdate",
+      "rdev",
+      "readahead",
+      "readlink",
+      "readprofile",
+      "realpath",
+      "reboot",
+      "reformime",
+      "remove-shell",
+      "renice",
+      "reset",
+      "resize",
+      "resume",
+      "rev",
+      "rm",
+      "rmdir",
+      "rmmod",
+      "route",
+      "rpm",
+      "rpm2cpio",
+      "rtcwake",
+      "run-init",
+      "run-parts",
+      "runlevel",
+      "runsv",
+      "runsvdir",
+      "rx",
+      "script",
+      "scriptreplay",
+      "sed",
+      "sendmail",
+      "seq",
+      "setarch",
+      "setconsole",
+      "setfattr",
+      "setfont",
+      "setkeycodes",
+      "setlogcons",
+      "setpriv",
+      "setserial",
+      "setsid",
+      "setuidgid",
+      "sh",
+      "sha1sum",
+      "sha256sum",
+      "sha3sum",
+      "sha512sum",
+      "showkey",
+      "shred",
+      "shuf",
+      "slattach",
+      "sleep",
+      "smemcap",
+      "softlimit",
+      "sort",
+      "split",
+      "ssl_client",
+      "start-stop-daemon",
+      "stat",
+      "strings",
+      "stty",
+      "su",
+      "sulogin",
+      "sum",
+      "sv",
+      "svc",
+      "svlogd",
+      "svok",
+      "swapoff",
+      "swapon",
+      "switch_root",
+      "sync",
+      "sysctl",
+      "syslogd",
+      "tac",
+      "tail",
+      "taskset",
+      "tc",
+      "tcpsvd",
+      "tee",
+      "telnet",
+      "telnetd",
+      "test",
+      "tftp",
+      "tftpd",
+      "time",
+      "timeout",
+      "top",
+      "touch",
+      "tr",
+      "traceroute",
+      "traceroute6",
+      "true",
+      "truncate",
+      "ts",
+      "tty",
+      "ttysize",
+      "tunctl",
+      "ubiattach",
+      "ubidetach",
+      "ubimkvol",
+      "ubirename",
+      "ubirmvol",
+      "ubirsvol",
+      "ubiupdatevol",
+      "udhcpc",
+      "udhcpc6",
+      "udhcpd",
+      "udpsvd",
+      "uevent",
+      "umount",
+      "uname",
+      "unexpand",
+      "uniq",
+      "unix2dos",
+      "unlink",
+      "unlzma",
+      "unshare",
+      "unxz",
+      "unzip",
+      "uptime",
+      "users",
+      "usleep",
+      "uudecode",
+      "uuencode",
+      "vconfig",
+      "vi",
+      "vlock",
+      "volname",
+      "wall",
+      "watch",
+      "watchdog",
+      "wc",
+      "which",
+      "who",
+      "whoami",
+      "whois",
+      "xargs",
+      "xxd",
+      "xz",
+      "xzcat",
+      "yes",
+      "zcat",
+      "zcip"
+    ],
+    "extra_commands": [
+      {
+        "path": "samples/sample-lumen-hardened/usr/sbin/video-agent",
+        "name": "video-agent",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      },
+      {
+        "path": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+        "name": "lighttpd",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      }
+    ],
+    "init_scripts": [
+      {
+        "path": "samples/sample-lumen-hardened/etc/init.d/S20management",
+        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+        "truncated": false
+      }
+    ],
+    "truncated_extra": false,
+    "truncated_init": false
+  },
+  "services": [
+    {
+      "name": "lighttpd",
+      "category": "web",
+      "binary_path": "samples/sample-lumen-hardened/usr/sbin/lighttpd",
+      "version": "1.4.76",
+      "ports": [
+        80,
+        443
+      ],
+      "port_source": "default",
+      "confidence": 0.95
+    }
+  ],
+  "tool_version": "2.8.0+defile.2",
+  "generated_at": "2026-12-31T11:46:21.721457+00:00",
+  "kernel_version": "",
+  "arch_summary": "arm",
+  "endian_summary": "little",
+  "file_count": 16,
+  "firmware_size": 210980,
+  "cert_count": 0,
+  "rsa_cert_count": 0,
+  "dir_breakdown": [
+    {
+      "name": "/usr",
+      "bytes": 140146,
+      "pct": 66.42620153569058
+    },
+    {
+      "name": "/bin",
+      "bytes": 69740,
+      "pct": 33.05526590198123
+    },
+    {
+      "name": "/etc",
+      "bytes": 910,
+      "pct": 0.43132050431320507
+    },
+    {
+      "name": "/www",
+      "bytes": 184,
+      "pct": 0.08721205801497772
+    }
+  ],
+  "dir_chart_renderer": "",
+  "demo_provenance": {
+    "recorded": true,
+    "educational_fixture": true,
+    "synthetic_version_banners": true,
+    "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_reviewed_at": "2026-12-31",
+    "binaries_executed": false
+  }
+}

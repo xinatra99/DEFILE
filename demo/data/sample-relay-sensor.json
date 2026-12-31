@@ -1,0 +1,2861 @@
+{
+  "target": "samples/sample-relay-sensor",
+  "binaries": [
+    {
+      "path": "samples/sample-relay-sensor/bin/busybox",
+      "sha256": "d40d359ce365e1b25b172d32b0b34a8f6e0642d9a5a74a5da596be211061159c",
+      "md5": "71b6f3b10d9e7e2d12ac1d7de16375f3",
+      "format": "elf",
+      "arch": "arm",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv+hardfloat",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "partial",
+        "pie": false,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "abort",
+        "abort@GLIBC_2.4",
+        "getenv",
+        "getenv@GLIBC_2.4",
+        "printf",
+        "printf@GLIBC_2.4",
+        "puts",
+        "puts@GLIBC_2.4",
+        "strcpy",
+        "strcpy@GLIBC_2.4"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 66388,
+          "size": 12,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "8e431540294c9011"
+        },
+        {
+          "name": "sub_10374",
+          "address": 66420,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_10380",
+          "address": 66432,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_1038c",
+          "address": 66444,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_10398",
+          "address": 66456,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_103a4",
+          "address": 66468,
+          "size": 24,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e0e05df6b8697c0a"
+        },
+        {
+          "name": "sub_103bc",
+          "address": 66492,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "_start",
+          "address": 66504,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a698717016d043dd"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 66556,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "9fe8919f4f865608"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 66592,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "8b099df8187668f0"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 66628,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "12e7b610b010321f"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 66672,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5e0f9e76bac6dd95"
+        },
+        {
+          "name": "sub_1047c",
+          "address": 66684,
+          "size": 24,
+          "calls": [
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "ceed95eb6d320c2c"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 66708,
+          "size": 4,
+          "calls": [
+            "register_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "cde7027a2bd73e0e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 66712,
+          "size": 38,
+          "calls": [
+            "strcpy",
+            "puts"
+          ],
+          "callees_imported": [
+            "strcpy",
+            "puts"
+          ],
+          "fingerprint": "f1f6a38005229432"
+        },
+        {
+          "name": "format_event",
+          "address": 66750,
+          "size": 22,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "af39aee269ac22f9"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 66772,
+          "size": 28,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07f43e6cb33eaf61"
+        },
+        {
+          "name": "review_request_path",
+          "address": 66800,
+          "size": 52,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "68b5e22a07102dc9"
+        },
+        {
+          "name": "main",
+          "address": 66852,
+          "size": 46,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "1d1ba17008059bc0"
+        },
+        {
+          "name": "_fini",
+          "address": 66900,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f99382934bf653a3"
+        }
+      ],
+      "strings": [
+        "v}CuoW",
+        "/lib/ld-linux-armhf.so.3",
+        "strcpy",
+        "puts",
+        "__libc_start_main",
+        "getenv",
+        "printf",
+        "abort",
+        "libc.so.6",
+        "GLIBC_2.4",
+        "GLIBC_2.34",
+        "__gmon_start__",
+        "x`xh",
+        "x`xh",
+        "x`{h",
+        "BusyBox v1.38.0 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "echo",
+        "printf",
+        "wget",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi",
+        "crt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "all_implied_fbits",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "printf@GLIBC_2.4",
+        "__bss_start__",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "strcpy@GLIBC_2.4",
+        "format_event",
+        "getenv@GLIBC_2.4",
+        "review_request_path",
+        "__data_start",
+        "puts@GLIBC_2.4",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "abort@GLIBC_2.4",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rel.dyn",
+        ".rel.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".ARM.exidx",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": [
+        "cve-bin-tool unavailable or disabled (required dependency; pip install cve-bin-tool) \u2014 CVE coverage limited to the small built-in banner DB"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "sha256": "86428dd670e24cd57fc4af9ab8028acff9a0d85bb8161b44ea4b85cc17d0e607",
+      "md5": "91c9d808fb24950e0df61ea7277ac354",
+      "format": "elf",
+      "arch": "arm",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv+hardfloat",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "partial",
+        "pie": false,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "abort",
+        "abort@GLIBC_2.4",
+        "getenv",
+        "getenv@GLIBC_2.4",
+        "printf",
+        "printf@GLIBC_2.4",
+        "puts",
+        "puts@GLIBC_2.4",
+        "strcpy",
+        "strcpy@GLIBC_2.4"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 66388,
+          "size": 12,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "8e431540294c9011"
+        },
+        {
+          "name": "sub_10374",
+          "address": 66420,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_10380",
+          "address": 66432,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_1038c",
+          "address": 66444,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_10398",
+          "address": 66456,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_103a4",
+          "address": 66468,
+          "size": 24,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e0e05df6b8697c0a"
+        },
+        {
+          "name": "sub_103bc",
+          "address": 66492,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "_start",
+          "address": 66504,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a698717016d043dd"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 66556,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "9fe8919f4f865608"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 66592,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "8b099df8187668f0"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 66628,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "12e7b610b010321f"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 66672,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5e0f9e76bac6dd95"
+        },
+        {
+          "name": "sub_1047c",
+          "address": 66684,
+          "size": 24,
+          "calls": [
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "ceed95eb6d320c2c"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 66708,
+          "size": 4,
+          "calls": [
+            "register_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "cde7027a2bd73e0e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 66712,
+          "size": 38,
+          "calls": [
+            "strcpy",
+            "puts"
+          ],
+          "callees_imported": [
+            "strcpy",
+            "puts"
+          ],
+          "fingerprint": "f1f6a38005229432"
+        },
+        {
+          "name": "format_event",
+          "address": 66750,
+          "size": 22,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "af39aee269ac22f9"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 66772,
+          "size": 28,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07f43e6cb33eaf61"
+        },
+        {
+          "name": "review_request_path",
+          "address": 66800,
+          "size": 52,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "68b5e22a07102dc9"
+        },
+        {
+          "name": "main",
+          "address": 66852,
+          "size": 46,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "1d1ba17008059bc0"
+        },
+        {
+          "name": "_fini",
+          "address": 66900,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f99382934bf653a3"
+        }
+      ],
+      "strings": [
+        "#`/lib/ld-linux-armhf.so.3",
+        "strcpy",
+        "puts",
+        "__libc_start_main",
+        "getenv",
+        "printf",
+        "abort",
+        "libc.so.6",
+        "GLIBC_2.4",
+        "GLIBC_2.34",
+        "__gmon_start__",
+        "x`xh",
+        "x`xh",
+        "x`{h",
+        "dropbear_2025.88 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi",
+        "crt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "all_implied_fbits",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "printf@GLIBC_2.4",
+        "__bss_start__",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "strcpy@GLIBC_2.4",
+        "format_event",
+        "getenv@GLIBC_2.4",
+        "review_request_path",
+        "__data_start",
+        "puts@GLIBC_2.4",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "abort@GLIBC_2.4",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rel.dyn",
+        ".rel.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".ARM.exidx",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "sha256": "c10b1614a39612975f9e8f4581762b25837b6293309da1bd2f29da7499e2a790",
+      "md5": "21a3d6cf24bf55a305cdc8cffd1eae71",
+      "format": "elf",
+      "arch": "arm",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv+hardfloat",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "partial",
+        "pie": false,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "abort",
+        "abort@GLIBC_2.4",
+        "getenv",
+        "getenv@GLIBC_2.4",
+        "printf",
+        "printf@GLIBC_2.4",
+        "puts",
+        "puts@GLIBC_2.4",
+        "strcpy",
+        "strcpy@GLIBC_2.4"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 66388,
+          "size": 12,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "8e431540294c9011"
+        },
+        {
+          "name": "sub_10374",
+          "address": 66420,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_10380",
+          "address": 66432,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_1038c",
+          "address": 66444,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_10398",
+          "address": 66456,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "sub_103a4",
+          "address": 66468,
+          "size": 24,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "e0e05df6b8697c0a"
+        },
+        {
+          "name": "sub_103bc",
+          "address": 66492,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c54483669fff307b"
+        },
+        {
+          "name": "_start",
+          "address": 66504,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a698717016d043dd"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 66556,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "9fe8919f4f865608"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 66592,
+          "size": 36,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "8b099df8187668f0"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 66628,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "12e7b610b010321f"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 66672,
+          "size": 12,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5e0f9e76bac6dd95"
+        },
+        {
+          "name": "sub_1047c",
+          "address": 66684,
+          "size": 24,
+          "calls": [
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "ceed95eb6d320c2c"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 66708,
+          "size": 4,
+          "calls": [
+            "register_tm_clones"
+          ],
+          "callees_imported": [],
+          "fingerprint": "cde7027a2bd73e0e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 66712,
+          "size": 38,
+          "calls": [
+            "strcpy",
+            "puts"
+          ],
+          "callees_imported": [
+            "strcpy",
+            "puts"
+          ],
+          "fingerprint": "f1f6a38005229432"
+        },
+        {
+          "name": "format_event",
+          "address": 66750,
+          "size": 22,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "af39aee269ac22f9"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 66772,
+          "size": 28,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07f43e6cb33eaf61"
+        },
+        {
+          "name": "review_request_path",
+          "address": 66800,
+          "size": 52,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "68b5e22a07102dc9"
+        },
+        {
+          "name": "main",
+          "address": 66852,
+          "size": 46,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "1d1ba17008059bc0"
+        },
+        {
+          "name": "_fini",
+          "address": 66900,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f99382934bf653a3"
+        }
+      ],
+      "strings": [
+        "m&;[",
+        ".Ey#",
+        "/lib/ld-linux-armhf.so.3",
+        "strcpy",
+        "puts",
+        "__libc_start_main",
+        "getenv",
+        "printf",
+        "abort",
+        "libc.so.6",
+        "GLIBC_2.4",
+        "GLIBC_2.34",
+        "__gmon_start__",
+        "x`xh",
+        "x`xh",
+        "x`{h",
+        "DEFILE telemetry collector ",
+        " no real sensor implementation",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi",
+        "crt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "all_implied_fbits",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "printf@GLIBC_2.4",
+        "__bss_start__",
+        "_edata",
+        "copy_profile",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "strcpy@GLIBC_2.4",
+        "format_event",
+        "getenv@GLIBC_2.4",
+        "review_request_path",
+        "__data_start",
+        "puts@GLIBC_2.4",
+        "__gmon_start__",
+        "__dso_handle",
+        "_IO_stdin_used",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "abort@GLIBC_2.4",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rel.dyn",
+        ".rel.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".ARM.exidx",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    }
+  ],
+  "scripts": [
+    {
+      "path": "samples/sample-relay-sensor/www/cgi-bin/diagnostics.cgi",
+      "kind": "shell",
+      "findings": 1,
+      "sha256": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+      "md5": "b6ecf3e2dea3e02b2bf3007ea8eebdd8"
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/init.d/S20management",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+    },
+    {
+      "path": "samples/sample-relay-sensor/www/status.php",
+      "kind": "php",
+      "findings": 1,
+      "sha256": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+      "md5": "79f34d438b57e555fc5b77fa735ca2e4"
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/lib/maintenance.py",
+      "kind": "python",
+      "findings": 1,
+      "sha256": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5",
+      "md5": "1e3329daf4cb919dfa1948a01a5c9abf"
+    }
+  ],
+  "components": [
+    {
+      "name": "busybox",
+      "version": "1.38.0",
+      "binaries": [
+        "samples/sample-relay-sensor/bin/busybox"
+      ],
+      "cve_ids": [
+        "CVE-2026-157324",
+        "CVE-2026-38753",
+        "CVE-2026-38754",
+        "CVE-2026-38755"
+      ]
+    },
+    {
+      "name": "dropbear",
+      "version": "2025.88",
+      "binaries": [
+        "samples/sample-relay-sensor/usr/sbin/dropbear"
+      ],
+      "cve_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "b8f32da9fd1d24e1",
+      "title": "World-readable shadow",
+      "vuln_class": "weak_permissions",
+      "severity": "high",
+      "confidence": 0.85,
+      "component": "/etc/shadow",
+      "rule": "fs-hardening",
+      "description": "/etc/shadow contains password hashes and is world-readable.",
+      "remediation": "chmod 600 (root-only).",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/shadow",
+          "function": "",
+          "address": 0,
+          "snippet": "-rw-r--r--",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1d673700cc769259",
+      "title": "Call to unsafe function strcpy() in copy_profile",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.8,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "unsafe-api",
+      "description": "strcpy: unbounded copy into fixed buffer.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "copy_profile",
+          "address": 66728,
+          "snippet": "blx #0x1038c  <strcpy>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "7df0eb6eaf5371c5",
+      "title": "Call to unsafe function strcpy() in copy_profile",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.8,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "unsafe-api",
+      "description": "strcpy: unbounded copy into fixed buffer.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "copy_profile",
+          "address": 66728,
+          "snippet": "blx #0x1038c  <strcpy>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b40f87c3c996c1b1",
+      "title": "Call to unsafe function strcpy() in copy_profile",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.8,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "unsafe-api",
+      "description": "strcpy: unbounded copy into fixed buffer.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "copy_profile",
+          "address": 66728,
+          "snippet": "blx #0x1038c  <strcpy>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "9b9a085226703107",
+      "title": "eval on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-relay-sensor/www/cgi-bin/diagnostics.cgi",
+      "rule": "script-cmd-injection",
+      "description": "eval re-parses and executes a constructed string; if any part is attacker-influenced this is command injection.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; quote variables; use fixed argument vectors.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/www/cgi-bin/diagnostics.cgi",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "eval \"$query\"",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "a61096bd57e016ae",
+      "title": "PHP command execution on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-relay-sensor/www/status.php",
+      "rule": "script-cmd-injection:php",
+      "description": "Untrusted/dynamic data reaches a PHP shell-exec sink; shell metacharacters in the input yield command injection.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/www/status.php",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "system($query);",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "3d32e23429b2f13d",
+      "title": "Python os.system/os.popen on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-relay-sensor/usr/lib/maintenance.py",
+      "rule": "script-cmd-injection:python",
+      "description": "Dynamic data passed to os.system/os.popen runs through the shell.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/lib/maintenance.py",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "os.system(command)",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "6b4e27409e875b5d",
+      "title": "passwd: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/passwd",
+      "rule": "non-busybox-command",
+      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/passwd",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "ca161a381156260b",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/config/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5967145761c7d537",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/usr/sbin/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/usr/sbin/dropbear is a standalone ELF binary implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /usr/sbin/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "7ffa156523d67561",
+      "title": "Hardcoded credential (admin_password)",
+      "vuln_class": "hardcoded_credential",
+      "severity": "high",
+      "confidence": 0.6,
+      "component": "samples/sample-relay-sensor/etc/config/management.conf",
+      "rule": "embedded-secret",
+      "description": "Assignment of admin_password to a literal value.",
+      "remediation": "Do not ship literal credentials; load from provisioned secure storage.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/management.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "admin_password=DEM\u2026RD (len 29)",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "a6633552489beaf7",
+      "title": "Telnet service enabled in config",
+      "vuln_class": "insecure_service_enabled",
+      "severity": "high",
+      "confidence": 0.6,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: Telnet service enabled in config -- `telnet_enable=1`",
+      "remediation": "Disable telnet; use SSH with key auth or a local-only management interface instead.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "telnet_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "7bb2ce7c83d6a5fe",
+      "title": "Untrusted input from getenv() may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.5,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink strcpy() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() -> ... -> strcpy()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "copy_profile",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "6b4f857475ce74a3",
+      "title": "Untrusted input from getenv() may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.5,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink strcpy() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() -> ... -> strcpy()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "copy_profile",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "7860f1ebe517238b",
+      "title": "Untrusted input from getenv() may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.5,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink strcpy() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() -> ... -> strcpy()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "copy_profile",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5f474fa3846a5621",
+      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "copy_profile @ dropbear (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "898d02f7df98c1a2",
+      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "copy_profile @ telemetry-agent (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c320e160f848ff8e",
+      "title": "Cross-binary: getenv() in dropbear may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "copy_profile @ busybox (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "fea98994a70858e0",
+      "title": "Cross-binary: getenv() in dropbear may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "copy_profile @ telemetry-agent (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d319173f8ee0ce2f",
+      "title": "Cross-binary: getenv() in telemetry-agent may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ telemetry-agent",
+            "normalize_profile @ telemetry-agent",
+            "copy_profile @ busybox (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "52272be4c00f6961",
+      "title": "Cross-binary: getenv() in telemetry-agent may reach strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "high",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ telemetry-agent",
+            "normalize_profile @ telemetry-agent",
+            "copy_profile @ dropbear (cross)",
+            "strcpy()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "57b70a2cc4a53d1c",
+      "title": "busybox 1.38.0: CVE-2026-157324",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "CGI proxy-environment injection in BusyBox httpd; review whether CGI invokes outbound HTTP clients.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-157324"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "97554349a3f947ac",
+      "title": "busybox 1.38.0: CVE-2026-38754",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash word-splitting heap overflow; review untrusted shell-script handling.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38754"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "46202641c9c6c3b6",
+      "title": "busybox 1.38.0: CVE-2026-38753",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox awk substitution use-after-free with crafted AWK input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38753"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "a469c62319a0bc8e",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b5946bd247992ded",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "02ad23c156ade785",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "13ad02aa691732a8",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ dropbear (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "9b6afe8e4b23e724",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ telemetry-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "3441ade758a519f4",
+      "title": "Cross-binary: getenv() in dropbear may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "270abfc5c1dd90ba",
+      "title": "Cross-binary: getenv() in dropbear may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "format_event @ telemetry-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "39c707b747b26098",
+      "title": "Cross-binary: getenv() in telemetry-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ telemetry-agent",
+            "normalize_profile @ telemetry-agent",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "2eb96d204fdf23cf",
+      "title": "Cross-binary: getenv() in telemetry-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "review_request_path",
+          "address": 66800,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ telemetry-agent",
+            "normalize_profile @ telemetry-agent",
+            "format_event @ dropbear (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "23f857539a89441e",
+      "title": "WPS enabled in config",
+      "vuln_class": "weak_wifi_config",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: WPS enabled in config -- `wps_enable=1`",
+      "remediation": "Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "wps_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "020aed8fd229460e",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-relay-sensor/bin/busybox",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "format_event",
+          "address": 66760,
+          "snippet": "blx #0x10380  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "82af8c59234485b4",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
+          "function": "format_event",
+          "address": 66760,
+          "snippet": "blx #0x10380  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "e304a266a90a1c43",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+          "function": "format_event",
+          "address": 66760,
+          "snippet": "blx #0x10380  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "dbcb9d6ae443791b",
+      "title": "busybox 1.38.0: CVE-2026-38755",
+      "vuln_class": "known_cve",
+      "severity": "low",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash command-evaluation memory corruption with crafted shell input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38755"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b6238d6b7b72dac0",
+      "title": "Debug/verbose mode enabled in config",
+      "vuln_class": "debug_mode_enabled",
+      "severity": "low",
+      "confidence": 0.4,
+      "component": "/etc/config/telemetry.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/telemetry.conf: Debug/verbose mode enabled in config -- `debug_enable=1`",
+      "remediation": "Disable debug logging in production builds; it can leak internal state and credentials.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/telemetry.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "debug_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b41c2f53844a023d",
+      "title": "Debug/verbose mode enabled in config",
+      "vuln_class": "debug_mode_enabled",
+      "severity": "low",
+      "confidence": 0.4,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: Debug/verbose mode enabled in config -- `debug_enable=1`",
+      "remediation": "Disable debug logging in production builds; it can leak internal state and credentials.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "debug_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c73e7ef4c9872de0",
+      "title": "UPnP enabled in config",
+      "vuln_class": "expanded_attack_surface",
+      "severity": "low",
+      "confidence": 0.35,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: UPnP enabled in config -- `upnp_enable=1`",
+      "remediation": "Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "upnp_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "ca63ff43c48244e6",
+      "title": "Startup/service script: S20management",
+      "vuln_class": "init_script",
+      "severity": "info",
+      "confidence": 0.6,
+      "component": "/etc/init.d/S20management",
+      "rule": "fs-hardening",
+      "description": "/etc/init.d/S20management runs at boot/service start; review the services it launches as part of the attack surface.",
+      "remediation": "Disable unnecessary services.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-relay-sensor/etc/init.d/S20management",
+          "function": "",
+          "address": 0,
+          "snippet": "-rwxr-xr-x",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "samples/sample-relay-sensor/www/status.php",
+      "kind": "script",
+      "size": 144,
+      "md5": "79f34d438b57e555fc5b77fa735ca2e4",
+      "strings": [
+        "<?php",
+        "// STATIC-ANALYSIS FIXTURE. Never served or executed.",
+        "function status_fixture() {",
+        "    $query = $_GET[\"diagnostic\"];",
+        "    system($query);"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/www/cgi-bin/diagnostics.cgi",
+      "kind": "script",
+      "size": 153,
+      "md5": "b6ecf3e2dea3e02b2bf3007ea8eebdd8",
+      "strings": [
+        "#!/bin/sh",
+        "# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.",
+        "diagnostic_fixture() {",
+        "    query=\"$QUERY_STRING\"",
+        "    eval \"$query\""
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/bin/busybox",
+      "kind": "binary",
+      "size": 69380,
+      "md5": "71b6f3b10d9e7e2d12ac1d7de16375f3",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/services",
+      "kind": "config",
+      "size": 89,
+      "md5": "ea3cb176ce690cd6c7c3773b3a940265",
+      "strings": [
+        "ssh 22/tcp",
+        "http 80/tcp",
+        "https 443/tcp",
+        "snmp 161/udp",
+        "domain 53/udp",
+        "ftp 21/tcp",
+        "telnet 23/tcp"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/shadow",
+      "kind": "config",
+      "size": 55,
+      "md5": "6190678a48623c347ee96c619a35f214",
+      "strings": [
+        "root:!:20000:0:99999:7:::",
+        "service:!:20000:0:99999:7:::"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/passwd",
+      "kind": "config",
+      "size": 118,
+      "md5": "88311186aaf9a34c6369e049bc6fbfe2",
+      "strings": [
+        "root:x:0:0:DEFILE educational root:/root:/bin/sh",
+        "service:x:1000:1000:DEFILE educational service:/var/empty:/bin/false"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/init.d/S20management",
+      "kind": "script",
+      "size": 125,
+      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational startup script; recording does not execute it.",
+        "/usr/sbin/lighttpd -p 8080",
+        "/usr/sbin/dropbear -p 2222"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/config/management.conf",
+      "kind": "config",
+      "size": 130,
+      "md5": "eddc8b8c4011d1611e2a1e017cf537a3",
+      "strings": [
+        "# Static configuration fixture",
+        "management_network=192.0.2.0/24",
+        "admin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD",
+        "log_remote=192.0.2.20"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/config/telemetry.conf",
+      "kind": "config",
+      "size": 125,
+      "md5": "d07db54b9b1e7151a41ecb426a66515f",
+      "strings": [
+        "# Documentation-only endpoint; no requests are made",
+        "collector=https://telemetry.example.invalid",
+        "batch_size=64",
+        "debug_enable=1"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/config/dropbear",
+      "kind": "config",
+      "size": 63,
+      "md5": "99cfc701d49b8b86d857475474d9c7cb",
+      "strings": [
+        "config dropbear",
+        " option Port '2222'",
+        " option PasswordAuth 'off'"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/config/device.conf",
+      "kind": "config",
+      "size": 193,
+      "md5": "5eccc14b6e8488ace8f32a4565be5336",
+      "strings": [
+        "# DEFILE educational Relay telemetry hub ",
+        " Thumb-2; fictional device, no real credentials.",
+        "device_name=Relay telemetry hub ",
+        " Thumb-2",
+        "telnet_enable=1",
+        "debug_enable=1",
+        "upnp_enable=1",
+        "wps_enable=1"
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/etc/config/lighttpd.conf",
+      "kind": "config",
+      "size": 74,
+      "md5": "4cdab36432e19a3f1f7db48e87ea115d",
+      "strings": [
+        "server.port = 8080",
+        "server.document-root = \"/www\"",
+        "server.username = \"root\""
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/share/DEFILE-SAMPLE.txt",
+      "kind": "other",
+      "size": 346,
+      "md5": "2b8f9eb507c139ce0c85302f3c7dd996",
+      "strings": [
+        "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+        "Inspect mixed-width Thumb instructions, recovered function metadata and a small telemetry service filesystem."
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/share/release-notes.txt",
+      "kind": "other",
+      "size": 165,
+      "md5": "ce516f57fb1f33ad43749dc78517d3ac",
+      "strings": [
+        "Fictional Relay telemetry hub ",
+        " Thumb-2 research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed."
+      ]
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "kind": "binary",
+      "size": 69380,
+      "md5": "91c9d808fb24950e0df61ea7277ac354",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+      "kind": "binary",
+      "size": 69380,
+      "md5": "21a3d6cf24bf55a305cdc8cffd1eae71",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-relay-sensor/usr/lib/maintenance.py",
+      "kind": "script",
+      "size": 178,
+      "md5": "1e3329daf4cb919dfa1948a01a5c9abf",
+      "strings": [
+        "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.",
+        "import os",
+        "def maintenance_fixture():",
+        "    command = os.environ.get(\"QUERY_STRING\", \"\")",
+        "    os.system(command)"
+      ]
+    }
+  ],
+  "busybox_audit": {
+    "has_busybox": true,
+    "busybox_paths": [
+      "samples/sample-relay-sensor/bin/busybox"
+    ],
+    "compiled_in": [
+      "awk",
+      "echo",
+      "printf",
+      "tar",
+      "wget"
+    ],
+    "missing": [
+      "[",
+      "[[",
+      "acpid",
+      "add-shell",
+      "addgroup",
+      "adduser",
+      "adjtimex",
+      "ar",
+      "arp",
+      "arping",
+      "ash",
+      "base32",
+      "base64",
+      "basename",
+      "beep",
+      "blkdiscard",
+      "blkid",
+      "blockdev",
+      "bootchartd",
+      "brctl",
+      "bunzip2",
+      "bzcat",
+      "bzip2",
+      "cal",
+      "cat",
+      "catv",
+      "chat",
+      "chattr",
+      "chgrp",
+      "chmod",
+      "chown",
+      "chpasswd",
+      "chpst",
+      "chroot",
+      "chrt",
+      "chvt",
+      "cksum",
+      "clear",
+      "cmp",
+      "comm",
+      "conspy",
+      "cp",
+      "cpio",
+      "crc32",
+      "create-shell",
+      "crond",
+      "crontab",
+      "cryptpw",
+      "cttyhack",
+      "cut",
+      "date",
+      "dc",
+      "dd",
+      "deallocvt",
+      "delgroup",
+      "deluser",
+      "depmod",
+      "devmem",
+      "df",
+      "dhcprelay",
+      "diff",
+      "dirname",
+      "dmesg",
+      "dnsd",
+      "dnsdomainname",
+      "dos2unix",
+      "dpkg",
+      "dpkg-deb",
+      "du",
+      "dumpkmap",
+      "dumpleases",
+      "ed",
+      "egrep",
+      "eject",
+      "env",
+      "envdir",
+      "envuidgid",
+      "ether-wake",
+      "expand",
+      "expr",
+      "factor",
+      "fakeidentd",
+      "fallocate",
+      "false",
+      "fatattr",
+      "fbset",
+      "fbsplash",
+      "fdflush",
+      "fdformat",
+      "fdisk",
+      "fgconsole",
+      "fgrep",
+      "find",
+      "findfs",
+      "flock",
+      "fold",
+      "free",
+      "freeramdisk",
+      "fsck",
+      "fsck.minix",
+      "fsfreeze",
+      "fstrim",
+      "fsync",
+      "ftpd",
+      "ftpget",
+      "ftpput",
+      "fuser",
+      "getopt",
+      "getty",
+      "grep",
+      "groups",
+      "gunzip",
+      "gzip",
+      "halt",
+      "hd",
+      "hdparm",
+      "head",
+      "hexdump",
+      "hexedit",
+      "hostid",
+      "hostname",
+      "httpd",
+      "hush",
+      "hwclock",
+      "i2cdump",
+      "i2cget",
+      "i2cset",
+      "i2ctransfer",
+      "id",
+      "ifconfig",
+      "ifdown",
+      "ifenslave",
+      "ifplugd",
+      "ifup",
+      "inetd",
+      "init",
+      "insmod",
+      "install",
+      "ionice",
+      "iostat",
+      "ip",
+      "ipaddr",
+      "ipcalc",
+      "ipcrm",
+      "ipcs",
+      "iplink",
+      "ipneigh",
+      "iproute",
+      "iprule",
+      "iptunnel",
+      "kbd_mode",
+      "kill",
+      "killall",
+      "killall5",
+      "klogd",
+      "last",
+      "less",
+      "link",
+      "linux32",
+      "linux64",
+      "linuxrc",
+      "ln",
+      "loadfont",
+      "loadkmap",
+      "logger",
+      "login",
+      "logname",
+      "logread",
+      "losetup",
+      "lpd",
+      "lpq",
+      "lpr",
+      "ls",
+      "lsattr",
+      "lsmod",
+      "lsof",
+      "lspci",
+      "lsscsi",
+      "lsusb",
+      "lzcat",
+      "lzma",
+      "lzop",
+      "makedevs",
+      "makemime",
+      "man",
+      "md5sum",
+      "mdev",
+      "mesg",
+      "microcom",
+      "mkdir",
+      "mkdosfs",
+      "mke2fs",
+      "mkfifo",
+      "mkfs.ext2",
+      "mkfs.minix",
+      "mkfs.vfat",
+      "mknod",
+      "mkpasswd",
+      "mkswap",
+      "mktemp",
+      "modinfo",
+      "modprobe",
+      "more",
+      "mount",
+      "mountpoint",
+      "mpstat",
+      "mt",
+      "mv",
+      "nameif",
+      "nanddump",
+      "nandwrite",
+      "nbd-client",
+      "nc",
+      "netstat",
+      "nice",
+      "nl",
+      "nmeter",
+      "nohup",
+      "nologin",
+      "nproc",
+      "nsenter",
+      "nslookup",
+      "ntpd",
+      "od",
+      "openvt",
+      "partprobe",
+      "passwd",
+      "paste",
+      "patch",
+      "pgrep",
+      "pidof",
+      "ping",
+      "ping6",
+      "pipe_progress",
+      "pivot_root",
+      "pkill",
+      "pmap",
+      "popmaildir",
+      "poweroff",
+      "printenv",
+      "ps",
+      "pscan",
+      "pstree",
+      "pwd",
+      "pwdx",
+      "raidautorun",
+      "rdate",
+      "rdev",
+      "readahead",
+      "readlink",
+      "readprofile",
+      "realpath",
+      "reboot",
+      "reformime",
+      "remove-shell",
+      "renice",
+      "reset",
+      "resize",
+      "resume",
+      "rev",
+      "rm",
+      "rmdir",
+      "rmmod",
+      "route",
+      "rpm",
+      "rpm2cpio",
+      "rtcwake",
+      "run-init",
+      "run-parts",
+      "runlevel",
+      "runsv",
+      "runsvdir",
+      "rx",
+      "script",
+      "scriptreplay",
+      "sed",
+      "sendmail",
+      "seq",
+      "setarch",
+      "setconsole",
+      "setfattr",
+      "setfont",
+      "setkeycodes",
+      "setlogcons",
+      "setpriv",
+      "setserial",
+      "setsid",
+      "setuidgid",
+      "sh",
+      "sha1sum",
+      "sha256sum",
+      "sha3sum",
+      "sha512sum",
+      "showkey",
+      "shred",
+      "shuf",
+      "slattach",
+      "sleep",
+      "smemcap",
+      "softlimit",
+      "sort",
+      "split",
+      "ssl_client",
+      "start-stop-daemon",
+      "stat",
+      "strings",
+      "stty",
+      "su",
+      "sulogin",
+      "sum",
+      "sv",
+      "svc",
+      "svlogd",
+      "svok",
+      "swapoff",
+      "swapon",
+      "switch_root",
+      "sync",
+      "sysctl",
+      "syslogd",
+      "tac",
+      "tail",
+      "taskset",
+      "tc",
+      "tcpsvd",
+      "tee",
+      "telnet",
+      "telnetd",
+      "test",
+      "tftp",
+      "tftpd",
+      "time",
+      "timeout",
+      "top",
+      "touch",
+      "tr",
+      "traceroute",
+      "traceroute6",
+      "true",
+      "truncate",
+      "ts",
+      "tty",
+      "ttysize",
+      "tunctl",
+      "ubiattach",
+      "ubidetach",
+      "ubimkvol",
+      "ubirename",
+      "ubirmvol",
+      "ubirsvol",
+      "ubiupdatevol",
+      "udhcpc",
+      "udhcpc6",
+      "udhcpd",
+      "udpsvd",
+      "uevent",
+      "umount",
+      "uname",
+      "unexpand",
+      "uniq",
+      "unix2dos",
+      "unlink",
+      "unlzma",
+      "unshare",
+      "unxz",
+      "unzip",
+      "uptime",
+      "users",
+      "usleep",
+      "uudecode",
+      "uuencode",
+      "vconfig",
+      "vi",
+      "vlock",
+      "volname",
+      "wall",
+      "watch",
+      "watchdog",
+      "wc",
+      "which",
+      "who",
+      "whoami",
+      "whois",
+      "xargs",
+      "xxd",
+      "xz",
+      "xzcat",
+      "yes",
+      "zcat",
+      "zcip"
+    ],
+    "extra_commands": [
+      {
+        "path": "samples/sample-relay-sensor/usr/sbin/dropbear",
+        "name": "dropbear",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      },
+      {
+        "path": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
+        "name": "telemetry-agent",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      }
+    ],
+    "init_scripts": [
+      {
+        "path": "samples/sample-relay-sensor/etc/init.d/S20management",
+        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "truncated": false
+      }
+    ],
+    "truncated_extra": false,
+    "truncated_init": false
+  },
+  "services": [
+    {
+      "name": "Dropbear SSH",
+      "category": "ssh",
+      "binary_path": "samples/sample-relay-sensor/usr/sbin/dropbear",
+      "version": "2025.88",
+      "ports": [
+        2222
+      ],
+      "port_source": "config",
+      "confidence": 0.95
+    }
+  ],
+  "tool_version": "2.8.0+defile.2",
+  "generated_at": "2026-12-31T11:46:22.537782+00:00",
+  "kernel_version": "",
+  "arch_summary": "arm",
+  "endian_summary": "little",
+  "file_count": 17,
+  "firmware_size": 210098,
+  "cert_count": 0,
+  "rsa_cert_count": 0,
+  "dir_breakdown": [
+    {
+      "name": "/usr",
+      "bytes": 139449,
+      "pct": 66.37331150225133
+    },
+    {
+      "name": "/bin",
+      "bytes": 69380,
+      "pct": 33.02268465192434
+    },
+    {
+      "name": "/etc",
+      "bytes": 972,
+      "pct": 0.46264124361012476
+    },
+    {
+      "name": "/www",
+      "bytes": 297,
+      "pct": 0.1413626022142048
+    }
+  ],
+  "dir_chart_renderer": "",
+  "demo_provenance": {
+    "recorded": true,
+    "educational_fixture": true,
+    "synthetic_version_banners": true,
+    "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_reviewed_at": "2026-12-31",
+    "binaries_executed": false
+  }
+}

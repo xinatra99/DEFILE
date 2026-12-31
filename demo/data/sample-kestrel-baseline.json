@@ -1,0 +1,1631 @@
+{
+  "target": "samples/sample-kestrel-baseline",
+  "binaries": [
+    {
+      "path": "samples/sample-kestrel-baseline/bin/busybox",
+      "sha256": "a04980ba204175bfd53960cbacd230864a0492f2278f04145aaff3be04a7e1db",
+      "md5": "9a5d23475d997d40cc7fced5d37d7af0",
+      "format": "elf",
+      "arch": "mips",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv",
+      "libc": "",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "none",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "getenv",
+        "printf",
+        "puts",
+        "strcpy"
+      ],
+      "exports": [
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "copy_profile",
+          "address": 66768,
+          "size": 100,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c7b278b923e6d4c1"
+        },
+        {
+          "name": "format_event",
+          "address": 66868,
+          "size": 72,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "082d72e766818de4"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 66940,
+          "size": 96,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "dff34ff8cdc1507d"
+        },
+        {
+          "name": "review_request_path",
+          "address": 67036,
+          "size": 172,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "804690d8b287fdc1"
+        },
+        {
+          "name": "main",
+          "address": 67208,
+          "size": 124,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "4287d433981e96b4"
+        }
+      ],
+      "strings": [
+        "copy_profile",
+        "strcpy",
+        "puts",
+        "format_event",
+        "printf",
+        "normalize_profile",
+        "review_request_path",
+        "getenv",
+        "main",
+        "component_banner",
+        "fixture_notice",
+        "applet_names",
+        "BusyBox v1.30.1 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "echo",
+        "printf",
+        "httpd",
+        "wget",
+        "telnetd",
+        "tftpd",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "Linker: Ubuntu LLD 21.1.8",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        ".note.gnu.build-id",
+        ".MIPS.abiflags",
+        ".reginfo",
+        ".dynsym",
+        ".hash",
+        ".dynamic",
+        ".dynstr",
+        ".rodata",
+        ".text",
+        ".data",
+        ".got",
+        ".bss",
+        ".mdebug.abi32",
+        ".pdr",
+        ".comment",
+        ".symtab",
+        ".shstrtab",
+        ".strtab",
+        "workbench.c",
+        "$.str",
+        "$.str.1",
+        "copy_profile",
+        "_gp_disp",
+        "strcpy",
+        "puts",
+        "format_event",
+        "printf",
+        "normalize_profile",
+        "review_request_path",
+        "getenv",
+        "main",
+        "component_banner",
+        "fixture_notice",
+        "applet_names",
+        "_DYNAMIC"
+      ],
+      "warnings": [
+        "cve-bin-tool unavailable or disabled (required dependency; pip install cve-bin-tool) \u2014 CVE coverage limited to the small built-in banner DB"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+      "sha256": "7b5d3d0bb3fc88180b9b990ac383c2ae324ce4077b409abc3f07eb6f69d5cde8",
+      "md5": "fe5d5f1d0058bf869c2045db62c61272",
+      "format": "elf",
+      "arch": "mips",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv",
+      "libc": "",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "none",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "getenv",
+        "printf",
+        "puts",
+        "strcpy"
+      ],
+      "exports": [
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "copy_profile",
+          "address": 66720,
+          "size": 100,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c7b278b923e6d4c1"
+        },
+        {
+          "name": "format_event",
+          "address": 66820,
+          "size": 72,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "082d72e766818de4"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 66892,
+          "size": 96,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "dff34ff8cdc1507d"
+        },
+        {
+          "name": "review_request_path",
+          "address": 66988,
+          "size": 172,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "804690d8b287fdc1"
+        },
+        {
+          "name": "main",
+          "address": 67160,
+          "size": 124,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "4287d433981e96b4"
+        }
+      ],
+      "strings": [
+        "copy_profile",
+        "strcpy",
+        "puts",
+        "format_event",
+        "printf",
+        "normalize_profile",
+        "review_request_path",
+        "getenv",
+        "main",
+        "component_banner",
+        "fixture_notice",
+        "applet_names",
+        "lighttpd/1.4.76 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "Linker: Ubuntu LLD 21.1.8",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        ".note.gnu.build-id",
+        ".MIPS.abiflags",
+        ".reginfo",
+        ".dynsym",
+        ".hash",
+        ".dynamic",
+        ".dynstr",
+        ".rodata",
+        ".text",
+        ".data",
+        ".got",
+        ".bss",
+        ".mdebug.abi32",
+        ".pdr",
+        ".comment",
+        ".symtab",
+        ".shstrtab",
+        ".strtab",
+        "workbench.c",
+        "$.str",
+        "$.str.1",
+        "copy_profile",
+        "_gp_disp",
+        "strcpy",
+        "puts",
+        "format_event",
+        "printf",
+        "normalize_profile",
+        "review_request_path",
+        "getenv",
+        "main",
+        "component_banner",
+        "fixture_notice",
+        "applet_names",
+        "_DYNAMIC"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+      "sha256": "e4a9c64f878182e2635fb260536c3cab20d2b4531abc3e6858c8ebd1e9005edb",
+      "md5": "f673c0d2c4ed3257b5b62505f78581a5",
+      "format": "elf",
+      "arch": "mips",
+      "endian": "little",
+      "bits": 32,
+      "abi": "sysv",
+      "libc": "",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": false,
+        "relro": "none",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "getenv",
+        "printf",
+        "puts",
+        "strcpy"
+      ],
+      "exports": [
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "copy_profile",
+          "address": 66720,
+          "size": 100,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c7b278b923e6d4c1"
+        },
+        {
+          "name": "format_event",
+          "address": 66820,
+          "size": 72,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "082d72e766818de4"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 66892,
+          "size": 96,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "dff34ff8cdc1507d"
+        },
+        {
+          "name": "review_request_path",
+          "address": 66988,
+          "size": 172,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "804690d8b287fdc1"
+        },
+        {
+          "name": "main",
+          "address": 67160,
+          "size": 124,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "4287d433981e96b4"
+        }
+      ],
+      "strings": [
+        "copy_profile",
+        "strcpy",
+        "puts",
+        "format_event",
+        "printf",
+        "normalize_profile",
+        "review_request_path",
+        "getenv",
+        "main",
+        "component_banner",
+        "fixture_notice",
+        "applet_names",
+        "DEFILE route controller ",
+        " educational fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "Linker: Ubuntu LLD 21.1.8",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        ".note.gnu.build-id",
+        ".MIPS.abiflags",
+        ".reginfo",
+        ".dynsym",
+        ".hash",
+        ".dynamic",
+        ".dynstr",
+        ".rodata",
+        ".text",
+        ".data",
+        ".got",
+        ".bss",
+        ".mdebug.abi32",
+        ".pdr",
+        ".comment",
+        ".symtab",
+        ".shstrtab",
+        ".strtab",
+        "workbench.c",
+        "$.str",
+        "$.str.1",
+        "copy_profile",
+        "_gp_disp",
+        "strcpy",
+        "puts",
+        "format_event",
+        "printf",
+        "normalize_profile",
+        "review_request_path",
+        "getenv",
+        "main",
+        "component_banner",
+        "fixture_notice",
+        "applet_names",
+        "_DYNAMIC"
+      ],
+      "warnings": []
+    }
+  ],
+  "scripts": [
+    {
+      "path": "samples/sample-kestrel-baseline/www/cgi-bin/diagnostics.cgi",
+      "kind": "shell",
+      "findings": 1,
+      "sha256": "505c9fa39b79b2fe3cb8b4584690818495bdeeb447e88d7e0ba4d97dce3b334b",
+      "md5": "b6ecf3e2dea3e02b2bf3007ea8eebdd8"
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/init.d/S20management",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
+      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/www/status.php",
+      "kind": "php",
+      "findings": 1,
+      "sha256": "1a1b857a12c967338f396eefa5fd09cfc620ec7e03c9ee557d81a440f024e936",
+      "md5": "79f34d438b57e555fc5b77fa735ca2e4"
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/lib/maintenance.py",
+      "kind": "python",
+      "findings": 1,
+      "sha256": "f1259e0574d9b70666231495c5c230096478397a494ebd318f37a7d9719ceaa5",
+      "md5": "1e3329daf4cb919dfa1948a01a5c9abf"
+    }
+  ],
+  "components": [
+    {
+      "name": "busybox",
+      "version": "1.30.1",
+      "binaries": [
+        "samples/sample-kestrel-baseline/bin/busybox"
+      ],
+      "cve_ids": [
+        "CVE-2025-46394",
+        "CVE-2026-76014"
+      ]
+    },
+    {
+      "name": "lighttpd",
+      "version": "1.4.76",
+      "binaries": [
+        "samples/sample-kestrel-baseline/usr/sbin/lighttpd"
+      ],
+      "cve_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "439a36e7a9443c4c",
+      "title": "World-readable shadow",
+      "vuln_class": "weak_permissions",
+      "severity": "high",
+      "confidence": 0.85,
+      "component": "/etc/shadow",
+      "rule": "fs-hardening",
+      "description": "/etc/shadow contains password hashes and is world-readable.",
+      "remediation": "chmod 600 (root-only).",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/shadow",
+          "function": "",
+          "address": 0,
+          "snippet": "-rw-r--r--",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "938dff643658ff12",
+      "title": "eval on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-kestrel-baseline/www/cgi-bin/diagnostics.cgi",
+      "rule": "script-cmd-injection",
+      "description": "eval re-parses and executes a constructed string; if any part is attacker-influenced this is command injection.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; quote variables; use fixed argument vectors.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/www/cgi-bin/diagnostics.cgi",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "eval \"$query\"",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "50281610e4733964",
+      "title": "PHP command execution on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-kestrel-baseline/www/status.php",
+      "rule": "script-cmd-injection:php",
+      "description": "Untrusted/dynamic data reaches a PHP shell-exec sink; shell metacharacters in the input yield command injection.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/www/status.php",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "system($query);",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "33426760bf6303c5",
+      "title": "Python os.system/os.popen on dynamic data",
+      "vuln_class": "command_injection",
+      "severity": "high",
+      "confidence": 0.7,
+      "component": "samples/sample-kestrel-baseline/usr/lib/maintenance.py",
+      "rule": "script-cmd-injection:python",
+      "description": "Dynamic data passed to os.system/os.popen runs through the shell.",
+      "remediation": "Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/usr/lib/maintenance.py",
+          "function": "line 5",
+          "address": 0,
+          "snippet": "os.system(command)",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "a55c05d499439835",
+      "title": "passwd: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/passwd",
+      "rule": "non-busybox-command",
+      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/passwd",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "336c1f9d40d71265",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/config/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "7bbc61649bd0c648",
+      "title": "Hardcoded credential (admin_password)",
+      "vuln_class": "hardcoded_credential",
+      "severity": "high",
+      "confidence": 0.6,
+      "component": "samples/sample-kestrel-baseline/etc/config/management.conf",
+      "rule": "embedded-secret",
+      "description": "Assignment of admin_password to a literal value.",
+      "remediation": "Do not ship literal credentials; load from provisioned secure storage.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/management.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "admin_password=DEM\u2026RD (len 29)",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "e6cb852a669ac907",
+      "title": "Telnet service enabled in config",
+      "vuln_class": "insecure_service_enabled",
+      "severity": "high",
+      "confidence": 0.6,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: Telnet service enabled in config -- `telnet_enable=1`",
+      "remediation": "Disable telnet; use SSH with key auth or a local-only management interface instead.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "telnet_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "750b5e71c2d530cb",
+      "title": "busybox 1.30.1: CVE-2026-76014",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.30.1",
+      "rule": "known-cve",
+      "description": "BusyBox wget timeout-handler null dereference in older builds.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-76014"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.30.1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d1e1747ec9d5f012",
+      "title": "Imports unsafe function strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "samples/sample-kestrel-baseline/bin/busybox",
+      "rule": "unsafe-api:import",
+      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "imports strcpy",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "f1ea00a75110c782",
+      "title": "Imports unsafe function strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+      "rule": "unsafe-api:import",
+      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+          "function": "",
+          "address": 0,
+          "snippet": "imports strcpy",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "bf14d49817dfd193",
+      "title": "Imports unsafe function strcpy()",
+      "vuln_class": "buffer_overflow",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+      "rule": "unsafe-api:import",
+      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+          "function": "",
+          "address": 0,
+          "snippet": "imports strcpy",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "0ff34144e4bb450b",
+      "title": "WPS enabled in config",
+      "vuln_class": "weak_wifi_config",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: WPS enabled in config -- `wps_enable=1`",
+      "remediation": "Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "wps_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "cf4fbb7e4daf3f3e",
+      "title": "WPS enabled in config",
+      "vuln_class": "weak_wifi_config",
+      "severity": "medium",
+      "confidence": 0.4,
+      "component": "/etc/config/wireless",
+      "rule": "config-hardening",
+      "description": "/etc/config/wireless: WPS enabled in config -- `option wps_enable '1'`",
+      "remediation": "Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/wireless",
+          "function": "",
+          "address": 0,
+          "snippet": "option wps_enable '1'",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "9813f829ed93b571",
+      "title": "busybox 1.30.1: CVE-2025-46394",
+      "vuln_class": "known_cve",
+      "severity": "low",
+      "confidence": 0.7,
+      "component": "busybox@1.30.1",
+      "rule": "known-cve",
+      "description": "BusyBox tar listing may obscure filenames containing terminal controls.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2025-46394"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.30.1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "ffc5d98174af4d99",
+      "title": "Debug/verbose mode enabled in config",
+      "vuln_class": "debug_mode_enabled",
+      "severity": "low",
+      "confidence": 0.4,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: Debug/verbose mode enabled in config -- `debug_enable=1`",
+      "remediation": "Disable debug logging in production builds; it can leak internal state and credentials.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "debug_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5894c6bcbb66ecb0",
+      "title": "UPnP enabled in config",
+      "vuln_class": "expanded_attack_surface",
+      "severity": "low",
+      "confidence": 0.35,
+      "component": "/etc/config/device.conf",
+      "rule": "config-hardening",
+      "description": "/etc/config/device.conf: UPnP enabled in config -- `upnp_enable=1`",
+      "remediation": "Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/config/device.conf",
+          "function": "",
+          "address": 0,
+          "snippet": "upnp_enable=1",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "e0ef25fb9b9ef558",
+      "title": "Startup/service script: S20management",
+      "vuln_class": "init_script",
+      "severity": "info",
+      "confidence": 0.6,
+      "component": "/etc/init.d/S20management",
+      "rule": "fs-hardening",
+      "description": "/etc/init.d/S20management runs at boot/service start; review the services it launches as part of the attack surface.",
+      "remediation": "Disable unnecessary services.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/etc/init.d/S20management",
+          "function": "",
+          "address": 0,
+          "snippet": "-rwxr-xr-x",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "4a5033eff07cdff2",
+      "title": "Imports unsafe function printf()",
+      "vuln_class": "format_string",
+      "severity": "info",
+      "confidence": 0.4,
+      "component": "samples/sample-kestrel-baseline/bin/busybox",
+      "rule": "unsafe-api:import",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "imports printf",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "febb1a67a13cadb2",
+      "title": "Imports unsafe function printf()",
+      "vuln_class": "format_string",
+      "severity": "info",
+      "confidence": 0.4,
+      "component": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+      "rule": "unsafe-api:import",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+          "function": "",
+          "address": 0,
+          "snippet": "imports printf",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "f7c782e7a64b2a9a",
+      "title": "Imports unsafe function printf()",
+      "vuln_class": "format_string",
+      "severity": "info",
+      "confidence": 0.4,
+      "component": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+      "rule": "unsafe-api:import",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+          "function": "",
+          "address": 0,
+          "snippet": "imports printf",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "samples/sample-kestrel-baseline/www/status.php",
+      "kind": "script",
+      "size": 144,
+      "md5": "79f34d438b57e555fc5b77fa735ca2e4",
+      "strings": [
+        "<?php",
+        "// STATIC-ANALYSIS FIXTURE. Never served or executed.",
+        "function status_fixture() {",
+        "    $query = $_GET[\"diagnostic\"];",
+        "    system($query);"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/www/cgi-bin/diagnostics.cgi",
+      "kind": "script",
+      "size": 153,
+      "md5": "b6ecf3e2dea3e02b2bf3007ea8eebdd8",
+      "strings": [
+        "#!/bin/sh",
+        "# STATIC-ANALYSIS FIXTURE. Not invoked or installed as a network service.",
+        "diagnostic_fixture() {",
+        "    query=\"$QUERY_STRING\"",
+        "    eval \"$query\""
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/bin/busybox",
+      "kind": "binary",
+      "size": 3504,
+      "md5": "9a5d23475d997d40cc7fced5d37d7af0",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/services",
+      "kind": "config",
+      "size": 89,
+      "md5": "ea3cb176ce690cd6c7c3773b3a940265",
+      "strings": [
+        "ssh 22/tcp",
+        "http 80/tcp",
+        "https 443/tcp",
+        "snmp 161/udp",
+        "domain 53/udp",
+        "ftp 21/tcp",
+        "telnet 23/tcp"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/shadow",
+      "kind": "config",
+      "size": 55,
+      "md5": "6190678a48623c347ee96c619a35f214",
+      "strings": [
+        "root:!:20000:0:99999:7:::",
+        "service:!:20000:0:99999:7:::"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/passwd",
+      "kind": "config",
+      "size": 118,
+      "md5": "88311186aaf9a34c6369e049bc6fbfe2",
+      "strings": [
+        "root:x:0:0:DEFILE educational root:/root:/bin/sh",
+        "service:x:1000:1000:DEFILE educational service:/var/empty:/bin/false"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/init.d/S20management",
+      "kind": "script",
+      "size": 125,
+      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational startup script; recording does not execute it.",
+        "/usr/sbin/lighttpd -p 8080",
+        "/usr/sbin/dropbear -p 2222"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/config/management.conf",
+      "kind": "config",
+      "size": 130,
+      "md5": "eddc8b8c4011d1611e2a1e017cf537a3",
+      "strings": [
+        "# Static configuration fixture",
+        "management_network=192.0.2.0/24",
+        "admin_password=DEMO_ONLY_NOT_A_REAL_PASSWORD",
+        "log_remote=192.0.2.20"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/config/dropbear",
+      "kind": "config",
+      "size": 63,
+      "md5": "99cfc701d49b8b86d857475474d9c7cb",
+      "strings": [
+        "config dropbear",
+        " option Port '2222'",
+        " option PasswordAuth 'off'"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/config/device.conf",
+      "kind": "config",
+      "size": 185,
+      "md5": "869c795e2a82e71f6f73e64284bb351c",
+      "strings": [
+        "# DEFILE educational Kestrel router ",
+        " baseline; fictional device, no real credentials.",
+        "device_name=Kestrel router ",
+        " baseline",
+        "telnet_enable=1",
+        "debug_enable=1",
+        "upnp_enable=1",
+        "wps_enable=1"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/config/lighttpd.conf",
+      "kind": "config",
+      "size": 74,
+      "md5": "4cdab36432e19a3f1f7db48e87ea115d",
+      "strings": [
+        "server.port = 8080",
+        "server.document-root = \"/www\"",
+        "server.username = \"root\""
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/etc/config/wireless",
+      "kind": "config",
+      "size": 72,
+      "md5": "1fba46d42393fa522ef3408f2dc0147d",
+      "strings": [
+        "config wifi-device 'radio0'",
+        " option country 'US'",
+        " option wps_enable '1'"
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/share/DEFILE-SAMPLE.txt",
+      "kind": "other",
+      "size": 356,
+      "md5": "b617e475998876517e6d73e69bc3dbf8",
+      "strings": [
+        "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+        "Review a little-endian MIPS router image with CGI patterns, management defaults and version-dependent BusyBox findings."
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/share/release-notes.txt",
+      "kind": "other",
+      "size": 161,
+      "md5": "80242442034c933c03be99e7158d6cc4",
+      "strings": [
+        "Fictional Kestrel router ",
+        " baseline research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed."
+      ]
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+      "kind": "binary",
+      "size": 3456,
+      "md5": "fe5d5f1d0058bf869c2045db62c61272",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+      "kind": "binary",
+      "size": 3456,
+      "md5": "f673c0d2c4ed3257b5b62505f78581a5",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-kestrel-baseline/usr/lib/maintenance.py",
+      "kind": "script",
+      "size": 178,
+      "md5": "1e3329daf4cb919dfa1948a01a5c9abf",
+      "strings": [
+        "# STATIC-ANALYSIS FIXTURE. Function is never called by the recorder.",
+        "import os",
+        "def maintenance_fixture():",
+        "    command = os.environ.get(\"QUERY_STRING\", \"\")",
+        "    os.system(command)"
+      ]
+    }
+  ],
+  "busybox_audit": {
+    "has_busybox": true,
+    "busybox_paths": [
+      "samples/sample-kestrel-baseline/bin/busybox"
+    ],
+    "compiled_in": [
+      "[",
+      "echo",
+      "httpd",
+      "printf",
+      "tar",
+      "telnetd",
+      "tftpd",
+      "wget"
+    ],
+    "missing": [
+      "[[",
+      "acpid",
+      "add-shell",
+      "addgroup",
+      "adduser",
+      "adjtimex",
+      "ar",
+      "arp",
+      "arping",
+      "ash",
+      "awk",
+      "base32",
+      "base64",
+      "basename",
+      "beep",
+      "blkdiscard",
+      "blkid",
+      "blockdev",
+      "bootchartd",
+      "brctl",
+      "bunzip2",
+      "bzcat",
+      "bzip2",
+      "cal",
+      "cat",
+      "catv",
+      "chat",
+      "chattr",
+      "chgrp",
+      "chmod",
+      "chown",
+      "chpasswd",
+      "chpst",
+      "chroot",
+      "chrt",
+      "chvt",
+      "cksum",
+      "clear",
+      "cmp",
+      "comm",
+      "conspy",
+      "cp",
+      "cpio",
+      "crc32",
+      "create-shell",
+      "crond",
+      "crontab",
+      "cryptpw",
+      "cttyhack",
+      "cut",
+      "date",
+      "dc",
+      "dd",
+      "deallocvt",
+      "delgroup",
+      "deluser",
+      "depmod",
+      "devmem",
+      "df",
+      "dhcprelay",
+      "diff",
+      "dirname",
+      "dmesg",
+      "dnsd",
+      "dnsdomainname",
+      "dos2unix",
+      "dpkg",
+      "dpkg-deb",
+      "du",
+      "dumpkmap",
+      "dumpleases",
+      "ed",
+      "egrep",
+      "eject",
+      "env",
+      "envdir",
+      "envuidgid",
+      "ether-wake",
+      "expand",
+      "expr",
+      "factor",
+      "fakeidentd",
+      "fallocate",
+      "false",
+      "fatattr",
+      "fbset",
+      "fbsplash",
+      "fdflush",
+      "fdformat",
+      "fdisk",
+      "fgconsole",
+      "fgrep",
+      "find",
+      "findfs",
+      "flock",
+      "fold",
+      "free",
+      "freeramdisk",
+      "fsck",
+      "fsck.minix",
+      "fsfreeze",
+      "fstrim",
+      "fsync",
+      "ftpd",
+      "ftpget",
+      "ftpput",
+      "fuser",
+      "getopt",
+      "getty",
+      "grep",
+      "groups",
+      "gunzip",
+      "gzip",
+      "halt",
+      "hd",
+      "hdparm",
+      "head",
+      "hexdump",
+      "hexedit",
+      "hostid",
+      "hostname",
+      "hush",
+      "hwclock",
+      "i2cdump",
+      "i2cget",
+      "i2cset",
+      "i2ctransfer",
+      "id",
+      "ifconfig",
+      "ifdown",
+      "ifenslave",
+      "ifplugd",
+      "ifup",
+      "inetd",
+      "init",
+      "insmod",
+      "install",
+      "ionice",
+      "iostat",
+      "ip",
+      "ipaddr",
+      "ipcalc",
+      "ipcrm",
+      "ipcs",
+      "iplink",
+      "ipneigh",
+      "iproute",
+      "iprule",
+      "iptunnel",
+      "kbd_mode",
+      "kill",
+      "killall",
+      "killall5",
+      "klogd",
+      "last",
+      "less",
+      "link",
+      "linux32",
+      "linux64",
+      "linuxrc",
+      "ln",
+      "loadfont",
+      "loadkmap",
+      "logger",
+      "login",
+      "logname",
+      "logread",
+      "losetup",
+      "lpd",
+      "lpq",
+      "lpr",
+      "ls",
+      "lsattr",
+      "lsmod",
+      "lsof",
+      "lspci",
+      "lsscsi",
+      "lsusb",
+      "lzcat",
+      "lzma",
+      "lzop",
+      "makedevs",
+      "makemime",
+      "man",
+      "md5sum",
+      "mdev",
+      "mesg",
+      "microcom",
+      "mkdir",
+      "mkdosfs",
+      "mke2fs",
+      "mkfifo",
+      "mkfs.ext2",
+      "mkfs.minix",
+      "mkfs.vfat",
+      "mknod",
+      "mkpasswd",
+      "mkswap",
+      "mktemp",
+      "modinfo",
+      "modprobe",
+      "more",
+      "mount",
+      "mountpoint",
+      "mpstat",
+      "mt",
+      "mv",
+      "nameif",
+      "nanddump",
+      "nandwrite",
+      "nbd-client",
+      "nc",
+      "netstat",
+      "nice",
+      "nl",
+      "nmeter",
+      "nohup",
+      "nologin",
+      "nproc",
+      "nsenter",
+      "nslookup",
+      "ntpd",
+      "od",
+      "openvt",
+      "partprobe",
+      "passwd",
+      "paste",
+      "patch",
+      "pgrep",
+      "pidof",
+      "ping",
+      "ping6",
+      "pipe_progress",
+      "pivot_root",
+      "pkill",
+      "pmap",
+      "popmaildir",
+      "poweroff",
+      "printenv",
+      "ps",
+      "pscan",
+      "pstree",
+      "pwd",
+      "pwdx",
+      "raidautorun",
+      "rdate",
+      "rdev",
+      "readahead",
+      "readlink",
+      "readprofile",
+      "realpath",
+      "reboot",
+      "reformime",
+      "remove-shell",
+      "renice",
+      "reset",
+      "resize",
+      "resume",
+      "rev",
+      "rm",
+      "rmdir",
+      "rmmod",
+      "route",
+      "rpm",
+      "rpm2cpio",
+      "rtcwake",
+      "run-init",
+      "run-parts",
+      "runlevel",
+      "runsv",
+      "runsvdir",
+      "rx",
+      "script",
+      "scriptreplay",
+      "sed",
+      "sendmail",
+      "seq",
+      "setarch",
+      "setconsole",
+      "setfattr",
+      "setfont",
+      "setkeycodes",
+      "setlogcons",
+      "setpriv",
+      "setserial",
+      "setsid",
+      "setuidgid",
+      "sh",
+      "sha1sum",
+      "sha256sum",
+      "sha3sum",
+      "sha512sum",
+      "showkey",
+      "shred",
+      "shuf",
+      "slattach",
+      "sleep",
+      "smemcap",
+      "softlimit",
+      "sort",
+      "split",
+      "ssl_client",
+      "start-stop-daemon",
+      "stat",
+      "strings",
+      "stty",
+      "su",
+      "sulogin",
+      "sum",
+      "sv",
+      "svc",
+      "svlogd",
+      "svok",
+      "swapoff",
+      "swapon",
+      "switch_root",
+      "sync",
+      "sysctl",
+      "syslogd",
+      "tac",
+      "tail",
+      "taskset",
+      "tc",
+      "tcpsvd",
+      "tee",
+      "telnet",
+      "test",
+      "tftp",
+      "time",
+      "timeout",
+      "top",
+      "touch",
+      "tr",
+      "traceroute",
+      "traceroute6",
+      "true",
+      "truncate",
+      "ts",
+      "tty",
+      "ttysize",
+      "tunctl",
+      "ubiattach",
+      "ubidetach",
+      "ubimkvol",
+      "ubirename",
+      "ubirmvol",
+      "ubirsvol",
+      "ubiupdatevol",
+      "udhcpc",
+      "udhcpc6",
+      "udhcpd",
+      "udpsvd",
+      "uevent",
+      "umount",
+      "uname",
+      "unexpand",
+      "uniq",
+      "unix2dos",
+      "unlink",
+      "unlzma",
+      "unshare",
+      "unxz",
+      "unzip",
+      "uptime",
+      "users",
+      "usleep",
+      "uudecode",
+      "uuencode",
+      "vconfig",
+      "vi",
+      "vlock",
+      "volname",
+      "wall",
+      "watch",
+      "watchdog",
+      "wc",
+      "which",
+      "who",
+      "whoami",
+      "whois",
+      "xargs",
+      "xxd",
+      "xz",
+      "xzcat",
+      "yes",
+      "zcat",
+      "zcip"
+    ],
+    "extra_commands": [
+      {
+        "path": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+        "name": "lighttpd",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      },
+      {
+        "path": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
+        "name": "route-agent",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      }
+    ],
+    "init_scripts": [
+      {
+        "path": "samples/sample-kestrel-baseline/etc/init.d/S20management",
+        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "truncated": false
+      }
+    ],
+    "truncated_extra": false,
+    "truncated_init": false
+  },
+  "services": [
+    {
+      "name": "lighttpd",
+      "category": "web",
+      "binary_path": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
+      "version": "1.4.76",
+      "ports": [
+        80,
+        443
+      ],
+      "port_source": "default",
+      "confidence": 0.95
+    }
+  ],
+  "tool_version": "2.8.0+defile.2",
+  "generated_at": "2026-12-31T11:46:19.618488+00:00",
+  "kernel_version": "",
+  "arch_summary": "mips",
+  "endian_summary": "little",
+  "file_count": 17,
+  "firmware_size": 12319,
+  "cert_count": 0,
+  "rsa_cert_count": 0,
+  "dir_breakdown": [
+    {
+      "name": "/usr",
+      "bytes": 7607,
+      "pct": 61.75014205698515
+    },
+    {
+      "name": "/bin",
+      "bytes": 3504,
+      "pct": 28.443867197012747
+    },
+    {
+      "name": "/etc",
+      "bytes": 911,
+      "pct": 7.395080769542981
+    },
+    {
+      "name": "/www",
+      "bytes": 297,
+      "pct": 2.410909976459128
+    }
+  ],
+  "dir_chart_renderer": "",
+  "demo_provenance": {
+    "recorded": true,
+    "educational_fixture": true,
+    "synthetic_version_banners": true,
+    "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_reviewed_at": "2026-12-31",
+    "binaries_executed": false
+  }
+}

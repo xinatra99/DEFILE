@@ -1,0 +1,2956 @@
+{
+  "target": "samples/sample-forge-hardened",
+  "binaries": [
+    {
+      "path": "samples/sample-forge-hardened/bin/busybox",
+      "sha256": "78f907e672ca78aeab756b5b277aafd4299960b8125cb66aaf19b356290187e9",
+      "md5": "ccce628135f749240e666d921941f91a",
+      "format": "elf",
+      "arch": "aarch64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.17",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.17",
+        "abort",
+        "abort@GLIBC_2.17",
+        "getenv",
+        "getenv@GLIBC_2.17",
+        "printf",
+        "printf@GLIBC_2.17",
+        "puts",
+        "puts@GLIBC_2.17",
+        "snprintf",
+        "snprintf@GLIBC_2.17"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1848,
+          "size": 28,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07bcba889e10fe73"
+        },
+        {
+          "name": "sub_780",
+          "address": 1920,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_790",
+          "address": 1936,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7a0",
+          "address": 1952,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7b0",
+          "address": 1968,
+          "size": 32,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5bc36b64f58aa197"
+        },
+        {
+          "name": "sub_7d0",
+          "address": 2000,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7e0",
+          "address": 2016,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7f0",
+          "address": 2032,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_800",
+          "address": 2048,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "_start",
+          "address": 2112,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a1e78260759c791c"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 2164,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f39343322e5e8d82"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 2208,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "7100f04a99c8eb9c"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 2256,
+          "size": 60,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "af7ef453ec9a7488"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 2316,
+          "size": 84,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "b0ba158ea333dca9"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 2400,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2fbc8adeeba39c8e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 2408,
+          "size": 120,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "7a65b5e1b14e2e3a"
+        },
+        {
+          "name": "format_event",
+          "address": 2528,
+          "size": 40,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "a1505b764f92eca1"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 2568,
+          "size": 40,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "df51db472c84b7de"
+        },
+        {
+          "name": "review_request_path",
+          "address": 2608,
+          "size": 68,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "ad1c07f3134974bc"
+        },
+        {
+          "name": "main",
+          "address": 2676,
+          "size": 56,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "009b555af7164573"
+        }
+      ],
+      "strings": [
+        "/lib/ld-linux-aarch64.so.1",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "GLIBC_2.17",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "`B@9@",
+        "BusyBox v1.38.0 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "echo",
+        "printf",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi_feature_and_bits",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__cxa_finalize@GLIBC_2.17",
+        "_edata",
+        "copy_profile",
+        "snprintf@GLIBC_2.17",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__stack_chk_fail@GLIBC_2.17",
+        "__gmon_start__",
+        "__stack_chk_guard@GLIBC_2.17",
+        "__dso_handle",
+        "abort@GLIBC_2.17",
+        "_IO_stdin_used",
+        "puts@GLIBC_2.17",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "getenv@GLIBC_2.17",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": [
+        "cve-bin-tool unavailable or disabled (required dependency; pip install cve-bin-tool) \u2014 CVE coverage limited to the small built-in banner DB"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "sha256": "d468d65c55390a3d32a97b93d4e042ac0a69dd0f548af6f03fb7f8c9759b096e",
+      "md5": "79578d26e166ef1f17890a11547a5a87",
+      "format": "elf",
+      "arch": "aarch64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.17",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.17",
+        "abort",
+        "abort@GLIBC_2.17",
+        "getenv",
+        "getenv@GLIBC_2.17",
+        "printf",
+        "printf@GLIBC_2.17",
+        "puts",
+        "puts@GLIBC_2.17",
+        "snprintf",
+        "snprintf@GLIBC_2.17"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1848,
+          "size": 28,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07bcba889e10fe73"
+        },
+        {
+          "name": "sub_780",
+          "address": 1920,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_790",
+          "address": 1936,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7a0",
+          "address": 1952,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7b0",
+          "address": 1968,
+          "size": 32,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5bc36b64f58aa197"
+        },
+        {
+          "name": "sub_7d0",
+          "address": 2000,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7e0",
+          "address": 2016,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7f0",
+          "address": 2032,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_800",
+          "address": 2048,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "_start",
+          "address": 2112,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a1e78260759c791c"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 2164,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f39343322e5e8d82"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 2208,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "7100f04a99c8eb9c"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 2256,
+          "size": 60,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "af7ef453ec9a7488"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 2316,
+          "size": 84,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "b0ba158ea333dca9"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 2400,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2fbc8adeeba39c8e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 2408,
+          "size": 120,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "7a65b5e1b14e2e3a"
+        },
+        {
+          "name": "format_event",
+          "address": 2528,
+          "size": 40,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "a1505b764f92eca1"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 2568,
+          "size": 40,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "df51db472c84b7de"
+        },
+        {
+          "name": "review_request_path",
+          "address": 2608,
+          "size": 68,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "ad1c07f3134974bc"
+        },
+        {
+          "name": "main",
+          "address": 2676,
+          "size": 56,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "009b555af7164573"
+        }
+      ],
+      "strings": [
+        "Rmixy",
+        "/lib/ld-linux-aarch64.so.1",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "GLIBC_2.17",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "`B@9@",
+        "dropbear_2025.88 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi_feature_and_bits",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__cxa_finalize@GLIBC_2.17",
+        "_edata",
+        "copy_profile",
+        "snprintf@GLIBC_2.17",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__stack_chk_fail@GLIBC_2.17",
+        "__gmon_start__",
+        "__stack_chk_guard@GLIBC_2.17",
+        "__dso_handle",
+        "abort@GLIBC_2.17",
+        "_IO_stdin_used",
+        "puts@GLIBC_2.17",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "getenv@GLIBC_2.17",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "sha256": "28f02dac908e968d630ce798e0b5613d667c9ea91a76d9b921cadedf5c5e529b",
+      "md5": "c7df4d0f8e09cf4329b0fa6fa88e663f",
+      "format": "elf",
+      "arch": "aarch64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.17",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.17",
+        "abort",
+        "abort@GLIBC_2.17",
+        "getenv",
+        "getenv@GLIBC_2.17",
+        "printf",
+        "printf@GLIBC_2.17",
+        "puts",
+        "puts@GLIBC_2.17",
+        "snprintf",
+        "snprintf@GLIBC_2.17"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1848,
+          "size": 28,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07bcba889e10fe73"
+        },
+        {
+          "name": "sub_780",
+          "address": 1920,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_790",
+          "address": 1936,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7a0",
+          "address": 1952,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7b0",
+          "address": 1968,
+          "size": 32,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5bc36b64f58aa197"
+        },
+        {
+          "name": "sub_7d0",
+          "address": 2000,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7e0",
+          "address": 2016,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7f0",
+          "address": 2032,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_800",
+          "address": 2048,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "_start",
+          "address": 2112,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a1e78260759c791c"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 2164,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f39343322e5e8d82"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 2208,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "7100f04a99c8eb9c"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 2256,
+          "size": 60,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "af7ef453ec9a7488"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 2316,
+          "size": 84,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "b0ba158ea333dca9"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 2400,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2fbc8adeeba39c8e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 2408,
+          "size": 120,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "7a65b5e1b14e2e3a"
+        },
+        {
+          "name": "format_event",
+          "address": 2528,
+          "size": 40,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "a1505b764f92eca1"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 2568,
+          "size": 40,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "df51db472c84b7de"
+        },
+        {
+          "name": "review_request_path",
+          "address": 2608,
+          "size": 68,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "ad1c07f3134974bc"
+        },
+        {
+          "name": "main",
+          "address": 2676,
+          "size": 56,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "009b555af7164573"
+        }
+      ],
+      "strings": [
+        "0H$}",
+        "//lib/ld-linux-aarch64.so.1",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "GLIBC_2.17",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "`B@9@",
+        "DEFILE field protocol controller ",
+        " educational fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi_feature_and_bits",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__cxa_finalize@GLIBC_2.17",
+        "_edata",
+        "copy_profile",
+        "snprintf@GLIBC_2.17",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__stack_chk_fail@GLIBC_2.17",
+        "__gmon_start__",
+        "__stack_chk_guard@GLIBC_2.17",
+        "__dso_handle",
+        "abort@GLIBC_2.17",
+        "_IO_stdin_used",
+        "puts@GLIBC_2.17",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "getenv@GLIBC_2.17",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "sha256": "f5107ee0b0769c27bf0de1e46d824c81b4a41a3c4359893d9d91ad239d7f1c79",
+      "md5": "f94ec531b0c2ee9a25eb9888f1cf0189",
+      "format": "elf",
+      "arch": "aarch64",
+      "endian": "little",
+      "bits": 64,
+      "abi": "sysv",
+      "libc": "glibc",
+      "is_library": false,
+      "mitigations": {
+        "nx": true,
+        "canary": true,
+        "relro": "full",
+        "pie": true,
+        "fortify": false,
+        "stripped": false
+      },
+      "imports": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize",
+        "__cxa_finalize@GLIBC_2.17",
+        "__gmon_start__",
+        "__libc_start_main",
+        "__libc_start_main@GLIBC_2.34",
+        "__stack_chk_fail",
+        "__stack_chk_fail@GLIBC_2.17",
+        "abort",
+        "abort@GLIBC_2.17",
+        "getenv",
+        "getenv@GLIBC_2.17",
+        "printf",
+        "printf@GLIBC_2.17",
+        "puts",
+        "puts@GLIBC_2.17",
+        "snprintf",
+        "snprintf@GLIBC_2.17"
+      ],
+      "exports": [
+        "_IO_stdin_used",
+        "__TMC_END__",
+        "__dso_handle",
+        "_fini",
+        "_init",
+        "_start",
+        "applet_names",
+        "component_banner",
+        "copy_profile",
+        "fixture_notice",
+        "format_event",
+        "main",
+        "normalize_profile",
+        "review_request_path"
+      ],
+      "functions": [
+        {
+          "name": "_init",
+          "address": 1848,
+          "size": 28,
+          "calls": [
+            "call_weak_fn"
+          ],
+          "callees_imported": [],
+          "fingerprint": "07bcba889e10fe73"
+        },
+        {
+          "name": "sub_780",
+          "address": 1920,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_790",
+          "address": 1936,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7a0",
+          "address": 1952,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7b0",
+          "address": 1968,
+          "size": 32,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "5bc36b64f58aa197"
+        },
+        {
+          "name": "sub_7d0",
+          "address": 2000,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7e0",
+          "address": 2016,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_7f0",
+          "address": 2032,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "sub_800",
+          "address": 2048,
+          "size": 16,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "c28730dd853d4199"
+        },
+        {
+          "name": "_start",
+          "address": 2112,
+          "size": 52,
+          "calls": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "callees_imported": [
+            "__libc_start_main",
+            "abort"
+          ],
+          "fingerprint": "a1e78260759c791c"
+        },
+        {
+          "name": "call_weak_fn",
+          "address": 2164,
+          "size": 44,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "f39343322e5e8d82"
+        },
+        {
+          "name": "deregister_tm_clones",
+          "address": 2208,
+          "size": 48,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "7100f04a99c8eb9c"
+        },
+        {
+          "name": "register_tm_clones",
+          "address": 2256,
+          "size": 60,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "af7ef453ec9a7488"
+        },
+        {
+          "name": "__do_global_dtors_aux",
+          "address": 2316,
+          "size": 84,
+          "calls": [
+            "__cxa_finalize",
+            "deregister_tm_clones"
+          ],
+          "callees_imported": [
+            "__cxa_finalize"
+          ],
+          "fingerprint": "b0ba158ea333dca9"
+        },
+        {
+          "name": "frame_dummy",
+          "address": 2400,
+          "size": 8,
+          "calls": [],
+          "callees_imported": [],
+          "fingerprint": "2fbc8adeeba39c8e"
+        },
+        {
+          "name": "copy_profile",
+          "address": 2408,
+          "size": 120,
+          "calls": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "callees_imported": [
+            "snprintf",
+            "puts",
+            "__stack_chk_fail"
+          ],
+          "fingerprint": "7a65b5e1b14e2e3a"
+        },
+        {
+          "name": "format_event",
+          "address": 2528,
+          "size": 40,
+          "calls": [
+            "printf"
+          ],
+          "callees_imported": [
+            "printf"
+          ],
+          "fingerprint": "a1505b764f92eca1"
+        },
+        {
+          "name": "normalize_profile",
+          "address": 2568,
+          "size": 40,
+          "calls": [
+            "copy_profile",
+            "format_event"
+          ],
+          "callees_imported": [],
+          "fingerprint": "df51db472c84b7de"
+        },
+        {
+          "name": "review_request_path",
+          "address": 2608,
+          "size": 68,
+          "calls": [
+            "getenv",
+            "normalize_profile"
+          ],
+          "callees_imported": [
+            "getenv"
+          ],
+          "fingerprint": "ad1c07f3134974bc"
+        },
+        {
+          "name": "main",
+          "address": 2676,
+          "size": 56,
+          "calls": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "callees_imported": [
+            "puts",
+            "puts",
+            "puts"
+          ],
+          "fingerprint": "009b555af7164573"
+        }
+      ],
+      "strings": [
+        "{@wY",
+        "X/lib/ld-linux-aarch64.so.1",
+        "snprintf",
+        "puts",
+        "__stack_chk_fail",
+        "__libc_start_main",
+        "__cxa_finalize",
+        "getenv",
+        "abort",
+        "__stack_chk_guard",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "GLIBC_2.17",
+        "GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__gmon_start__",
+        "_ITM_registerTMCloneTable",
+        "`B@9@",
+        "lighttpd/1.4.76 ",
+        " synthetic DEFILE fixture",
+        "Synthetic component/version/applet signals; no named component implementation is bundled.",
+        "DEFILE_EDUCATIONAL_INPUT",
+        "public educational fixture",
+        "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "aeabi_feature_and_bits",
+        "Scrt1.o",
+        "__abi_tag",
+        "crti.o",
+        "call_weak_fn",
+        "crtn.o",
+        "crtstuff.c",
+        "deregister_tm_clones",
+        "__do_global_dtors_aux",
+        "completed.0",
+        "__do_global_dtors_aux_fini_array_entry",
+        "frame_dummy",
+        "__frame_dummy_init_array_entry",
+        "workbench.c",
+        "__FRAME_END__",
+        "_DYNAMIC",
+        "__GNU_EH_FRAME_HDR",
+        "_GLOBAL_OFFSET_TABLE_",
+        "__libc_start_main@GLIBC_2.34",
+        "_ITM_deregisterTMCloneTable",
+        "__bss_start__",
+        "__cxa_finalize@GLIBC_2.17",
+        "_edata",
+        "copy_profile",
+        "snprintf@GLIBC_2.17",
+        "_fini",
+        "__bss_end__",
+        "component_banner",
+        "format_event",
+        "review_request_path",
+        "__data_start",
+        "__stack_chk_fail@GLIBC_2.17",
+        "__gmon_start__",
+        "__stack_chk_guard@GLIBC_2.17",
+        "__dso_handle",
+        "abort@GLIBC_2.17",
+        "_IO_stdin_used",
+        "puts@GLIBC_2.17",
+        "fixture_notice",
+        "_end",
+        "normalize_profile",
+        "__end__",
+        "__bss_start",
+        "main",
+        "applet_names",
+        "__TMC_END__",
+        "_ITM_registerTMCloneTable",
+        "getenv@GLIBC_2.17",
+        "_init",
+        ".symtab",
+        ".strtab",
+        ".shstrtab",
+        ".note.gnu.build-id",
+        ".interp",
+        ".gnu.hash",
+        ".dynsym",
+        ".dynstr",
+        ".gnu.version",
+        ".gnu.version_r",
+        ".rela.dyn",
+        ".rela.plt",
+        ".init",
+        ".text",
+        ".fini",
+        ".rodata",
+        ".eh_frame_hdr",
+        ".eh_frame",
+        ".note.ABI-tag",
+        ".init_array",
+        ".fini_array",
+        ".dynamic",
+        ".got",
+        ".data",
+        ".bss",
+        ".comment",
+        ".ARM.attributes"
+      ],
+      "warnings": []
+    }
+  ],
+  "scripts": [
+    {
+      "path": "samples/sample-forge-hardened/www/cgi-bin/diagnostics.cgi",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "e58b578f04c6a1688ce7f19ff3807767cabd8edaa74c6aae69229abd35c44e22",
+      "md5": "0c3c3d73358af3be33471d15fc7fdaa4"
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/init.d/S20management",
+      "kind": "shell",
+      "findings": 0,
+      "sha256": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
+      "md5": "d1e158a3ffc6dc3ee7594b020199c789"
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/lib/maintenance.py",
+      "kind": "python",
+      "findings": 0,
+      "sha256": "da3379d9d46d9030b35607a7de9793c326499ce9b35e4108c139e4eb6f932215",
+      "md5": "ceadd1e44e678630546173a092d1adac"
+    }
+  ],
+  "components": [
+    {
+      "name": "busybox",
+      "version": "1.38.0",
+      "binaries": [
+        "samples/sample-forge-hardened/bin/busybox"
+      ],
+      "cve_ids": [
+        "CVE-2026-157324",
+        "CVE-2026-38753",
+        "CVE-2026-38754",
+        "CVE-2026-38755"
+      ]
+    },
+    {
+      "name": "dropbear",
+      "version": "2025.88",
+      "binaries": [
+        "samples/sample-forge-hardened/usr/sbin/dropbear"
+      ],
+      "cve_ids": []
+    },
+    {
+      "name": "lighttpd",
+      "version": "1.4.76",
+      "binaries": [
+        "samples/sample-forge-hardened/usr/sbin/lighttpd"
+      ],
+      "cve_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "819b4f1c59b8163f",
+      "title": "passwd: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/passwd",
+      "rule": "non-busybox-command",
+      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/etc/passwd",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "3555a30aaa06a1aa",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/etc/config/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/etc/config/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "140cbea1477f3ac2",
+      "title": "dropbear: standalone binary shadows busybox applet",
+      "vuln_class": "suspected_backdoor",
+      "severity": "high",
+      "confidence": 0.65,
+      "component": "/usr/sbin/dropbear",
+      "rule": "non-busybox-command",
+      "description": "/usr/sbin/dropbear is a standalone ELF binary implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
+      "remediation": "Verify /usr/sbin/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/dropbear",
+          "function": "",
+          "address": 0,
+          "snippet": "",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "b10e425d40261efb",
+      "title": "busybox 1.38.0: CVE-2026-157324",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "CGI proxy-environment injection in BusyBox httpd; review whether CGI invokes outbound HTTP clients.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-157324"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "db91c8efc71ee81c",
+      "title": "busybox 1.38.0: CVE-2026-38754",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash word-splitting heap overflow; review untrusted shell-script handling.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38754"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "0f0f64e341a714f6",
+      "title": "busybox 1.38.0: CVE-2026-38753",
+      "vuln_class": "known_cve",
+      "severity": "medium",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox awk substitution use-after-free with crafted AWK input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38753"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "85da382b1079f769",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-forge-hardened/bin/busybox",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "5ec9ff596c08e6aa",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "139aa1ddd5757e48",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/field-agent",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d53127957e8107eb",
+      "title": "Untrusted input from getenv() may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.5,
+      "component": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "rule": "taint-reachability",
+      "description": "In review_request_path, data from source getenv() can reach sink printf() via the call graph. Heuristic; verify the data actually flows into the sink argument.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() -> ... -> printf()",
+          "taint_path": [
+            "getenv",
+            "review_request_path",
+            "normalize_profile",
+            "format_event",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "7b3f917f93c173e3",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ dropbear (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c6b0d097af3b7446",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ field-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "2d7a3f7448f37263",
+      "title": "Cross-binary: getenv() in busybox may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/bin/busybox",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ busybox",
+            "normalize_profile @ busybox",
+            "format_event @ lighttpd (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "75bc4a5f02b8cad6",
+      "title": "Cross-binary: getenv() in dropbear may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "06800619d70de8e1",
+      "title": "Cross-binary: getenv() in dropbear may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "format_event @ field-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d5106129fb5b47f1",
+      "title": "Cross-binary: getenv() in dropbear may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/dropbear",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ dropbear",
+            "normalize_profile @ dropbear",
+            "format_event @ lighttpd (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "890614964d335a83",
+      "title": "Cross-binary: getenv() in field-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/field-agent",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ field-agent",
+            "normalize_profile @ field-agent",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "01f0c760a906ad50",
+      "title": "Cross-binary: getenv() in field-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/field-agent",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ field-agent",
+            "normalize_profile @ field-agent",
+            "format_event @ dropbear (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "d3dd202c9533f3aa",
+      "title": "Cross-binary: getenv() in field-agent may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/field-agent",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ field-agent",
+            "normalize_profile @ field-agent",
+            "format_event @ lighttpd (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "c92b723a3af4646f",
+      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ lighttpd",
+            "normalize_profile @ lighttpd",
+            "format_event @ busybox (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "60e62ff68280e43f",
+      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ lighttpd",
+            "normalize_profile @ lighttpd",
+            "format_event @ dropbear (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "8e6154908b80caaa",
+      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
+      "vuln_class": "format_string",
+      "severity": "medium",
+      "confidence": 0.45,
+      "component": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "rule": "cross-binary-taint",
+      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+          "function": "review_request_path",
+          "address": 2608,
+          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
+          "taint_path": [
+            "getenv()",
+            "review_request_path @ lighttpd",
+            "normalize_profile @ lighttpd",
+            "format_event @ field-agent (cross)",
+            "printf()"
+          ]
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "97a6c5918c09b493",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-forge-hardened/bin/busybox",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "format_event",
+          "address": 2552,
+          "snippet": "bl #0x7f0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "558ce735f66bd58a",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/dropbear",
+          "function": "format_event",
+          "address": 2552,
+          "snippet": "bl #0x7f0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "29ec3564fa4a2bec",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/field-agent",
+          "function": "format_event",
+          "address": 2552,
+          "snippet": "bl #0x7f0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "e8fc0e0a2365d438",
+      "title": "Call to unsafe function printf() in format_event",
+      "vuln_class": "format_string",
+      "severity": "low",
+      "confidence": 0.8,
+      "component": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "rule": "unsafe-api",
+      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+          "function": "format_event",
+          "address": 2552,
+          "snippet": "bl #0x7f0  <printf>",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "f46c1edccc6e4aed",
+      "title": "busybox 1.38.0: CVE-2026-38755",
+      "vuln_class": "known_cve",
+      "severity": "low",
+      "confidence": 0.7,
+      "component": "busybox@1.38.0",
+      "rule": "known-cve",
+      "description": "BusyBox ash command-evaluation memory corruption with crafted shell input.",
+      "remediation": "Upgrade busybox to a fixed release.",
+      "cve_ids": [
+        "CVE-2026-38755"
+      ],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/bin/busybox",
+          "function": "",
+          "address": 0,
+          "snippet": "BusyBox v1.38.0",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    },
+    {
+      "id": "1a1a71e0f9616497",
+      "title": "Startup/service script: S20management",
+      "vuln_class": "init_script",
+      "severity": "info",
+      "confidence": 0.6,
+      "component": "/etc/init.d/S20management",
+      "rule": "fs-hardening",
+      "description": "/etc/init.d/S20management runs at boot/service start; review the services it launches as part of the attack surface.",
+      "remediation": "Disable unnecessary services.",
+      "cve_ids": [],
+      "evidence": [
+        {
+          "binary": "samples/sample-forge-hardened/etc/init.d/S20management",
+          "function": "",
+          "address": 0,
+          "snippet": "-rwxr-xr-x",
+          "taint_path": []
+        }
+      ],
+      "triage": "new",
+      "pseudocode": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "samples/sample-forge-hardened/www/cgi-bin/diagnostics.cgi",
+      "kind": "script",
+      "size": 184,
+      "md5": "0c3c3d73358af3be33471d15fc7fdaa4",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational fixed-operation handler; never executed by the recorder.",
+        "printf \"Content-Type: text/plain\\n\\n\"",
+        "printf \"%s\\n\" \"Diagnostic operation unavailable in this fixture\""
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/bin/busybox",
+      "kind": "binary",
+      "size": 70944,
+      "md5": "ccce628135f749240e666d921941f91a",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/services",
+      "kind": "config",
+      "size": 89,
+      "md5": "ea3cb176ce690cd6c7c3773b3a940265",
+      "strings": [
+        "ssh 22/tcp",
+        "http 80/tcp",
+        "https 443/tcp",
+        "snmp 161/udp",
+        "domain 53/udp",
+        "ftp 21/tcp",
+        "telnet 23/tcp"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/shadow",
+      "kind": "config",
+      "size": 55,
+      "md5": "6190678a48623c347ee96c619a35f214",
+      "strings": [
+        "root:!:20000:0:99999:7:::",
+        "service:!:20000:0:99999:7:::"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/passwd",
+      "kind": "config",
+      "size": 118,
+      "md5": "88311186aaf9a34c6369e049bc6fbfe2",
+      "strings": [
+        "root:x:0:0:DEFILE educational root:/root:/bin/sh",
+        "service:x:1000:1000:DEFILE educational service:/var/empty:/bin/false"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/init.d/S20management",
+      "kind": "script",
+      "size": 125,
+      "md5": "d1e158a3ffc6dc3ee7594b020199c789",
+      "strings": [
+        "#!/bin/sh",
+        "# Educational startup script; recording does not execute it.",
+        "/usr/sbin/lighttpd -p 8443",
+        "/usr/sbin/dropbear -p 2222"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/config/management.conf",
+      "kind": "config",
+      "size": 114,
+      "md5": "24c86350fc59315efda539ee642f6e84",
+      "strings": [
+        "# Static configuration fixture",
+        "management_network=192.0.2.0/24",
+        "admin_auth=disabled_for_demo",
+        "log_remote=192.0.2.20"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/config/fieldbus.conf",
+      "kind": "config",
+      "size": 120,
+      "md5": "908380963c8a5c169110ff9602d11b2b",
+      "strings": [
+        "# No hardware or live fieldbus interaction",
+        "protocol=modbus-tcp",
+        "listen_address=192.0.2.40",
+        "port=502",
+        "remote_write=disabled"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/config/dropbear",
+      "kind": "config",
+      "size": 63,
+      "md5": "99cfc701d49b8b86d857475474d9c7cb",
+      "strings": [
+        "config dropbear",
+        " option Port '2222'",
+        " option PasswordAuth 'off'"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/config/device.conf",
+      "kind": "config",
+      "size": 205,
+      "md5": "0a2fa6047e7df18ac4144d359e0fcf3b",
+      "strings": [
+        "# DEFILE educational Forge industrial gateway ",
+        " hardened; fictional device, no real credentials.",
+        "device_name=Forge industrial gateway ",
+        " hardened",
+        "telnet_enable=0",
+        "debug_enable=0",
+        "upnp_enable=0",
+        "wps_enable=0"
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/etc/config/lighttpd.conf",
+      "kind": "config",
+      "size": 77,
+      "md5": "75e5d0a916450dbadfdd5c7076cf32ad",
+      "strings": [
+        "server.port = 8443",
+        "server.document-root = \"/www\"",
+        "server.username = \"service\""
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/share/DEFILE-SAMPLE.txt",
+      "kind": "other",
+      "size": 388,
+      "md5": "cdaad35829274b6f6b516b2ac32e899f",
+      "strings": [
+        "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+        "Investigate an industrial edge gateway across service configuration, request-handling call paths, startup scripts and current BusyBox advisory context."
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/share/release-notes.txt",
+      "kind": "other",
+      "size": 171,
+      "md5": "3aff6ff134a5370f19e6d3bd7f20292b",
+      "strings": [
+        "Fictional Forge industrial gateway ",
+        " hardened research image. Binaries contain synthetic software identity banners. No third-party implementation is shipped or executed."
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/share/operations-note.txt",
+      "kind": "other",
+      "size": 158,
+      "md5": "180ae9c65d2f0c5e503a9e9a4a0f07b6",
+      "strings": [
+        "Static service detection is signature-based. The field protocol settings are configuration evidence, not a network probe or confirmed exposed Modbus service."
+      ]
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "kind": "binary",
+      "size": 70944,
+      "md5": "79578d26e166ef1f17890a11547a5a87",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/sbin/field-agent",
+      "kind": "binary",
+      "size": 70944,
+      "md5": "c7df4d0f8e09cf4329b0fa6fa88e663f",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "kind": "binary",
+      "size": 70944,
+      "md5": "f94ec531b0c2ee9a25eb9888f1cf0189",
+      "strings": []
+    },
+    {
+      "path": "samples/sample-forge-hardened/usr/lib/maintenance.py",
+      "kind": "script",
+      "size": 154,
+      "md5": "ceadd1e44e678630546173a092d1adac",
+      "strings": [
+        "# Educational fixed-operation implementation; no execution in recording.",
+        "def describe_maintenance():",
+        "    return {\"operation\": \"status\", \"network\": False}"
+      ]
+    }
+  ],
+  "busybox_audit": {
+    "has_busybox": true,
+    "busybox_paths": [
+      "samples/sample-forge-hardened/bin/busybox"
+    ],
+    "compiled_in": [
+      "[",
+      "awk",
+      "echo",
+      "printf",
+      "tar"
+    ],
+    "missing": [
+      "[[",
+      "acpid",
+      "add-shell",
+      "addgroup",
+      "adduser",
+      "adjtimex",
+      "ar",
+      "arp",
+      "arping",
+      "ash",
+      "base32",
+      "base64",
+      "basename",
+      "beep",
+      "blkdiscard",
+      "blkid",
+      "blockdev",
+      "bootchartd",
+      "brctl",
+      "bunzip2",
+      "bzcat",
+      "bzip2",
+      "cal",
+      "cat",
+      "catv",
+      "chat",
+      "chattr",
+      "chgrp",
+      "chmod",
+      "chown",
+      "chpasswd",
+      "chpst",
+      "chroot",
+      "chrt",
+      "chvt",
+      "cksum",
+      "clear",
+      "cmp",
+      "comm",
+      "conspy",
+      "cp",
+      "cpio",
+      "crc32",
+      "create-shell",
+      "crond",
+      "crontab",
+      "cryptpw",
+      "cttyhack",
+      "cut",
+      "date",
+      "dc",
+      "dd",
+      "deallocvt",
+      "delgroup",
+      "deluser",
+      "depmod",
+      "devmem",
+      "df",
+      "dhcprelay",
+      "diff",
+      "dirname",
+      "dmesg",
+      "dnsd",
+      "dnsdomainname",
+      "dos2unix",
+      "dpkg",
+      "dpkg-deb",
+      "du",
+      "dumpkmap",
+      "dumpleases",
+      "ed",
+      "egrep",
+      "eject",
+      "env",
+      "envdir",
+      "envuidgid",
+      "ether-wake",
+      "expand",
+      "expr",
+      "factor",
+      "fakeidentd",
+      "fallocate",
+      "false",
+      "fatattr",
+      "fbset",
+      "fbsplash",
+      "fdflush",
+      "fdformat",
+      "fdisk",
+      "fgconsole",
+      "fgrep",
+      "find",
+      "findfs",
+      "flock",
+      "fold",
+      "free",
+      "freeramdisk",
+      "fsck",
+      "fsck.minix",
+      "fsfreeze",
+      "fstrim",
+      "fsync",
+      "ftpd",
+      "ftpget",
+      "ftpput",
+      "fuser",
+      "getopt",
+      "getty",
+      "grep",
+      "groups",
+      "gunzip",
+      "gzip",
+      "halt",
+      "hd",
+      "hdparm",
+      "head",
+      "hexdump",
+      "hexedit",
+      "hostid",
+      "hostname",
+      "httpd",
+      "hush",
+      "hwclock",
+      "i2cdump",
+      "i2cget",
+      "i2cset",
+      "i2ctransfer",
+      "id",
+      "ifconfig",
+      "ifdown",
+      "ifenslave",
+      "ifplugd",
+      "ifup",
+      "inetd",
+      "init",
+      "insmod",
+      "install",
+      "ionice",
+      "iostat",
+      "ip",
+      "ipaddr",
+      "ipcalc",
+      "ipcrm",
+      "ipcs",
+      "iplink",
+      "ipneigh",
+      "iproute",
+      "iprule",
+      "iptunnel",
+      "kbd_mode",
+      "kill",
+      "killall",
+      "killall5",
+      "klogd",
+      "last",
+      "less",
+      "link",
+      "linux32",
+      "linux64",
+      "linuxrc",
+      "ln",
+      "loadfont",
+      "loadkmap",
+      "logger",
+      "login",
+      "logname",
+      "logread",
+      "losetup",
+      "lpd",
+      "lpq",
+      "lpr",
+      "ls",
+      "lsattr",
+      "lsmod",
+      "lsof",
+      "lspci",
+      "lsscsi",
+      "lsusb",
+      "lzcat",
+      "lzma",
+      "lzop",
+      "makedevs",
+      "makemime",
+      "man",
+      "md5sum",
+      "mdev",
+      "mesg",
+      "microcom",
+      "mkdir",
+      "mkdosfs",
+      "mke2fs",
+      "mkfifo",
+      "mkfs.ext2",
+      "mkfs.minix",
+      "mkfs.vfat",
+      "mknod",
+      "mkpasswd",
+      "mkswap",
+      "mktemp",
+      "modinfo",
+      "modprobe",
+      "more",
+      "mount",
+      "mountpoint",
+      "mpstat",
+      "mt",
+      "mv",
+      "nameif",
+      "nanddump",
+      "nandwrite",
+      "nbd-client",
+      "nc",
+      "netstat",
+      "nice",
+      "nl",
+      "nmeter",
+      "nohup",
+      "nologin",
+      "nproc",
+      "nsenter",
+      "nslookup",
+      "ntpd",
+      "od",
+      "openvt",
+      "partprobe",
+      "passwd",
+      "paste",
+      "patch",
+      "pgrep",
+      "pidof",
+      "ping",
+      "ping6",
+      "pipe_progress",
+      "pivot_root",
+      "pkill",
+      "pmap",
+      "popmaildir",
+      "poweroff",
+      "printenv",
+      "ps",
+      "pscan",
+      "pstree",
+      "pwd",
+      "pwdx",
+      "raidautorun",
+      "rdate",
+      "rdev",
+      "readahead",
+      "readlink",
+      "readprofile",
+      "realpath",
+      "reboot",
+      "reformime",
+      "remove-shell",
+      "renice",
+      "reset",
+      "resize",
+      "resume",
+      "rev",
+      "rm",
+      "rmdir",
+      "rmmod",
+      "route",
+      "rpm",
+      "rpm2cpio",
+      "rtcwake",
+      "run-init",
+      "run-parts",
+      "runlevel",
+      "runsv",
+      "runsvdir",
+      "rx",
+      "script",
+      "scriptreplay",
+      "sed",
+      "sendmail",
+      "seq",
+      "setarch",
+      "setconsole",
+      "setfattr",
+      "setfont",
+      "setkeycodes",
+      "setlogcons",
+      "setpriv",
+      "setserial",
+      "setsid",
+      "setuidgid",
+      "sh",
+      "sha1sum",
+      "sha256sum",
+      "sha3sum",
+      "sha512sum",
+      "showkey",
+      "shred",
+      "shuf",
+      "slattach",
+      "sleep",
+      "smemcap",
+      "softlimit",
+      "sort",
+      "split",
+      "ssl_client",
+      "start-stop-daemon",
+      "stat",
+      "strings",
+      "stty",
+      "su",
+      "sulogin",
+      "sum",
+      "sv",
+      "svc",
+      "svlogd",
+      "svok",
+      "swapoff",
+      "swapon",
+      "switch_root",
+      "sync",
+      "sysctl",
+      "syslogd",
+      "tac",
+      "tail",
+      "taskset",
+      "tc",
+      "tcpsvd",
+      "tee",
+      "telnet",
+      "telnetd",
+      "test",
+      "tftp",
+      "tftpd",
+      "time",
+      "timeout",
+      "top",
+      "touch",
+      "tr",
+      "traceroute",
+      "traceroute6",
+      "true",
+      "truncate",
+      "ts",
+      "tty",
+      "ttysize",
+      "tunctl",
+      "ubiattach",
+      "ubidetach",
+      "ubimkvol",
+      "ubirename",
+      "ubirmvol",
+      "ubirsvol",
+      "ubiupdatevol",
+      "udhcpc",
+      "udhcpc6",
+      "udhcpd",
+      "udpsvd",
+      "uevent",
+      "umount",
+      "uname",
+      "unexpand",
+      "uniq",
+      "unix2dos",
+      "unlink",
+      "unlzma",
+      "unshare",
+      "unxz",
+      "unzip",
+      "uptime",
+      "users",
+      "usleep",
+      "uudecode",
+      "uuencode",
+      "vconfig",
+      "vi",
+      "vlock",
+      "volname",
+      "wall",
+      "watch",
+      "watchdog",
+      "wc",
+      "wget",
+      "which",
+      "who",
+      "whoami",
+      "whois",
+      "xargs",
+      "xxd",
+      "xz",
+      "xzcat",
+      "yes",
+      "zcat",
+      "zcip"
+    ],
+    "extra_commands": [
+      {
+        "path": "samples/sample-forge-hardened/usr/sbin/dropbear",
+        "name": "dropbear",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      },
+      {
+        "path": "samples/sample-forge-hardened/usr/sbin/field-agent",
+        "name": "field-agent",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      },
+      {
+        "path": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+        "name": "lighttpd",
+        "kind": "binary",
+        "dir": "/usr/sbin"
+      }
+    ],
+    "init_scripts": [
+      {
+        "path": "samples/sample-forge-hardened/etc/init.d/S20management",
+        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+        "truncated": false
+      }
+    ],
+    "truncated_extra": false,
+    "truncated_init": false
+  },
+  "services": [
+    {
+      "name": "lighttpd",
+      "category": "web",
+      "binary_path": "samples/sample-forge-hardened/usr/sbin/lighttpd",
+      "version": "1.4.76",
+      "ports": [
+        80,
+        443
+      ],
+      "port_source": "default",
+      "confidence": 0.95
+    },
+    {
+      "name": "Dropbear SSH",
+      "category": "ssh",
+      "binary_path": "samples/sample-forge-hardened/usr/sbin/dropbear",
+      "version": "2025.88",
+      "ports": [
+        2222
+      ],
+      "port_source": "config",
+      "confidence": 0.95
+    }
+  ],
+  "tool_version": "2.8.0+defile.2",
+  "generated_at": "2026-12-31T11:46:18.473776+00:00",
+  "kernel_version": "",
+  "arch_summary": "aarch64",
+  "endian_summary": "little",
+  "file_count": 18,
+  "firmware_size": 285797,
+  "cert_count": 0,
+  "rsa_cert_count": 0,
+  "dir_breakdown": [
+    {
+      "name": "/usr",
+      "bytes": 213703,
+      "pct": 74.77440281038639
+    },
+    {
+      "name": "/bin",
+      "bytes": 70944,
+      "pct": 24.823213679639743
+    },
+    {
+      "name": "/etc",
+      "bytes": 966,
+      "pct": 0.33800214837804454
+    },
+    {
+      "name": "/www",
+      "bytes": 184,
+      "pct": 0.064381361595818
+    }
+  ],
+  "dir_chart_renderer": "",
+  "demo_provenance": {
+    "recorded": true,
+    "educational_fixture": true,
+    "synthetic_version_banners": true,
+    "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
+    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_reviewed_at": "2026-12-31",
+    "binaries_executed": false
+  }
+}

@@ -37,7 +37,11 @@
         stringsBinary:app.stringsBinary,stringsQuery:app.stringsQuery,sensitiveBinary:app.sensitiveBinary,sensitiveQuery:app.sensitiveQuery,filesKindFilter:app.filesKindFilter,filePreviewPath:app.filePreviewPath,
         filesOffset:app.filesPage.offset,binariesOffset:app.binariesPage.offset,scriptsOffset:app.scriptsPage.offset};
     }
-    await app.select('sample-original');app.tab='findings';app.groupBy='';app.f.q='strcpy';await app.loadFindings();
+    const adapter=await ready;
+    const hasPreview=id=>adapter.data.reports[id]?.report.findings.some(f=>f.title.includes('strcpy')&&f.evidence?.some(e=>['copy_profile','sample_copy'].includes(e.function)));
+    const candidate=[app.selectedId,app.selectedSample?.compare_with,adapter.data.default_sample,'sample-original'].find(hasPreview);
+    if(!candidate){app.notify('No illustrative strcpy view is available for this sample.');return;}
+    await app.select(candidate);app.tab='findings';app.groupBy='';app.f.q='strcpy';await app.loadFindings();
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     const finding=[...document.querySelectorAll('.finding')].find(el=>el.querySelector('details'));
     if(finding){const hd=finding.querySelector('.hd');if(hd.getAttribute('aria-expanded')!=='true')hd.click();finding.querySelector('details').open=true;finding.scrollIntoView({block:'center'});}
@@ -95,7 +99,8 @@
       if(app)return;
       app=instance;const adapter=await ready;
       app.authToken='';app.username='Demo visitor';app.loginRequired=false;app.showLogin=false;
-      app.target='samples/sample-original';app.compareA='sample-original';app.compareB='sample-hardened';
+      const defaultId=adapter.data.default_sample || 'sample-original';
+      app.target='samples/'+defaultId;app.compareA=adapter.data.default_compare?.[0] || 'sample-original';app.compareB=adapter.data.default_compare?.[1] || 'sample-hardened';
       const mutations=['submit','submitExtract','rescan','submitFromRegion','pauseJob','resumeJob','stopJob','deleteJob','deleteSelectedJobs','setTriage','doChangePassword','saveAIProvider','fetchAIModelsForForm','testAIProvider','deleteAIProvider'];
       for(const name of mutations)app[name]=async()=>app.notify(name.includes('AI')?'Provider configuration and external requests require DEFILE Full. No changes were saved.':DefileDemo.EXECUTION+' No changes were made.');
       app.runAIAnalysis=async()=>app.notify(DefileDemo.AI+' Read the illustrative example already shown below.');
@@ -114,7 +119,7 @@
       const skip=document.querySelector('.skip-link');
       skip?.addEventListener('click',event=>{event.preventDefault();app.focusWorkspace();});
       const id=navigation.scan;
-      await app.select(adapter.data.jobs.some(j=>j.id===id)?id:'sample-original');
+      await app.select(adapter.data.jobs.some(j=>j.id===id)?id:defaultId);
       const tab=navigation.tab;if(['dashboard','findings','binaries','scripts','files','components','busybox','services','strings','sensitive','ai','reports'].includes(tab))app.tab=tab;
       if(tab==='ai')await app.loadAIAnalysis();
       const eligible=app.completedJobs;

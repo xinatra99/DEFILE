@@ -45,6 +45,24 @@ binary/function or file evidence. Return controls retain your context. **Invento
 **Strings**, **AI Analysis** and **Reports** expose deeper views and full downloads.
 Findings also exports filtered CSV and JSON.
 
+## Explore the sample library
+
+Live includes **15 recorded analyses** across **17 sample/workflow entries**:
+industrial gateways, routers, cameras, telemetry hubs, edge appliances, recovery
+images and a mixed-architecture collection. Actual educational ELF builds cover
+x86-64, ARMv7, Thumb-2, AArch64 and both MIPS32 byte orders. Four independently
+recorded baseline/hardened pairs support direct comparison.
+
+Filter by family, architecture or revision, then use each scenario's investigation
+guide to follow findings into functions, scripts, services and configuration.
+The reviewed CVE catalogue contains **18 distinct references across eight components**,
+including 2026 advisories. Applicability notes distinguish banner-match candidates
+from reference-only context and document feature, packaging and dependency conditions.
+
+These are authored educational fixtures, not vendor firmware or reproduced CVE
+implementations. See the [sample guide](demo/LIBRARY.md) and
+[provenance](demo/README.md) for the exact recording and interpretation boundaries.
+
 ## Capabilities and limits
 
 - ELF disassembly, imported-call resolution and function recovery across supported
@@ -166,8 +184,8 @@ comparison, previews and exports operate on immutable bundled data. Recorded
 process/extraction views, illustrative Ghidra/AI content and curated CVEs carry
 labels and hover/focus/touch explanations. Execution and persistent changes require Full.
 
-The educational binaries use synthetic OpenSSL banners to exercise matching;
-OpenSSL and vendor firmware are not bundled. These are not real-world vulnerability
+The educational binaries use synthetic component/version banners to exercise matching;
+the named third-party implementations and vendor firmware are not bundled. These are not real-world vulnerability
 discoveries. See [provenance](demo/README.md), [fixture source](demo/fixtures/probe.c)
 and [manifest](demo/data/manifest.json) for generation, sanitization and refresh.
 

@@ -1,0 +1,67 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:39c1e26d-8377-45bf-861c-84d267fd752b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T11:46:25.129154+00:00",
+    "tools": [
+      {
+        "vendor": "defile",
+        "name": "defile",
+        "version": "2.8.0+defile.2"
+      }
+    ],
+    "component": {
+      "type": "firmware",
+      "name": "samples/sample-drift-recovery"
+    },
+    "properties": [
+      {
+        "name": "defile:demonstration",
+        "value": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "busybox",
+      "version": "1.30.1",
+      "bom-ref": "busybox@1.30.1",
+      "purl": "pkg:generic/busybox@1.30.1"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-76014",
+      "bom-ref": "busybox@1.30.1",
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "description": "BusyBox wget timeout-handler null dereference in older builds.",
+      "affects": [
+        {
+          "ref": "busybox@1.30.1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-46394",
+      "bom-ref": "busybox@1.30.1",
+      "ratings": [
+        {
+          "severity": "low"
+        }
+      ],
+      "description": "BusyBox tar listing may obscure filenames containing terminal controls.",
+      "affects": [
+        {
+          "ref": "busybox@1.30.1"
+        }
+      ]
+    }
+  ]
+}

@@ -78,7 +78,7 @@ fetch, EventSource, local storage and report URLs when this adapter is absent.
 | Progress and extraction | Actual completed process events and Moria region results, labelled Recorded; no artificial running progress |
 | Reports | Recorded JSON, Markdown and CycloneDX exports; filtered JSON/CSV generated locally |
 | Ghidra | Existing finding detail with explicitly illustrative pseudocode; no Ghidra execution |
-| CVE intelligence | Three reviewed affected-range rows for two public CVEs; recorded checker catalogue; no synchronization or live comprehensive matching |
+| CVE intelligence | 18 distinct reviewed CVE references across eight components; applicability notes distinguish conservative banner-match candidates from reference-only context; no synchronization or comprehensive matching |
 | AI investigation | Authored illustrative evidence-based notes; no provider-generated origin claim, live inference or API key |
 | Dictionary and appearance | Changes scoped to namespaced browser session storage; published records stay unchanged |
 | Upload, analysis, execution, triage and administration | Visible controls explain that the operation requires Full; no pretend success or persistent mutation |
@@ -89,6 +89,12 @@ Escape or an outside click dismisses them. Hash navigation preserves the selecte
 sample and major view on refresh. All public data and downloads remain same-origin.
 
 ## Recordings and refresh
+
+The library has **15 recorded analysis reports** and **17 sample/workflow entries**.
+Twelve added scenarios span eight device/research families and six compiled ELF
+architecture variants. Four baseline/hardened pairs support comparison. The mixed
+fleet contains actual builds for different targets; MIPS probes are shared-object
+fixtures. See [demo/LIBRARY.md](demo/LIBRARY.md) for scenario scope and examples.
 
 The original and hardened educational root filesystems yield **5 and 1 findings**.
 A larger corpus of **101 ELF copies and 305 files** yields **305 findings**, allowing
@@ -109,14 +115,16 @@ Moria available, and `.tools/local-runtime` on a native Linux filesystem:
 ```bash
 export DEFILE_MORIA=/absolute/path/to/moria
 python3 scripts/record-demo.py
+python3 scripts/record-library.py
 npm run build
 npm run test:live
 ```
 
-The recorder compiles but never executes its sample binaries, runs the existing
-engine, records real progress and extraction, replaces private paths, re-keys
-finding IDs and writes public exports into `demo/data`. It deliberately disables
-external CVE feeds. Review generated data and manifests before redistribution.
+The extended library also needs GCC cross-compilers for ARMv7/AArch64, Clang and LLD.
+The recording tools compile but never execute their sample binaries, run the existing
+engine, record real progress (and Moria extraction for the original fixture),
+replace private paths, assign public finding IDs and write public exports into `demo/data`. Both deliberately disable external CVE feeds. The extended recorder uses the
+reviewed demo correlation snapshot and excludes reference-only advisory rows. Review generated data and manifests before redistribution.
 The static builder overlays the reviewed CVE subset and rejects known private
 paths, secret formats, executables and runtime artifacts in the output. It is
 still necessary to review any newly introduced fixture and report content.
