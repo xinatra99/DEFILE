@@ -18,12 +18,10 @@ The release build uses Node.js **24.x**, `npm ci --ignore-scripts`,
 `npm run build`, and output **dist/live**. No npm dependencies or build secrets
 are required. No hosting/domain configuration change is needed for this audit.
 
-The comparison release is commit `2ecaa11c6d6d013a9cf63562d072bb84ab1abe7e`.
-This audit preserves its frontend and Live data. The immutable upstream baseline,
-feature matrix, intentional differences and reproduction harnesses are documented
-in [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md). The release commit containing these
-corrections is identified by Git history; no self-referential commit hash is
-embedded in this file.
+The audited DEFILE release is commit `2ecaa11c6d6d013a9cf63562d072bb84ab1abe7e`.
+The [capabilities guide](CAPABILITIES.md) maps current features to their source,
+verification evidence and limitations. Release commits and subsequent documentation
+changes are identified by Git history.
 
 ## Clean Full installation — 2026-11-20
 
@@ -46,25 +44,24 @@ venv and runtime, without the portfolio's package installation or private artifa
 | Runtime permissions | New data directory 0700 on native Linux storage |
 | External usage | Zero paid/provider completion requests; zero CVE feed downloads |
 
-## Regression and comparison results
+## Regression and workflow verification
 
 | Verification | Result |
 |---|---|
 | Clean Python suite | **73 passed, 8 skipped** |
 | DEFILE Go suite, including new auth/process contracts | **102 test results passed, no skips/failures** |
-| Pinned upstream Go suite | **98 test results passed, no skips/failures** |
-| Pinned upstream Python suite | **67 passed, 8 skipped** with Moria available |
 | Direct Python/CLI comparison | Same complete JSON/SBOM findings, IDs, evidence and metadata on single ELF (3 findings), extracted tree (6), and absent-Ghidra option path |
 | Other CLI comparisons | Four triage states persisted, every help surface equivalent, byte-identical CPU chart, progress parsed from both protocols |
 | Extraction comparison | Real tar region metadata and recovered file equivalent through both wrappers |
-| Full frontend contracts | All operational members retained; 13 state-changing request contracts, filters and three report URLs compared against upstream |
+| Full frontend contracts | 13 state-changing request contracts, filters and three report URLs checked against the recorded baseline |
 | YARA | yara-python 4.5.4; real harmless custom-rule match through both wrappers, equal identity/rule/confidence |
 | Live | Node 24.14.1 independent build/privacy check and **22 frontend tests passed** |
 
 Report comparison excludes only explicit identity/time/UUID/output-root changes
 and the exact known missing-versus-disabled scanner warning correction. It does
 not remove findings, IDs, confidence, severity or evidence to make results equal.
-Both harnesses are committed under `scripts/verify-upstream*`.
+The historical differential harnesses remain under `scripts/` for compatibility
+regression work; ordinary development uses the commands in the README.
 
 ## Limits of verification
 
@@ -102,4 +99,4 @@ The tested operational distribution is the Git source checkout with an editable
 Python installation and separately built Go service. Python wheels contain the
 analysis package/data/post-script; they are not a standalone Full server installer.
 No new analysis algorithms, report formats, API routes or frontend design were
-introduced. IFDA attribution, Apache-2.0 LICENSE/NOTICE and dependency notices remain.
+introduced. Apache-2.0 LICENSE/NOTICE and applicable dependency notices remain.

@@ -37,9 +37,10 @@ Additional arguments to `sh service/start.sh` override its earlier defaults.
 | `DEFILE_GHIDRA_TEST=1` | Opt into live Ghidra tests. |
 | `DEFILE_CVE_BIN_TOOL_TEST=1` | Opt into feed-dependent tests; default tests set scanner disable to `1`. |
 
-The two production settings accept read-only `IFDA_MORIA` and
-`IFDA_DISABLE_CVE_BIN_TOOL` fallbacks **only when the new variable is absent**.
-An explicitly empty new value wins. Test opt-ins use the new names only.
+The two production settings accept read-only legacy aliases **only when the
+corresponding `DEFILE_*` variable is absent**; see `defile/compat.py` for the exact
+compatibility mapping. An explicitly empty current value wins. New installations
+and test opt-ins should use the documented DEFILE names.
 `JAVA_HOME_OVERRIDE` belongs in Ghidra's `support/launch.properties`, not in a
 DEFILE configuration file. Scanner feed/API/proxy settings belong to the installed
 cve-bin-tool version. There is no DEFILE `.env` loader, universal API-key variable,

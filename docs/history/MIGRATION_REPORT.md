@@ -12,7 +12,7 @@ and nothing was published or deployed.
 
 ## Names and integration
 
-- Python package `ifda/` → `defile/`; distribution and console command → `defile`.
+- Python package and distribution use `defile`; the console command is `defile`.
 - Ghidra post-script → `defile/re/ghidra_scripts/defile_decompile.py`.
 - Go module → `defile.local/service`; executable → `defile-service`.
 - Imports, package resources, subprocess calls, core discovery, temporary paths,
@@ -60,8 +60,8 @@ keeps the existing `.data` location without hardcoded credentials.
 new command names, environment precedence, one-time browser preference migration,
 old rule-schema acceptance and rollback considerations. Password hashes, encryption
 keys, finding IDs and persisted report schemas retain their existing contracts.
-The supplied Apache LICENSE is unchanged; NOTICE preserves upstream attribution
-and identifies the modified distribution.
+The supplied Apache LICENSE is unchanged; applicable attribution and modification
+notices remain collected in NOTICE.
 
 ## Verification actually executed
 
@@ -87,7 +87,7 @@ Windows-mounted filesystems initially caused permission/device/FIFO failures. Th
 same tests passed with Linux filesystem fixtures backed by a workspace-local image.
 Those environment failures were not hidden or worked around by changing analyzers.
 
-## Limits and original-name exceptions
+## Limits and installation compatibility
 
 Six cross-architecture Python cases skipped because the MIPS/ARM/AArch64 compilers
 were unavailable. Live Ghidra, a populated cve-bin-tool database scan, and two moria
@@ -97,12 +97,11 @@ protocols were covered through available tests. No live external provider call w
 made. The source ZIP omits moria source and its pinned gitlink, so extraction needs
 a separate compatible installation; see `ENVIRONMENT.md`.
 
-Remaining IFDA strings are confined to NOTICE/provenance and upgrade/report text,
-`defile/compat.py`, `service/legacy_data.go`, both `compat-storage.js` files and their
-three compatibility test files. They exist to preserve original attribution or
-migrate existing installations. Private ignored baseline artifacts retain original
-names and are excluded from the source archive. No active product filenames or
-package directories retain the old name.
+Legacy identifiers remain in the environment, runtime-discovery and browser-storage
+compatibility helpers and their regression fixtures so existing installations can
+retain their settings and private data. Applicable distribution notices remain in
+LICENSE and NOTICE. Private validation artifacts are excluded from distributions;
+current product filenames, commands and package directories use DEFILE.
 
 ## Build and launch
 

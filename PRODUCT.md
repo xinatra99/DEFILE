@@ -43,7 +43,7 @@ Apple-inspired restraint, neutral surfaces and precise technical presentation.
 
 ## Evidence on Hand
 
-[Historical stage records](docs/history/README.md) preserve earlier implementation and browser evidence. Current publication and verification facts are in [RELEASE.md](RELEASE.md) and the [functional parity audit](UPSTREAM_AUDIT.md).
+[Historical stage records](docs/history/README.md) preserve earlier implementation and browser evidence. Current publication and verification facts are in [RELEASE.md](RELEASE.md) and the [capabilities and verification guide](CAPABILITIES.md).
 
 ## Product Principles
 

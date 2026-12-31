@@ -11,7 +11,7 @@
 | Existing installations | [Upgrading](../UPGRADING.md) |
 | Full service and REST interfaces | [Service](../service/README.md) |
 | Static build/deployment boundary | [Live demo](../LIVE_DEMO.md) |
-| Functional comparison and evidence | [Upstream audit](../UPSTREAM_AUDIT.md) |
+| Functional comparison and evidence | [Capabilities and verification](../CAPABILITIES.md) |
 | Executed verification | [Release](../RELEASE.md) |
 | Feature history | [Changelog](../CHANGELOG.md) |
 | Historical engineering records | [History](history/README.md) |

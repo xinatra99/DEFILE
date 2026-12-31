@@ -2,6 +2,8 @@
 
 **Firmware reverse engineering and security analysis workbench.**
 
+A personal security engineering project by [Austin BC](https://www.austinbc.dev/).
+
 DEFILE extracts supported firmware containers, inspects Linux ELF binaries and
 filesystems, identifies potential security weaknesses, and organizes evidence for
 investigation. Static detections are research leads, not proof of exploitability.
@@ -185,9 +187,8 @@ go vet ./...
 Cross-architecture tests require matching cross-compilers. Live Ghidra and
 populated-feed tests need their optional configuration; skips are not passes.
 [RELEASE.md](RELEASE.md) records the actual clean-checkout, regression and public
-production checks and any outstanding limitations. The complete
-[upstream installation comparison](UPSTREAM_AUDIT.md) records preserved behavior,
-intentional differences and corrected instructions.
+production checks and any outstanding limitations. The [capabilities and verification guide](CAPABILITIES.md) maps the current
+implementation to its evidence, supported workflows and known limits.
 
 ## Deployment
 
@@ -197,12 +198,11 @@ Full's Go/Python source remains available for self-hosting, with no public execu
 backend. Live needs no environment secrets or paid inference service. The Git
 integration builds future approved production-branch pushes. See [LIVE_DEMO.md](LIVE_DEMO.md).
 
-## License and attribution
+## License
 
-DEFILE is a modified distribution of **IFDA (IoT Firmware Deep Analysis)**:
-[cn0xroot/IFDA](https://github.com/cn0xroot/IFDA). Original copyright notices,
-required attribution and modification details remain in [NOTICE](NOTICE).
-The project retains [Apache License 2.0](LICENSE).
+DEFILE is distributed under [Apache License 2.0](LICENSE).
+Applicable copyright, attribution and modification notices are collected in
+[NOTICE](NOTICE) and retained with distributions.
 
 Dependencies retain their own licenses. Bundled Alpine.js is MIT; Inter includes
 its OFL notice. External Moria is MIT and Ghidra is Apache-2.0. cve-bin-tool is

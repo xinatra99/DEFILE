@@ -1,5 +1,12 @@
 # Changelog
 
+## DEFILE project documentation
+
+- Present DEFILE as Austin BC's personal firmware security engineering project.
+- Replace comparison-led documentation with a current capabilities and verification guide.
+- Use DEFILE commands and configuration names throughout active guides.
+- Preserve installation compatibility, release evidence and distribution notices.
+
 English, feature-level changelog. Full technical detail (root causes,
 before/after numbers, test counts) lives in [`PROGRESS.md`](docs/history/PROGRESS.md), consolidated in English. Entries for v3.5 and earlier are summarized in
 the historical [progress record](docs/history/PROGRESS.md); this file continues from v3.6 onward.

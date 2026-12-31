@@ -28,8 +28,7 @@ for job control and a pure-Go SQLite driver without cgo.
 The five required Python dependency bounds are Capstone `>=4.0`, pyelftools
 `>=0.29`, cryptography `>=41.0`, Pillow `>=10.0` and cve-bin-tool `>=3.4`.
 These are lower bounds, not a frozen environment. `service/go.mod` and `go.sum`
-record Go dependencies (including SQLite); older upstream statements that the
-service has zero third-party dependencies are obsolete. Node.js **24.x** is the
+record Go dependencies, including the SQLite driver. Node.js **24.x** is the
 release toolchain for Live (`.nvmrc`, package engines and Vercel), not a Full
 prerequisite. The original draft requirements are not implemented guarantees:
 binary disassembly supports ELF x86/x86-64, ARM/Thumb, AArch64 and MIPS LE/BE;
@@ -111,7 +110,7 @@ snapshot mirror (FKIE, third-party). It is a manual NVD-only operation, not serv
 startup or a full synchronization of all feeds. It needs download, RAM and disk,
 uses dependency internals, and was not live-tested in this audit. The wrapper's
 runtime patches address cve-bin-tool 3.4 count/formatting failures without editing
-the installed dependency. The old upstream `-n json` example is obsolete. Do not
+the installed dependency. The obsolete `-n json` example is unsupported. Do not
 add `-q` to the 3.4 integration: it can suppress the JSON report. Scanner exit 1
 may mean findings, so inspect its output. Use `defile vulndb` to distinguish
 executable availability, checker names and database counts; zero feed counts do
@@ -201,12 +200,10 @@ JDK; approve manually downloaded applications through the normal macOS security 
 
 ## moria extraction
 
-Moria is external and optional. Upstream IFDA pins commit
+Moria is an optional external extraction engine. The tested source commit is
 **`656a1d31dfa816e78828747d5c27e84c8f1cfb97`**, reporting **0.2.1**.
-The supplied ZIP had the submodule declaration but no Moria source; DEFILE removed
-the orphan declaration instead of publishing a nonfunctional submodule. Previously
-the generic external-install advice lost the pin's reproducibility. The following
-explicit checkout restores it without a Git submodule. Later versions are not
+The following explicit checkout makes the extraction setup reproducible without
+a Git submodule. Later versions are not
 automatically verified. Run at the DEFILE root with no existing `moria/`:
 
 ```bash
@@ -291,8 +288,8 @@ and editable installation are the verified operational distribution.
 
 ## Operational limits
 
-These are implementation defaults, not additional service/CLI flags. They are
-preserved from the selected upstream; a successful scan is not exhaustive coverage.
+These are implementation defaults, not additional service/CLI flags.
+A successful scan does not establish exhaustive coverage.
 
 | Path | Bound / consequence |
 |---|---|

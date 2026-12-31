@@ -3,7 +3,7 @@
 These records preserve earlier decisions and validation evidence. Historic
 commands, counts and local artifact references are not current setup instructions.
 Use the [documentation map](../README.md), [release report](../../RELEASE.md)
-and [current audit](../../UPSTREAM_AUDIT.md).
+and [current capabilities guide](../../CAPABILITIES.md).
 
 - [Identity migration](MIGRATION_REPORT.md)
 - [Stage 1 acceptance](STAGE1_ACCEPTANCE.md)

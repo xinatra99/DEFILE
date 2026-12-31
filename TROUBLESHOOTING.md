@@ -7,7 +7,7 @@
 |---|---|
 | `ensurepip` unavailable creating venv | Debian/Ubuntu needs `python3-venv` (or the matching version-specific venv package) and `python3-pip`; recreate the failed venv after installing them. |
 | `ModuleNotFoundError`, `defile` absent | Activate this checkout's venv, run `python3 -m pip install -e .`, `python3 -m pip check`, and `python3 -c 'import defile; print(defile.__file__)'`. Check `command -v python3` before starting the service. |
-| Old Go / module needs newer toolchain | `service/go.mod` requires 1.25.0+, not upstream's outdated 1.22. Install a suitable official toolchain; check PATH and `go version`. |
+| Old Go / module needs newer toolchain | `service/go.mod` requires Go 1.25.0 or newer. Install a suitable official toolchain; check PATH and `go version`. |
 | VCS stamping error under another OS user | Use the checkout owner where possible. For a nested validation checkout, `go build -buildvcs=false -o defile-service .` avoids stamping; do not globally mark unrelated directories safe. |
 | Browser connection refused | Keep `sh service/start.sh` running in its terminal; inspect startup errors and `/healthz`. Full is port 8080; the separate static preview is 8081. An already-used port needs another `-addr`, not a password reset. |
 | `fork/exec python3: no such file or directory` | Also check the **`-core` directory**, not just Python. Workers chdir there before exec; nonexistent cwd can produce this misleading error. Pass the correct repository root, activate its venv, rebuild/restart. |

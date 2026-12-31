@@ -1,6 +1,6 @@
 include LICENSE NOTICE README.md ENVIRONMENT.md UPGRADING.md
 include CLI.md SETTINGS.md TROUBLESHOOTING.md USAGE.md
-include LIVE_DEMO.md RELEASE.md UPSTREAM_AUDIT.md
+include LIVE_DEMO.md RELEASE.md CAPABILITIES.md
 include PRODUCT.md DESIGN.md firmware-analysis-requirements.md CHANGELOG.md
 recursive-include docs *.md *.png
 recursive-include defile/data *.json
