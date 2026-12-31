@@ -20,7 +20,7 @@
     function paged(items,p){const offset=Math.max(0,Number(p.get('offset'))||0),limit=Math.max(1,Math.min(2000,Number(p.get('limit'))||100));return {items:p.get('all')==='1'?items:items.slice(offset,offset+limit),total:items.length,offset,limit};}
     function compare(a,b,keywords){
       const A=reportFor(a)?.report,B=reportFor(b)?.report;if(!A||!B)return null;
-      const findingKey=(f,r)=>JSON.stringify([f.rule,relative(f.component,r.target),f.title,f.evidence.map(e=>[relative(e.binary,r.target),e.function,e.address,e.snippet])]);
+      const findingKey=(f,r)=>JSON.stringify([f.rule,relative(f.component,r.target),f.title,f.evidence.map(e=>[relative(e.binary,r.target),e.function,e.address,relative(e.snippet,r.target),(e.taint_path||[]).map(step=>relative(step,r.target))])]);
       const am=new Map(A.findings.map(f=>[findingKey(f,A),f])),bm=new Map(B.findings.map(f=>[findingKey(f,B),f]));
       const added=[...bm].filter(([k])=>!am.has(k)).map(([,v])=>v),removed=[...am].filter(([k])=>!bm.has(k)).map(([,v])=>v),common=[...bm].filter(([k])=>am.has(k)).map(([,v])=>v);
       const af=new Map(A.files.map(f=>[relative(f.path,A.target),f])),bf=new Map(B.files.map(f=>[relative(f.path,B.target),f]));
@@ -30,7 +30,7 @@
       const funcs=r=>new Map(r.binaries.flatMap(binary=>binary.functions.map(f=>[relative(binary.path,r.target)+'\0'+f.name,{...f,binary:relative(binary.path,r.target)}])));
       const fa=funcs(A),fb=funcs(B),functionDiff={counts:{added:0,removed:0,modified:0,unchanged:0},rows:[]};
       for(const key of new Set([...fa.keys(),...fb.keys()])){
-        const x=fa.get(key),y=fb.get(key);const status=!x?'added':!y?'removed':JSON.stringify([x.size,x.calls])===JSON.stringify([y.size,y.calls])?'unchanged':'modified';
+        const x=fa.get(key),y=fb.get(key);const status=!x?'added':!y?'removed':x.fingerprint&&y.fingerprint&&x.fingerprint===y.fingerprint?'unchanged':'modified';
         functionDiff.counts[status]++;functionDiff.rows.push({path:(y||x).binary,name:(y||x).name,status,sizeA:x?.size,sizeB:y?.size,callsA:x?.calls?.length,callsB:y?.calls?.length});
       }
       const strings=r=>new Set([...r.binaries.flatMap(x=>x.strings||[]),...r.files.flatMap(x=>x.strings||[])]);

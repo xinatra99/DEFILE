@@ -38,13 +38,15 @@ def detect_dangerous_functions(
         )
         f = Finding(
             id="",
-            title=f"Call to unsafe function {cs.callee}() in {cs.caller}",
+            title=f"Review call to {cs.callee}() in {cs.caller}",
             vuln_class=vuln_class,
             severity=severity,
             confidence=0.8,
             component=info.path,
             rule=RULE,
-            description=f"{cs.callee}: {note}.",
+            description=(f"{cs.callee}: {note}. This rule identifies API use; "
+                         "it does not establish argument bounds, format control, "
+                         "runtime reachability or exploitability."),
             remediation=REMEDIATION.get(vuln_class, ""),
             evidence=[ev],
         )
@@ -63,13 +65,14 @@ def detect_dangerous_functions(
                       snippet=f"imports {name}")
         f = Finding(
             id="",
-            title=f"Imports unsafe function {name}()",
+            title=f"Imported API requires review: {name}()",
             vuln_class=vuln_class,
             severity=demoted,
             confidence=0.4,
             component=info.path,
             rule=RULE + ":import",
-            description=f"{name} is imported ({note}); call sites not resolved on this arch.",
+            description=(f"{name} is imported ({note}). No call-site evidence was resolved "
+                         "for this import; presence does not prove execution or a vulnerability."),
             remediation=REMEDIATION.get(vuln_class, ""),
             evidence=[ev],
         )

@@ -7,9 +7,9 @@ graph across every analyzed binary — linking an imported call in one binary to
 the matching exported function in another — and reports source->sink paths that
 cross at least one binary boundary.
 
-Resolution is name-based (import symbol == export symbol), which is how the
-dynamic linker itself binds them, so it works for any architecture whose call
-sites we resolved (and falls back to nothing rather than guessing).
+Resolution considers unresolved imported symbols and compatible shared-library
+exports. It is a name-based candidate analysis, not a model of the loader's
+dependency search order, symbol versions or actual argument flow.
 """
 
 from __future__ import annotations
@@ -35,12 +35,14 @@ def detect_cross_binary_taint(
 ) -> list[Finding]:
     func_index: dict[Node, "Function"] = {}
     export_owner: dict[str, list[Node]] = {}
+    imports_by_binary = {info.path: set(info.imports) for info, _ in units}
+    binary_metadata = {info.path: info for info, _ in units}
 
     for info, dis in units:
         exports = set(info.exports)
         for fn in dis.functions:
             func_index[(info.path, fn.name)] = fn
-            if fn.name in exports:
+            if info.is_library and fn.name in exports:
                 export_owner.setdefault(fn.name, []).append((info.path, fn.name))
 
     findings: list[Finding] = []
@@ -53,20 +55,21 @@ def detect_cross_binary_taint(
                 continue
             for source in sorted(set(sources_here)):
                 for hit in _search(
-                    (info.path, fn.name), func_index, export_owner, max_depth
+                    (info.path, fn.name), func_index, export_owner, max_depth,
+                    imports_by_binary, binary_metadata,
                 ):
                     sink, sink_class, label_path, sink_binary = hit
-                    key = (source, sink, info.path, sink_binary)
+                    key = (source, sink, info.path, fn.name, fn.address, sink_binary)
                     if key in seen_results:
                         continue
                     seen_results.add(key)
                     findings.append(
-                        _make_finding(info, fn, source, sink, sink_class, label_path)
+                        _make_finding(info, fn, source, sink, sink_class, label_path, sink_binary)
                     )
     return findings
 
 
-def _search(start: Node, func_index, export_owner, max_depth):
+def _search(start: Node, func_index, export_owner, max_depth, imports_by_binary, binary_metadata):
     """BFS over the global graph from `start`.
 
     Yields (sink_name, sink_class, label_path, sink_binary) for sinks reachable
@@ -75,7 +78,7 @@ def _search(start: Node, func_index, export_owner, max_depth):
     start_bin, start_fn = start
     # queue items: (node, crossed_boundary, label_path)
     queue = [(start, False, [f"{start_fn} @ {_short(start_bin)}"])]
-    seen = {start}
+    seen = {(start, False)}
     depth = 0
     while queue and depth <= max_depth:
         nxt = []
@@ -91,13 +94,21 @@ def _search(start: Node, func_index, export_owner, max_depth):
             for callee in fn.calls:
                 # Local edge.
                 local = (binpath, callee)
-                if local in func_index and local not in seen:
-                    seen.add(local)
+                if local in func_index and (local, crossed) not in seen:
+                    seen.add((local, crossed))
                     nxt.append((local, crossed, labels + [f"{callee} @ {_short(binpath)}"]))
-                # Cross-binary edge: callee is exported by another binary.
+                # A locally defined function is not an unresolved import. Linking
+                # every equal function name across a corpus creates false paths.
+                if local in func_index or callee not in imports_by_binary.get(binpath, set()):
+                    continue
                 for owner in export_owner.get(callee, []):
-                    if owner[0] != binpath and owner not in seen:
-                        seen.add(owner)
+                    caller_info = binary_metadata[binpath]
+                    provider_info = binary_metadata[owner[0]]
+                    compatible = (caller_info.arch and caller_info.arch == provider_info.arch
+                                  and caller_info.bits == provider_info.bits
+                                  and caller_info.endian == provider_info.endian)
+                    if owner[0] != binpath and compatible and (owner, True) not in seen:
+                        seen.add((owner, True))
                         nxt.append(
                             (owner, True, labels + [f"{callee} @ {_short(owner[0])} (cross)"])
                         )
@@ -105,13 +116,13 @@ def _search(start: Node, func_index, export_owner, max_depth):
         depth += 1
 
 
-def _make_finding(info, fn, source, sink, sink_class, label_path) -> Finding:
+def _make_finding(info, fn, source, sink, sink_class, label_path, sink_binary) -> Finding:
     path = [f"{source}()"] + label_path
     ev = Evidence(
         binary=info.path,
         function=fn.name,
         address=fn.address,
-        snippet=f"{source}() in {fn.name} -> ... -> {sink}() across binaries",
+        snippet=f"{source}() in {fn.name} -> ... -> {sink}() across binaries; candidate library: {sink_binary}",
         taint_path=path,
     )
     f = Finding(
@@ -123,9 +134,10 @@ def _make_finding(info, fn, source, sink, sink_class, label_path) -> Finding:
         component=info.path,
         rule=RULE,
         description=(
-            f"Untrusted data from {source}() enters {fn.name} and can reach sink "
-            f"{sink}() in another binary via the global call graph. Heuristic; "
-            f"verify the argument actually flows across the boundary."
+            f"{source}() is called in {fn.name}; a name-matched imported symbol "
+            f"has a compatible shared-library candidate reaching {sink}(). "
+            "Actual loader resolution, dependency selection and argument flow "
+            "are unverified. Treat this as a candidate path for review."
         ),
         remediation=REMEDIATION.get(sink_class, ""),
         evidence=[ev],

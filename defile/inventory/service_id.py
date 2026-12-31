@@ -265,6 +265,9 @@ def _resolve_ports(sig: _Sig, path: str, basename: str, target: str,
     uci_port = _find_uci_port(target, basename)
     if uci_port is not None:
         return [uci_port], "config"
+    native_port = _find_native_config_port(target, basename)
+    if native_port is not None:
+        return [native_port], "config"
     if path in inetd_service_for_binary:
         return [inetd_service_for_binary[path]], "inetd"
     flag_port = _find_flag_port(target, basename)
@@ -273,6 +276,37 @@ def _resolve_ports(sig: _Sig, path: str, basename: str, target: str,
     if sig.default_ports:
         return list(sig.default_ports), "default"
     return [], ""
+
+
+def _find_native_config_port(target: str, basename: str) -> int | None:
+    """Read explicit supported daemon directives before assuming default ports.
+
+    This does not interpret includes, conditionals or arbitrary shell settings.
+    Only an unambiguous single valid port in bounded regular config text wins.
+    """
+    configurations = {
+        "lighttpd": (["etc/lighttpd/lighttpd.conf", "etc/lighttpd.conf", "etc/config/lighttpd.conf"],
+                     r"(?m)^\s*server\.port\s*=\s*['\"]?(\d+)['\"]?\s*(?:#.*)?$"),
+        "sshd": (["etc/ssh/sshd_config"], r"(?mi)^\s*Port\s+(\d+)\s*(?:#.*)?$"),
+        "dnsmasq": (["etc/dnsmasq.conf", "etc/config/dnsmasq.conf"],
+                    r"(?mi)^\s*port\s*=\s*(\d+)\s*(?:#.*)?$"),
+    }
+    if basename not in configurations:
+        return None
+    candidates, pattern = configurations[basename]
+    ports = set()
+    for relative in candidates:
+        path = os.path.join(target, relative)
+        if os.path.islink(path) or not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "r", errors="replace") as stream:
+                text = stream.read(65536)
+        except OSError:
+            continue
+        ports.update(int(match.group(1)) for match in re.finditer(pattern, text)
+                     if 1 <= int(match.group(1)) <= 65535)
+    return next(iter(ports)) if len(ports) == 1 else None
 
 
 def _parse_etc_services(target: str) -> dict[str, int]:

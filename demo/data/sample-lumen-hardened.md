@@ -2,12 +2,12 @@
 
 # Firmware analysis report: samples/sample-lumen-hardened
 
-*Generated 2026-12-31T11:46:21.721457+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:21:00.368167+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
 - Binaries analyzed: **3**
-- Findings: **19** (critical 0, high 2, medium 12, low 4)
+- Findings: **11** (critical 0, high 0, medium 6, low 4)
 - Known CVEs correlated: CVE-2026-157324, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
 
 ## Binaries
@@ -20,35 +20,7 @@
 
 ## Findings
 
-### 1. [HIGH] passwd: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/passwd`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `d4321dc47cb7ab17` (triage: new)  
-
-/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-lumen-hardened/etc/passwd` @ `(module)`:
-
-**Remediation:** Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 2. [HIGH] dropbear: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/config/dropbear`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `beac90b60190dcfb` (triage: new)  
-
-/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-lumen-hardened/etc/config/dropbear` @ `(module)`:
-
-**Remediation:** Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 3. [MEDIUM] busybox 1.38.0: CVE-2026-157324
+### 1. [MEDIUM] busybox 1.38.0: CVE-2026-157324
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -67,7 +39,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 4. [MEDIUM] busybox 1.38.0: CVE-2026-38754
+### 2. [MEDIUM] busybox 1.38.0: CVE-2026-38754
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -86,7 +58,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 5. [MEDIUM] busybox 1.38.0: CVE-2026-38753
+### 3. [MEDIUM] busybox 1.38.0: CVE-2026-38753
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -105,7 +77,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 6. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 4. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -123,7 +95,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 7. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 5. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -141,7 +113,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 8. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 6. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -159,123 +131,15 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 9. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-hardened/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `f21cf95675e5155a` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-hardened/bin/busybox` @ `review_request_path` `0x710`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ video-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 10. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-hardened/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `b376647eff982339` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-hardened/bin/busybox` @ `review_request_path` `0x710`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 11. [MEDIUM] Cross-binary: getenv() in video-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-hardened/usr/sbin/video-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `0b58494ea978559b` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-hardened/usr/sbin/video-agent` @ `review_request_path` `0x710`:
-
-```
-getenv() -> review_request_path @ video-agent -> normalize_profile @ video-agent -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 12. [MEDIUM] Cross-binary: getenv() in video-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-hardened/usr/sbin/video-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `a550abce28ad79ab` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-hardened/usr/sbin/video-agent` @ `review_request_path` `0x710`:
-
-```
-getenv() -> review_request_path @ video-agent -> normalize_profile @ video-agent -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 13. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-hardened/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `64cd492305f21a6d` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-hardened/usr/sbin/lighttpd` @ `review_request_path` `0x710`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 14. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-hardened/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `bf8b7d43e017c1c9` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-hardened/usr/sbin/lighttpd` @ `review_request_path` `0x710`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ video-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 15. [LOW] Call to unsafe function printf() in format_event
+### 7. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-hardened/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `647f8960fd2b6366` (triage: new)  
+- **Finding ID:** `abf0ec7de0e095a9` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-hardened/bin/busybox` @ `format_event` `0x6d0`:
 
@@ -285,15 +149,15 @@ bl #0x4cc  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 16. [LOW] Call to unsafe function printf() in format_event
+### 8. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-hardened/usr/sbin/video-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `20a50270b188db15` (triage: new)  
+- **Finding ID:** `27a1a84978576bea` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-hardened/usr/sbin/video-agent` @ `format_event` `0x6d0`:
 
@@ -303,15 +167,15 @@ bl #0x4cc  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 17. [LOW] Call to unsafe function printf() in format_event
+### 9. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-hardened/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `cac1f2c7eddf1b2e` (triage: new)  
+- **Finding ID:** `5c780123e87f1b28` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-hardened/usr/sbin/lighttpd` @ `format_event` `0x6d0`:
 
@@ -321,7 +185,7 @@ bl #0x4cc  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 18. [LOW] busybox 1.38.0: CVE-2026-38755
+### 10. [LOW] busybox 1.38.0: CVE-2026-38755
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -340,7 +204,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 19. [INFO] Startup/service script: S20management
+### 11. [INFO] Startup/service script: S20management
 
 - **Class:** init_script  
 - **Confidence:** 60%  

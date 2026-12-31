@@ -1,35 +1,17 @@
-"""BusyBox applet audit + /etc/init.d script dump (FR-INV).
+"""String-based BusyBox applet-name and startup/command inventory (FR-INV).
 
-Embedded Linux firmware conventionally implements most standard utilities as
-busybox applets rather than standalone binaries (see ../vuln/backdoor.py for
-the security angle on that). This module answers two different questions an
-analyst asks about that setup:
+Known applet names are compared with printable tokens in candidate BusyBox
+binaries. Presence is an identity signal, not proof of a registered/compiled-in
+applet: incidental strings may match. Absence is also inconclusive because tables
+can be compressed or represented differently. The reference catalogue is a union
+of possible applets, not the expected configuration of every build.
 
-  - which applets did this *particular* busybox build actually compile in,
-    versus a reference list of known BusyBox applets -- the ones missing
-    could be a deliberate hardening choice (no telnetd/ftpd) or something an
-    attacker stripped for their own reasons, but either way it's worth a
-    human look ("crippled" busybox);
-  - what else lives in bin/sbin beyond busybox -- standalone vendor tools
-    and daemons genuinely additional to what busybox provides, across every
-    bin/sbin directory in the tree (not just the top-level /bin, /sbin --
-    real firmware often has several, e.g. /bin, /usr/bin, /usr/sbin, plus
-    vendor-specific ones).
+The historical compiled_in and missing JSON field names are retained for
+compatibility. Their UI labels describe observed and unobserved reference names.
+Missing names are not findings or evidence of tampering.
 
-Applet detection is string-based, not execution-based: firmware binaries are
-foreign-arch and can't be safely run here. BusyBox's applet table stores each
-compiled-in applet's name as its own NUL-terminated string, which lines up
-exactly with how extract_strings() tokenizes printable runs -- so "applet
-name is an exact element of this binary's string set" is a reliable signal,
-unlike a substring search that could false-positive on unrelated text. The
-busybox binary(ies) are read directly here (not reused from BinaryInfo.strings)
-to avoid load_elf's max_strings cap silently truncating away real applet
-names in a busybox build with thousands of unrelated strings.
-
-Also collects every /etc/init.d (or vendor equivalent) script's source, since
-"what does this init script actually do" is a very common firmware-audit
-question and there was previously no way to see script content without
-downloading the extracted tree yourself.
+Additional bin/sbin commands and init scripts provide investigation context.
+No binary or startup script is executed by this inventory stage.
 """
 
 from __future__ import annotations

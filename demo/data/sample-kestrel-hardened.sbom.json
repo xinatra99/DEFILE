@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:66afddb4-a15a-4406-9fa0-b5bbc46e6f33",
+  "serialNumber": "urn:uuid:9bc60494-1626-4946-933c-e4149089db66",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-31T11:46:20.272496+00:00",
+    "timestamp": "2026-12-31T13:20:58.749963+00:00",
     "tools": [
       {
         "vendor": "defile",
         "name": "defile",
-        "version": "2.8.0+defile.2"
+        "version": "2.8.0+defile.3"
       }
     ],
     "component": {
@@ -29,26 +29,56 @@
       "name": "busybox",
       "version": "1.37.1",
       "bom-ref": "busybox@1.37.1",
-      "purl": "pkg:generic/busybox@1.37.1"
+      "purl": "pkg:generic/busybox@1.37.1",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     },
     {
       "type": "library",
       "name": "lighttpd",
       "version": "1.4.76",
       "bom-ref": "lighttpd@1.4.76",
-      "purl": "pkg:generic/lighttpd@1.4.76"
+      "purl": "pkg:generic/lighttpd@1.4.76",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     }
   ],
   "vulnerabilities": [
     {
       "id": "CVE-2026-157324",
-      "bom-ref": "busybox@1.37.1",
+      "bom-ref": "vulnerability:CVE-2026-157324",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157324"
+      },
       "ratings": [
         {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
           "severity": "medium"
         }
       ],
       "description": "CGI proxy-environment injection in BusyBox httpd; review whether CGI invokes outbound HTTP clients.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "0e14d9adbd50f0ee"
+        }
+      ],
       "affects": [
         {
           "ref": "busybox@1.37.1"

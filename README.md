@@ -74,6 +74,9 @@ implementations. See the [sample guide](demo/LIBRARY.md) and
   BusyBox inventory, file previews and extracted strings.
 - Real job progress, comparisons, triage history and report generation.
 
+The [2026-12-31 correctness audit](AUDIT.md) records corrected detections, export
+validation, current test results and interpretation limits.
+
 See [requirements](firmware-analysis-requirements.md) and [environment limits](ENVIRONMENT.md).
 Stripped code and missing metadata limit recovery; vendor backports affect version
 matching. Port numbers are static inferences, not live network probes. The main

@@ -2,7 +2,7 @@
 
 # Firmware analysis report: samples/sample-hardened
 
-*Generated 2026-11-19T06:50:03.976244+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:20:49.059138+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 

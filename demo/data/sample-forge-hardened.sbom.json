@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:8704cebf-7e5a-47c4-87ef-20ddbe7968e0",
+  "serialNumber": "urn:uuid:cd4decb1-ef80-419b-89cc-459ad252aa74",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-31T11:46:18.757291+00:00",
+    "timestamp": "2026-12-31T13:20:57.169694+00:00",
     "tools": [
       {
         "vendor": "defile",
         "name": "defile",
-        "version": "2.8.0+defile.2"
+        "version": "2.8.0+defile.3"
       }
     ],
     "component": {
@@ -29,48 +29,69 @@
       "name": "busybox",
       "version": "1.38.0",
       "bom-ref": "busybox@1.38.0",
-      "purl": "pkg:generic/busybox@1.38.0"
+      "purl": "pkg:generic/busybox@1.38.0",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     },
     {
       "type": "library",
       "name": "dropbear",
       "version": "2025.88",
       "bom-ref": "dropbear@2025.88",
-      "purl": "pkg:generic/dropbear@2025.88"
+      "purl": "pkg:generic/dropbear@2025.88",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     },
     {
       "type": "library",
       "name": "lighttpd",
       "version": "1.4.76",
       "bom-ref": "lighttpd@1.4.76",
-      "purl": "pkg:generic/lighttpd@1.4.76"
+      "purl": "pkg:generic/lighttpd@1.4.76",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     }
   ],
   "vulnerabilities": [
     {
       "id": "CVE-2026-157324",
-      "bom-ref": "busybox@1.38.0",
+      "bom-ref": "vulnerability:CVE-2026-157324",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157324"
+      },
       "ratings": [
         {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
           "severity": "medium"
         }
       ],
       "description": "CGI proxy-environment injection in BusyBox httpd; review whether CGI invokes outbound HTTP clients.",
-      "affects": [
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
         {
-          "ref": "busybox@1.38.0"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-38754",
-      "bom-ref": "busybox@1.38.0",
-      "ratings": [
-        {
-          "severity": "medium"
+          "name": "defile:finding:ids",
+          "value": "b10e425d40261efb"
         }
       ],
-      "description": "BusyBox ash word-splitting heap overflow; review untrusted shell-script handling.",
       "affects": [
         {
           "ref": "busybox@1.38.0"
@@ -79,13 +100,64 @@
     },
     {
       "id": "CVE-2026-38753",
-      "bom-ref": "busybox@1.38.0",
+      "bom-ref": "vulnerability:CVE-2026-38753",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-38753"
+      },
       "ratings": [
         {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
           "severity": "medium"
         }
       ],
       "description": "BusyBox awk substitution use-after-free with crafted AWK input.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "0f0f64e341a714f6"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "busybox@1.38.0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-38754",
+      "bom-ref": "vulnerability:CVE-2026-38754",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-38754"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
+          "severity": "medium"
+        }
+      ],
+      "description": "BusyBox ash word-splitting heap overflow; review untrusted shell-script handling.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "db91c8efc71ee81c"
+        }
+      ],
       "affects": [
         {
           "ref": "busybox@1.38.0"
@@ -94,13 +166,31 @@
     },
     {
       "id": "CVE-2026-38755",
-      "bom-ref": "busybox@1.38.0",
+      "bom-ref": "vulnerability:CVE-2026-38755",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-38755"
+      },
       "ratings": [
         {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
           "severity": "low"
         }
       ],
       "description": "BusyBox ash command-evaluation memory corruption with crafted shell input.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "f46c1edccc6e4aed"
+        }
+      ],
       "affects": [
         {
           "ref": "busybox@1.38.0"

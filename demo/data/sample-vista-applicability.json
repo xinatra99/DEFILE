@@ -911,8 +911,8 @@
       "path": "samples/sample-vista-applicability/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+      "sha256": "e4e26569ff8682848712aeafe0447d28fb467b286cf7920ae893bff4b053e619",
+      "md5": "52b84562f7fab792b3428a27a2f429d3"
     },
     {
       "path": "samples/sample-vista-applicability/www/status.php",
@@ -969,14 +969,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0b70657487bc47aa",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "85c37f67d665ffb4",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-vista-applicability/bin/busybox",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -992,14 +992,14 @@
       "pseudocode": ""
     },
     {
-      "id": "439de21b8cdfe818",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "9bf01b080d40e9d6",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1015,14 +1015,14 @@
       "pseudocode": ""
     },
     {
-      "id": "fe07d2c9f26182a0",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "b1ac150a8ce89581",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-vista-applicability/usr/bin/curl",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1100,75 +1100,6 @@
           "function": "line 5",
           "address": 0,
           "snippet": "os.system(command)",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "062852e1c1f88439",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5c763a06353750b5",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "c793413cca5b6d2f",
-      "title": "httpd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/conf.d/httpd",
-      "rule": "non-busybox-command",
-      "description": "/etc/conf.d/httpd is a standalone file implementing 'httpd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/conf.d/httpd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/etc/conf.d/httpd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
           "taint_path": []
         }
       ],
@@ -1301,180 +1232,6 @@
             "review_request_path",
             "normalize_profile",
             "copy_profile",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "70c2a77263c4960d",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ document-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "41282fc4b482320a",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ curl (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "0c9684590ec80779",
-      "title": "Cross-binary: getenv() in document-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ document-agent",
-            "normalize_profile @ document-agent",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "d4f74ea135febc75",
-      "title": "Cross-binary: getenv() in document-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ document-agent",
-            "normalize_profile @ document-agent",
-            "copy_profile @ curl (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5b1df834816e3b4f",
-      "title": "Cross-binary: getenv() in curl may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/bin/curl",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/bin/curl",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ curl",
-            "normalize_profile @ curl",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "9f6d103b2df3423a",
-      "title": "Cross-binary: getenv() in curl may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/bin/curl",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/bin/curl",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ curl",
-            "normalize_profile @ curl",
-            "copy_profile @ document-agent (cross)",
             "strcpy()"
           ]
         }
@@ -1645,180 +1402,6 @@
       "pseudocode": ""
     },
     {
-      "id": "c0d3640a4f0f457d",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ document-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "2d8df815f63612fc",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ curl (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5b7118938322be09",
-      "title": "Cross-binary: getenv() in document-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ document-agent",
-            "normalize_profile @ document-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "217697eeef4b9a4e",
-      "title": "Cross-binary: getenv() in document-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/sbin/document-agent",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ document-agent",
-            "normalize_profile @ document-agent",
-            "format_event @ curl (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "d19279367f463eff",
-      "title": "Cross-binary: getenv() in curl may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/bin/curl",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/bin/curl",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ curl",
-            "normalize_profile @ curl",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "b2010585ca6fc6cf",
-      "title": "Cross-binary: getenv() in curl may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-vista-applicability/usr/bin/curl",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-vista-applicability/usr/bin/curl",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ curl",
-            "normalize_profile @ curl",
-            "format_event @ document-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
       "id": "96aa1a60860383b5",
       "title": "WPS enabled in config",
       "vuln_class": "weak_wifi_config",
@@ -1842,14 +1425,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0346b707fead0fe3",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "ab62beb4f600217d",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-vista-applicability/bin/busybox",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -1865,14 +1448,14 @@
       "pseudocode": ""
     },
     {
-      "id": "1e12865b3bd88913",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "9b83cbf0d102dbf8",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-vista-applicability/usr/sbin/document-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -1888,14 +1471,14 @@
       "pseudocode": ""
     },
     {
-      "id": "65bc613de22f45dc",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "f62ca60f2736224f",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-vista-applicability/usr/bin/curl",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2077,13 +1660,12 @@
     {
       "path": "samples/sample-vista-applicability/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "size": 129,
+      "md5": "52b84562f7fab792b3428a27a2f429d3",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8080",
-        "/usr/sbin/dropbear -p 2222"
+        "# Educational startup configuration; never executed by the recorder.",
+        "printf \"%s\\n\" \"No daemon startup in this fixture\""
       ]
     },
     {
@@ -2628,7 +2210,7 @@
     "init_scripts": [
       {
         "path": "samples/sample-vista-applicability/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\nprintf \"%s\\n\" \"No daemon startup in this fixture\"\n",
         "truncated": false
       }
     ],
@@ -2636,35 +2218,35 @@
     "truncated_init": false
   },
   "services": [],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:27.000226+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:21:08.975212+00:00",
   "kernel_version": "",
   "arch_summary": "x86_64",
   "endian_summary": "little",
   "file_count": 18,
-  "firmware_size": 51523,
+  "firmware_size": 51527,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/usr",
       "bytes": 33946,
-      "pct": 65.88513867593115
+      "pct": 65.88002406505328
     },
     {
       "name": "/bin",
       "bytes": 16296,
-      "pct": 31.628593055528597
+      "pct": 31.626137753022686
     },
     {
       "name": "/etc",
-      "bytes": 984,
-      "pct": 1.909826679347088
+      "bytes": 988,
+      "pct": 1.917441341432647
     },
     {
       "name": "/www",
       "bytes": 297,
-      "pct": 0.5764415891931759
+      "pct": 0.5763968404913928
     }
   ],
   "dir_chart_renderer": "",
@@ -2673,7 +2255,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

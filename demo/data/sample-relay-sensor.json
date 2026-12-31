@@ -1060,8 +1060,8 @@
       "path": "samples/sample-relay-sensor/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+      "sha256": "4253021388ebb647710b36a9defb68ec3ff61b0ae6c8f6ab0127f7616f658f3a",
+      "md5": "1ad07403b1156a478b8e977781fac141"
     },
     {
       "path": "samples/sample-relay-sensor/www/status.php",
@@ -1126,14 +1126,14 @@
       "pseudocode": ""
     },
     {
-      "id": "1d673700cc769259",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "e4ab333f149bf4d4",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-relay-sensor/bin/busybox",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1149,14 +1149,14 @@
       "pseudocode": ""
     },
     {
-      "id": "7df0eb6eaf5371c5",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "f63e07b387892003",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1172,14 +1172,14 @@
       "pseudocode": ""
     },
     {
-      "id": "b40f87c3c996c1b1",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "ef8a1a1c4d529f3c",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1257,75 +1257,6 @@
           "function": "line 5",
           "address": 0,
           "snippet": "os.system(command)",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "6b4e27409e875b5d",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "ca161a381156260b",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5967145761c7d537",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/usr/sbin/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/usr/sbin/dropbear is a standalone ELF binary implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /usr/sbin/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
           "taint_path": []
         }
       ],
@@ -1458,180 +1389,6 @@
             "review_request_path",
             "normalize_profile",
             "copy_profile",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5f474fa3846a5621",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/bin/busybox",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ dropbear (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "898d02f7df98c1a2",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/bin/busybox",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ telemetry-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "c320e160f848ff8e",
-      "title": "Cross-binary: getenv() in dropbear may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ dropbear",
-            "normalize_profile @ dropbear",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "fea98994a70858e0",
-      "title": "Cross-binary: getenv() in dropbear may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ dropbear",
-            "normalize_profile @ dropbear",
-            "copy_profile @ telemetry-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "d319173f8ee0ce2f",
-      "title": "Cross-binary: getenv() in telemetry-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ telemetry-agent",
-            "normalize_profile @ telemetry-agent",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "52272be4c00f6961",
-      "title": "Cross-binary: getenv() in telemetry-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ telemetry-agent",
-            "normalize_profile @ telemetry-agent",
-            "copy_profile @ dropbear (cross)",
             "strcpy()"
           ]
         }
@@ -1802,180 +1559,6 @@
       "pseudocode": ""
     },
     {
-      "id": "13ad02aa691732a8",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/bin/busybox",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ dropbear (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "9b6afe8e4b23e724",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/bin/busybox",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ telemetry-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "3441ade758a519f4",
-      "title": "Cross-binary: getenv() in dropbear may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ dropbear",
-            "normalize_profile @ dropbear",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "270abfc5c1dd90ba",
-      "title": "Cross-binary: getenv() in dropbear may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/dropbear",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ dropbear",
-            "normalize_profile @ dropbear",
-            "format_event @ telemetry-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "39c707b747b26098",
-      "title": "Cross-binary: getenv() in telemetry-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ telemetry-agent",
-            "normalize_profile @ telemetry-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "2eb96d204fdf23cf",
-      "title": "Cross-binary: getenv() in telemetry-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ telemetry-agent",
-            "normalize_profile @ telemetry-agent",
-            "format_event @ dropbear (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
       "id": "23f857539a89441e",
       "title": "WPS enabled in config",
       "vuln_class": "weak_wifi_config",
@@ -1999,14 +1582,14 @@
       "pseudocode": ""
     },
     {
-      "id": "020aed8fd229460e",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "9cfc7b866e13ef27",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-relay-sensor/bin/busybox",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2022,14 +1605,14 @@
       "pseudocode": ""
     },
     {
-      "id": "82af8c59234485b4",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "9094a2fd6e475474",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-relay-sensor/usr/sbin/dropbear",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2045,14 +1628,14 @@
       "pseudocode": ""
     },
     {
-      "id": "e304a266a90a1c43",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "7309436f4b25ee60",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-relay-sensor/usr/sbin/telemetry-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2257,12 +1840,11 @@
     {
       "path": "samples/sample-relay-sensor/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "size": 106,
+      "md5": "1ad07403b1156a478b8e977781fac141",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8080",
+        "# Educational startup configuration; never executed by the recorder.",
         "/usr/sbin/dropbear -p 2222"
       ]
     },
@@ -2797,7 +2379,7 @@
     "init_scripts": [
       {
         "path": "samples/sample-relay-sensor/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/dropbear -p 2222\n",
         "truncated": false
       }
     ],
@@ -2817,35 +2399,35 @@
       "confidence": 0.95
     }
   ],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:22.537782+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:21:01.258587+00:00",
   "kernel_version": "",
   "arch_summary": "arm",
   "endian_summary": "little",
   "file_count": 17,
-  "firmware_size": 210098,
+  "firmware_size": 210079,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/usr",
       "bytes": 139449,
-      "pct": 66.37331150225133
+      "pct": 66.37931444837419
     },
     {
       "name": "/bin",
       "bytes": 69380,
-      "pct": 33.02268465192434
+      "pct": 33.02567129508423
     },
     {
       "name": "/etc",
-      "bytes": 972,
-      "pct": 0.46264124361012476
+      "bytes": 953,
+      "pct": 0.4536388691873058
     },
     {
       "name": "/www",
       "bytes": 297,
-      "pct": 0.1413626022142048
+      "pct": 0.141375387354281
     }
   ],
   "dir_chart_renderer": "",
@@ -2854,7 +2436,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

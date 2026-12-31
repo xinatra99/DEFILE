@@ -274,14 +274,14 @@
       "pseudocode": ""
     },
     {
-      "id": "60871fcc3f21a5c1",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "fc95713bd05be1fd",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-original/bin/probe",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -426,8 +426,8 @@
     "truncated_init": false
   },
   "services": [],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-11-19T06:50:03.438559+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:20:48.596227+00:00",
   "kernel_version": "",
   "arch_summary": "x86_64",
   "endian_summary": "little",

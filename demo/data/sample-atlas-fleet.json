@@ -314,12 +314,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -1479,12 +1479,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -1616,8 +1616,8 @@
       "path": "samples/sample-atlas-fleet/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+      "sha256": "e4e26569ff8682848712aeafe0447d28fb467b286cf7920ae893bff4b053e619",
+      "md5": "52b84562f7fab792b3428a27a2f429d3"
     },
     {
       "path": "samples/sample-atlas-fleet/www/status.php",
@@ -1674,14 +1674,14 @@
       "pseudocode": ""
     },
     {
-      "id": "7cd4e70ce378814a",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "cc613827aa20774f",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/bin/busybox",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1697,14 +1697,14 @@
       "pseudocode": ""
     },
     {
-      "id": "c3d7fa2025120ee9",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "19f80a8e38780935",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1720,14 +1720,14 @@
       "pseudocode": ""
     },
     {
-      "id": "2d4976e8491fdc8e",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "935a7a87033dc34b",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1743,14 +1743,14 @@
       "pseudocode": ""
     },
     {
-      "id": "3a37971e8b68b80c",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "b7cd099106bfb9d5",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1828,52 +1828,6 @@
           "function": "line 5",
           "address": 0,
           "snippet": "os.system(command)",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "13ccf51461b17e46",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "34c54cedb30b19d1",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
           "taint_path": []
         }
       ],
@@ -2035,354 +1989,6 @@
             "review_request_path",
             "normalize_profile",
             "copy_profile",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "457f07943906f861",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ camera-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "f0d6767d73942a80",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ gateway-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "aa3cea79111790e6",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ sensor-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "71fa3948e9d8ec4e",
-      "title": "Cross-binary: getenv() in camera-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ camera-agent",
-            "normalize_profile @ camera-agent",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "622d13353c742e96",
-      "title": "Cross-binary: getenv() in camera-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ camera-agent",
-            "normalize_profile @ camera-agent",
-            "copy_profile @ gateway-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "3da4eb12f6a6fab6",
-      "title": "Cross-binary: getenv() in camera-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ camera-agent",
-            "normalize_profile @ camera-agent",
-            "copy_profile @ sensor-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "807ed3614db51c7b",
-      "title": "Cross-binary: getenv() in gateway-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-          "function": "review_request_path",
-          "address": 4196320,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ gateway-agent",
-            "normalize_profile @ gateway-agent",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "8b9aafcf3fc1a039",
-      "title": "Cross-binary: getenv() in gateway-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-          "function": "review_request_path",
-          "address": 4196320,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ gateway-agent",
-            "normalize_profile @ gateway-agent",
-            "copy_profile @ camera-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "82c7be4860ae5aa4",
-      "title": "Cross-binary: getenv() in gateway-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-          "function": "review_request_path",
-          "address": 4196320,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ gateway-agent",
-            "normalize_profile @ gateway-agent",
-            "copy_profile @ sensor-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "33fcede6df4fe6c7",
-      "title": "Cross-binary: getenv() in sensor-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sensor-agent",
-            "normalize_profile @ sensor-agent",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "42c5fa6b49cf7528",
-      "title": "Cross-binary: getenv() in sensor-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sensor-agent",
-            "normalize_profile @ sensor-agent",
-            "copy_profile @ camera-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "e07310a9623c42c4",
-      "title": "Cross-binary: getenv() in sensor-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sensor-agent",
-            "normalize_profile @ sensor-agent",
-            "copy_profile @ gateway-agent (cross)",
             "strcpy()"
           ]
         }
@@ -2582,362 +2188,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ffd68666dadf37e4",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ camera-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "86db527fe0118137",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ gateway-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "a6755dc823241603",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/bin/busybox",
-          "function": "review_request_path",
-          "address": 4198944,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ sensor-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "3110fa3af48cd077",
-      "title": "Cross-binary: getenv() in camera-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ camera-agent",
-            "normalize_profile @ camera-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5cdb42e3ee1a09b2",
-      "title": "Cross-binary: getenv() in camera-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ camera-agent",
-            "normalize_profile @ camera-agent",
-            "format_event @ gateway-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "a065242df15202dd",
-      "title": "Cross-binary: getenv() in camera-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ camera-agent",
-            "normalize_profile @ camera-agent",
-            "format_event @ sensor-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "2245249ecf3e72fa",
-      "title": "Cross-binary: getenv() in gateway-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-          "function": "review_request_path",
-          "address": 4196320,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ gateway-agent",
-            "normalize_profile @ gateway-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "d68c65f88130b56d",
-      "title": "Cross-binary: getenv() in gateway-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-          "function": "review_request_path",
-          "address": 4196320,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ gateway-agent",
-            "normalize_profile @ gateway-agent",
-            "format_event @ camera-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "28a4a7362ebc93a8",
-      "title": "Cross-binary: getenv() in gateway-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
-          "function": "review_request_path",
-          "address": 4196320,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ gateway-agent",
-            "normalize_profile @ gateway-agent",
-            "format_event @ sensor-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "b0f4344aca68a05f",
-      "title": "Cross-binary: getenv() in sensor-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sensor-agent",
-            "normalize_profile @ sensor-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "6b386bdb2e18eafa",
-      "title": "Cross-binary: getenv() in sensor-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sensor-agent",
-            "normalize_profile @ sensor-agent",
-            "format_event @ camera-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "492f42421fcfa4c5",
-      "title": "Cross-binary: getenv() in sensor-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
-          "function": "review_request_path",
-          "address": 66800,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sensor-agent",
-            "normalize_profile @ sensor-agent",
-            "format_event @ gateway-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "c4acd4555074cd45",
-      "title": "Imports unsafe function strcpy()",
+      "id": "1c03afa7242bb54a",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-atlas-fleet/opt/mips/usr/sbin/router-agent",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -2953,14 +2211,14 @@
       "pseudocode": ""
     },
     {
-      "id": "31279f7c5da270ff",
-      "title": "Imports unsafe function strcpy()",
+      "id": "5fcaf4a636981b40",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-atlas-fleet/opt/mipsbe/usr/sbin/recovery-agent",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -2999,14 +2257,14 @@
       "pseudocode": ""
     },
     {
-      "id": "d970ec36f24249b1",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "7f3f4e3e3f3add0f",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/bin/busybox",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -3022,14 +2280,14 @@
       "pseudocode": ""
     },
     {
-      "id": "def3284afa5aeef0",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "1478448f57b05eb9",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/opt/arm/usr/sbin/camera-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -3045,14 +2303,14 @@
       "pseudocode": ""
     },
     {
-      "id": "26d305a1641ec350",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "0282c016d4dc6e3b",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/opt/arm64/usr/sbin/gateway-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -3068,14 +2326,14 @@
       "pseudocode": ""
     },
     {
-      "id": "295ed50157015427",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "5925194f74c3aedc",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-atlas-fleet/opt/thumb/usr/sbin/sensor-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -3185,14 +2443,14 @@
       "pseudocode": ""
     },
     {
-      "id": "3285b8a2617846dc",
-      "title": "Imports unsafe function printf()",
+      "id": "7745a317c37cccd7",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-atlas-fleet/opt/mips/usr/sbin/router-agent",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -3208,14 +2466,14 @@
       "pseudocode": ""
     },
     {
-      "id": "eb542f4831ffad1d",
-      "title": "Imports unsafe function printf()",
+      "id": "4a2a56ee79ef01f5",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-atlas-fleet/opt/mipsbe/usr/sbin/recovery-agent",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -3338,13 +2596,12 @@
     {
       "path": "samples/sample-atlas-fleet/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "size": 129,
+      "md5": "52b84562f7fab792b3428a27a2f429d3",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8080",
-        "/usr/sbin/dropbear -p 2222"
+        "# Educational startup configuration; never executed by the recorder.",
+        "printf \"%s\\n\" \"No daemon startup in this fixture\""
       ]
     },
     {
@@ -3886,7 +3143,7 @@
     "init_scripts": [
       {
         "path": "samples/sample-atlas-fleet/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\nprintf \"%s\\n\" \"No daemon startup in this fixture\"\n",
         "truncated": false
       }
     ],
@@ -3894,40 +3151,40 @@
     "truncated_init": false
   },
   "services": [],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:26.222044+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:21:06.934904+00:00",
   "kernel_version": "",
   "arch_summary": "mips",
   "endian_summary": "little",
   "file_count": 20,
-  "firmware_size": 235141,
+  "firmware_size": 235145,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/opt",
       "bytes": 216760,
-      "pct": 92.18298807949273
+      "pct": 92.18141997490909
     },
     {
       "name": "/bin",
       "bytes": 16296,
-      "pct": 6.930309899166883
+      "pct": 6.930192009185822
     },
     {
       "name": "/usr",
       "bytes": 919,
-      "pct": 0.39082933218792126
+      "pct": 0.3908226838759064
     },
     {
       "name": "/etc",
-      "bytes": 869,
-      "pct": 0.36956549474570577
+      "bytes": 873,
+      "pct": 0.3712602862063833
     },
     {
       "name": "/www",
       "bytes": 297,
-      "pct": 0.1263071944067602
+      "pct": 0.1263050458227902
     }
   ],
   "dir_chart_renderer": "",
@@ -3936,7 +3193,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

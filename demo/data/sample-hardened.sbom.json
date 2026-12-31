@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:4168eac5-53e5-43b2-9d0a-f6784e38d172",
+  "serialNumber": "urn:uuid:0b174bad-4c06-4e61-a55f-2a198ecd43de",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-19T06:50:04.043762+00:00",
+    "timestamp": "2026-12-31T13:20:49.116767+00:00",
     "tools": [
       {
         "vendor": "defile",
         "name": "defile",
-        "version": "2.8.0+defile.2"
+        "version": "2.8.0+defile.3"
       }
     ],
     "component": {
@@ -29,7 +29,13 @@
       "name": "openssl",
       "version": "1.0.2h",
       "bom-ref": "openssl@1.0.2h",
-      "purl": "pkg:generic/openssl@1.0.2h"
+      "purl": "pkg:generic/openssl@1.0.2h",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     }
   ],
   "vulnerabilities": []

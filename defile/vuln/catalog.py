@@ -11,7 +11,7 @@ from ..model import Severity
 # name -> (vuln_class, base_severity, note)
 DANGEROUS_FUNCTIONS: dict[str, tuple[str, Severity, str]] = {
     # Classic unbounded string ops -> buffer overflow.
-    "strcpy":  ("buffer_overflow", Severity.HIGH,   "unbounded copy into fixed buffer"),
+    "strcpy":  ("buffer_overflow", Severity.HIGH,   "unbounded string copy; verify destination capacity"),
     "strcat":  ("buffer_overflow", Severity.HIGH,   "unbounded concatenation"),
     "gets":    ("buffer_overflow", Severity.CRITICAL, "no bound; never safe"),
     "sprintf": ("buffer_overflow", Severity.HIGH,   "unbounded formatted write"),

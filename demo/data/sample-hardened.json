@@ -349,8 +349,8 @@
     "truncated_init": false
   },
   "services": [],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-11-19T06:50:03.976244+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:20:49.059138+00:00",
   "kernel_version": "",
   "arch_summary": "x86_64",
   "endian_summary": "little",

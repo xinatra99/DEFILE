@@ -2,12 +2,12 @@
 
 # Firmware analysis report: samples/sample-forge-baseline
 
-*Generated 2026-12-31T11:46:17.299891+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:20:55.724994+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
 - Binaries analyzed: **4**
-- Findings: **57** (critical 0, high 29, medium 20, low 7)
+- Findings: **30** (critical 0, high 14, medium 8, low 7)
 - Known CVEs correlated: CVE-2026-157324, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
 
 ## Binaries
@@ -39,15 +39,15 @@ Evidence — `samples/sample-forge-baseline/etc/shadow` @ `(module)`:
 
 **Remediation:** chmod 600 (root-only).
 
-### 2. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 2. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `75c9554a3fba8cf4` (triage: new)  
+- **Finding ID:** `b9e2039abfc9cb19` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/bin/busybox` @ `copy_profile` `0x400780`:
 
@@ -57,15 +57,15 @@ bl #0x400610  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 3. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 3. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `5ef3edf72b44e37e` (triage: new)  
+- **Finding ID:** `945e19347828496a` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `copy_profile` `0x400780`:
 
@@ -75,15 +75,15 @@ bl #0x400610  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 4. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 4. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `a60005cb2fc88481` (triage: new)  
+- **Finding ID:** `870a29b70ef34a45` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `copy_profile` `0x400780`:
 
@@ -93,15 +93,15 @@ bl #0x400610  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 5. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 5. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8aa43813f3016f44` (triage: new)  
+- **Finding ID:** `736a0c92587ba1c7` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `copy_profile` `0x400780`:
 
@@ -165,49 +165,7 @@ os.system(command)
 
 **Remediation:** Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.
 
-### 9. [HIGH] passwd: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/passwd`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `3517fcb8b9d822ab` (triage: new)  
-
-/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-forge-baseline/etc/passwd` @ `(module)`:
-
-**Remediation:** Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 10. [HIGH] dropbear: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/config/dropbear`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `f822e54a00e826ab` (triage: new)  
-
-/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-forge-baseline/etc/config/dropbear` @ `(module)`:
-
-**Remediation:** Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 11. [HIGH] dropbear: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/usr/sbin/dropbear`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `becb05a1ff295719` (triage: new)  
-
-/usr/sbin/dropbear is a standalone ELF binary implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `(module)`:
-
-**Remediation:** Verify /usr/sbin/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 12. [HIGH] Hardcoded credential (admin_password)
+### 9. [HIGH] Hardcoded credential (admin_password)
 
 - **Class:** hardcoded_credential  
 - **Confidence:** 60%  
@@ -225,7 +183,7 @@ admin_password=DEM…RD (len 29)
 
 **Remediation:** Do not ship literal credentials; load from provisioned secure storage.
 
-### 13. [HIGH] Telnet service enabled in config
+### 10. [HIGH] Telnet service enabled in config
 
 - **Class:** insecure_service_enabled  
 - **Confidence:** 60%  
@@ -243,7 +201,7 @@ telnet_enable=1
 
 **Remediation:** Disable telnet; use SSH with key auth or a local-only management interface instead.
 
-### 14. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 11. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -261,7 +219,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 15. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 12. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -279,7 +237,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 16. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 13. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -297,7 +255,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 17. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 14. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -315,223 +273,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 18. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `63ed0fcde3add609` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/bin/busybox` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ dropbear (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 19. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `3d070ec571e0169d` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/bin/busybox` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ field-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 20. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `90fc1ad87b32be7d` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/bin/busybox` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ lighttpd (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 21. [HIGH] Cross-binary: getenv() in dropbear may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `81cb256ae95db098` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ dropbear -> normalize_profile @ dropbear -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 22. [HIGH] Cross-binary: getenv() in dropbear may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `985fec329a8b339e` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ dropbear -> normalize_profile @ dropbear -> copy_profile @ field-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 23. [HIGH] Cross-binary: getenv() in dropbear may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `f7a47f4fde06db56` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ dropbear -> normalize_profile @ dropbear -> copy_profile @ lighttpd (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 24. [HIGH] Cross-binary: getenv() in field-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `123f3743a58f3e74` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ field-agent -> normalize_profile @ field-agent -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 25. [HIGH] Cross-binary: getenv() in field-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `0c817fb068197eb6` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ field-agent -> normalize_profile @ field-agent -> copy_profile @ dropbear (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 26. [HIGH] Cross-binary: getenv() in field-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `2127c8e356871154` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ field-agent -> normalize_profile @ field-agent -> copy_profile @ lighttpd (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 27. [HIGH] Cross-binary: getenv() in lighttpd may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `951ef0b6bd6e8387` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 28. [HIGH] Cross-binary: getenv() in lighttpd may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `cd8f75191f43acb4` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> copy_profile @ dropbear (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 29. [HIGH] Cross-binary: getenv() in lighttpd may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `e717ac49a595b3ac` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> copy_profile @ field-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 30. [MEDIUM] busybox 1.38.0: CVE-2026-157324
+### 15. [MEDIUM] busybox 1.38.0: CVE-2026-157324
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -550,7 +292,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 31. [MEDIUM] busybox 1.38.0: CVE-2026-38754
+### 16. [MEDIUM] busybox 1.38.0: CVE-2026-38754
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -569,7 +311,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 32. [MEDIUM] busybox 1.38.0: CVE-2026-38753
+### 17. [MEDIUM] busybox 1.38.0: CVE-2026-38753
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -588,7 +330,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 33. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 18. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -606,7 +348,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 34. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 19. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -624,7 +366,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 35. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 20. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -642,7 +384,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 36. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 21. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -660,223 +402,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 37. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `67519aff29865672` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/bin/busybox` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ dropbear (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 38. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `87322d43c0d0d67f` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/bin/busybox` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ field-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 39. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `f2100b4f95ce4033` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/bin/busybox` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 40. [MEDIUM] Cross-binary: getenv() in dropbear may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `3f4f2b19464b4bca` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ dropbear -> normalize_profile @ dropbear -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 41. [MEDIUM] Cross-binary: getenv() in dropbear may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `e2e94a6191320c52` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ dropbear -> normalize_profile @ dropbear -> format_event @ field-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 42. [MEDIUM] Cross-binary: getenv() in dropbear may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `123b05d9b70ce7ce` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ dropbear -> normalize_profile @ dropbear -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 43. [MEDIUM] Cross-binary: getenv() in field-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `08a2dcbe29388260` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ field-agent -> normalize_profile @ field-agent -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 44. [MEDIUM] Cross-binary: getenv() in field-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `231ffba4f23f2078` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ field-agent -> normalize_profile @ field-agent -> format_event @ dropbear (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 45. [MEDIUM] Cross-binary: getenv() in field-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `d37c07459f47eb64` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ field-agent -> normalize_profile @ field-agent -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 46. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `994ae03bc20e64a0` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 47. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `1df7f9c1808e5b0b` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ dropbear (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 48. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `ba633f92d11f4578` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x4007e0`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ field-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 49. [MEDIUM] WPS enabled in config
+### 22. [MEDIUM] WPS enabled in config
 
 - **Class:** weak_wifi_config  
 - **Confidence:** 40%  
@@ -894,15 +420,15 @@ wps_enable=1
 
 **Remediation:** Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.
 
-### 50. [LOW] Call to unsafe function printf() in format_event
+### 23. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `67b354d497ea76a5` (triage: new)  
+- **Finding ID:** `1106dd88692bbb04` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/bin/busybox` @ `format_event` `0x4007a8`:
 
@@ -912,15 +438,15 @@ bl #0x400620  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 51. [LOW] Call to unsafe function printf() in format_event
+### 24. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/usr/sbin/dropbear`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `819309f207abead0` (triage: new)  
+- **Finding ID:** `e64170cc78ae559b` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/usr/sbin/dropbear` @ `format_event` `0x4007a8`:
 
@@ -930,15 +456,15 @@ bl #0x400620  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 52. [LOW] Call to unsafe function printf() in format_event
+### 25. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/usr/sbin/field-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `1c53890274786442` (triage: new)  
+- **Finding ID:** `590e0b8ae162e284` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/usr/sbin/field-agent` @ `format_event` `0x4007a8`:
 
@@ -948,15 +474,15 @@ bl #0x400620  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 53. [LOW] Call to unsafe function printf() in format_event
+### 26. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-forge-baseline/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `5b5810a239754ae4` (triage: new)  
+- **Finding ID:** `e9ce50998860f4ca` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-forge-baseline/usr/sbin/lighttpd` @ `format_event` `0x4007a8`:
 
@@ -966,7 +492,7 @@ bl #0x400620  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 54. [LOW] busybox 1.38.0: CVE-2026-38755
+### 27. [LOW] busybox 1.38.0: CVE-2026-38755
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -985,7 +511,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 55. [LOW] Debug/verbose mode enabled in config
+### 28. [LOW] Debug/verbose mode enabled in config
 
 - **Class:** debug_mode_enabled  
 - **Confidence:** 40%  
@@ -1003,7 +529,7 @@ debug_enable=1
 
 **Remediation:** Disable debug logging in production builds; it can leak internal state and credentials.
 
-### 56. [LOW] UPnP enabled in config
+### 29. [LOW] UPnP enabled in config
 
 - **Class:** expanded_attack_surface  
 - **Confidence:** 35%  
@@ -1021,7 +547,7 @@ upnp_enable=1
 
 **Remediation:** Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.
 
-### 57. [INFO] Startup/service script: S20management
+### 30. [INFO] Startup/service script: S20management
 
 - **Class:** init_script  
 - **Confidence:** 60%  

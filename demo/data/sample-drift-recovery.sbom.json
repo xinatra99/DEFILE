@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:39c1e26d-8377-45bf-861c-84d267fd752b",
+  "serialNumber": "urn:uuid:4dac2204-bf6c-4520-8807-6ff4d12deedd",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-31T11:46:25.129154+00:00",
+    "timestamp": "2026-12-31T13:21:05.312686+00:00",
     "tools": [
       {
         "vendor": "defile",
         "name": "defile",
-        "version": "2.8.0+defile.2"
+        "version": "2.8.0+defile.3"
       }
     ],
     "component": {
@@ -29,19 +29,43 @@
       "name": "busybox",
       "version": "1.30.1",
       "bom-ref": "busybox@1.30.1",
-      "purl": "pkg:generic/busybox@1.30.1"
+      "purl": "pkg:generic/busybox@1.30.1",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     }
   ],
   "vulnerabilities": [
     {
-      "id": "CVE-2026-76014",
-      "bom-ref": "busybox@1.30.1",
+      "id": "CVE-2025-46394",
+      "bom-ref": "vulnerability:CVE-2025-46394",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46394"
+      },
       "ratings": [
         {
-          "severity": "medium"
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
+          "severity": "low"
         }
       ],
-      "description": "BusyBox wget timeout-handler null dereference in older builds.",
+      "description": "BusyBox tar listing may obscure filenames containing terminal controls.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "fc0ddc531518f1a2"
+        }
+      ],
       "affects": [
         {
           "ref": "busybox@1.30.1"
@@ -49,14 +73,32 @@
       ]
     },
     {
-      "id": "CVE-2025-46394",
-      "bom-ref": "busybox@1.30.1",
+      "id": "CVE-2026-76014",
+      "bom-ref": "vulnerability:CVE-2026-76014",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76014"
+      },
       "ratings": [
         {
-          "severity": "low"
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
+          "severity": "medium"
         }
       ],
-      "description": "BusyBox tar listing may obscure filenames containing terminal controls.",
+      "description": "BusyBox wget timeout-handler null dereference in older builds.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "a478cc88b247b7e5"
+        }
+      ],
       "affects": [
         {
           "ref": "busybox@1.30.1"

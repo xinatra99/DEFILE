@@ -12,6 +12,10 @@ industrial gateways, network routers, IP cameras, telemetry hubs, edge appliance
 recovery environments, a mixed-architecture collection and an advisory-applicability
 exercise. Four baseline/hardened pairs were compiled and analyzed independently.
 
+The diverse scenarios share one authored C source with compile-time variants and
+different architectures/configuration; they are not independent vendor codebases.
+The manifest records source hashes, compiler commands and tool versions.
+
 Actual compiled ELF fixtures cover x86-64, ARMv7, Thumb-2, AArch64, MIPS32 little
 endian and MIPS32 big endian. The MIPS probes are ELF shared objects built with
 Clang/LLD; they are code-analysis fixtures, not bootable device images. The mixed
@@ -52,12 +56,18 @@ eight components**, reviewed on **2026-12-31**. [Review metadata](cve-review.jso
 records public sources, source-update dates, conservative affected-version choices
 and applicability conditions. This is a curated snapshot, not a synchronized feed.
 
-The extended recorder supplies the reviewed subset to the existing version
-correlation stage without changing the engine. Rows marked `reference_only` are
+The extended recorder supplies the reviewed subset to the version-correlation
+stage. Engine version `2.8.0+defile.3` also supports inclusive upper version bounds
+and rejects reference-only rows. Rows marked `reference_only` are
 excluded from that correlation. OpenSSH, Sudo, curl, libxml2, libarchive and
 packaging-specific examples are analyst context, not invented scanner detections.
 A generic BusyBox version is insufficient to establish an Alpine packaging flaw;
 the curl example also demonstrates a dependency prerequisite that is absent.
+
+Recorded cve-bin-tool checker names are catalogue metadata, not tested advisory
+coverage. The scanner is marked unavailable for these offline recordings.
+Severity is detector review priority; confidence is an uncalibrated evidence
+score. Neither is a CVSS score or probability of exploitation.
 
 Ghidra pseudocode remains an explicitly authored illustration tied to a known
 fixture function. Ghidra was not run. AI investigation notes are authored,
@@ -67,9 +77,10 @@ remain unavailable in Live. Appearance/dictionary changes stay in session storag
 
 ## Refresh recordings
 
-Use Linux/WSL with the DEFILE virtual environment active and a native Linux
-filesystem mounted at `.tools/local-runtime`. This checkout uses a workspace-local
-ext4 recording image; do not record permission findings on a Windows filesystem.
+Use Linux/WSL with the DEFILE virtual environment active and recording storage at
+`.tools/local-runtime` that preserves Unix permission modes. An ordinary Linux
+checkout needs no separate mount. Under WSL, use native Linux storage; both
+recorders probe mode preservation before generating evidence.
 
 The extended library needs GCC, `gcc-aarch64-linux-gnu`,
 `gcc-arm-linux-gnueabihf`, Clang and LLD. Moria is needed only to refresh the
@@ -91,6 +102,11 @@ The recorder hashes inputs before and after analysis, sanitizes private paths,
 assigns public evidence-based IDs and emits matching JSON, Markdown and CycloneDX.
 Manifest entries include compiler versions, architecture, input/report hashes and
 the reviewed CVE snapshot hash. Private binaries stay in excluded recording storage.
+
+`report_sha256` hashes UTF-8 Python `json.dumps(report, sort_keys=True)` with its
+default separators and ASCII escaping; it is a semantic serialization hash, not
+the digest of the pretty-printed download bytes. Input, source, specification and
+CVE snapshot hashes cover the corresponding file bytes.
 
 Review sources, provenance and generated content before redistribution. Normal
 static builds need only the pinned Node/npm toolchain, with no Python, compiler,

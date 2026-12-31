@@ -74,7 +74,7 @@ fetch, EventSource, local storage and report URLs when this adapter is absent.
 |---|---|
 | Overview, history and inventories | Genuine navigation over recorded engine results; existing empty states where a fixture has no corresponding evidence |
 | Findings, strings, binaries and files | Search, filters, sorting, pagination, real evidence and bundled text previews |
-| Comparison | Actual local before/after finding, file and function comparison |
+| Comparison | Local finding/file comparison and coarse recovered-function fingerprints; a removed finding does not prove remediation |
 | Progress and extraction | Actual completed process events and Moria region results, labelled Recorded; no artificial running progress |
 | Reports | Recorded JSON, Markdown and CycloneDX exports; filtered JSON/CSV generated locally |
 | Ghidra | Existing finding detail with explicitly illustrative pseudocode; no Ghidra execution |
@@ -110,7 +110,7 @@ recordings and Moria extraction are distinct from the authored pseudocode and AI
 notes. Public CVE references are listed in [curated-cves.json](demo/curated-cves.json).
 
 To refresh under Linux/WSL with the engine virtual environment active, GCC installed,
-Moria available, and `.tools/local-runtime` on a native Linux filesystem:
+Moria available, and `.tools/local-runtime` preserving Unix permission bits:
 
 ```bash
 export DEFILE_MORIA=/absolute/path/to/moria
@@ -119,6 +119,10 @@ python3 scripts/record-library.py
 npm run build
 npm run test:live
 ```
+
+On ordinary Linux, recording storage can be a normal directory. Under WSL, use
+native Linux storage; both recorders check that permission modes are preserved.
+See [AUDIT.md](AUDIT.md) for the current engine corrections and export checks.
 
 The extended library also needs GCC cross-compilers for ARMv7/AArch64, Clang and LLD.
 The recording tools compile but never execute their sample binaries, run the existing

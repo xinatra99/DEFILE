@@ -1,8 +1,8 @@
 # Upgrading DEFILE
 
 Use this guide when updating an existing DEFILE Full installation. New installations
-should start with the [README](README.md#install-defile-full). The analysis model,
-rule IDs, finding fingerprints, API routes and report structure remain compatible.
+should start with the [README](README.md#install-defile-full). Existing stored reports and API routes remain readable. Corrected detections can
+change finding classes, identities and counts on a new scan.
 
 ## Back up and stop
 
@@ -62,11 +62,15 @@ obsolete language keys are removed. Different origins cannot share this migratio
 
 The current custom-rule schema is `defile-secret-rules/1`. Historical labels
 remain readable because the loader consumes compatible rule fields without
-rejecting the older label. Rule IDs, fingerprints and stored evidence stay intact.
+rejecting the older label. Stored evidence and historical identities stay intact.
 
-The engine/package version is `2.8.0+defile.2`. Resubmission invalidates dedup
+The engine/package version is `2.8.0+defile.3`. Resubmission invalidates dedup
 entries from earlier engine versions and runs a full scan. Historical reports,
 filenames, extracted strings, triage decisions and saved narratives are preserved.
+Rebuild and restart the service after updating the package. The correctness audit
+changes cross-binary provider identities and reclassifies command-provider review
+findings; review saved triage against new findings rather than assuming an old
+decision applies. See [AUDIT.md](AUDIT.md).
 
 ## Compatibility implementation
 

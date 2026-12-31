@@ -202,17 +202,16 @@ class InitScript:
 
 @dataclass
 class BusyboxAudit:
-    """FR-INV: what this firmware's busybox build actually provides vs a
-    reference BusyBox applet list, plus what else lives in bin/sbin, plus
-    every /etc/init.d script -- three views onto "what commands does this
-    device actually have" that the ELF-only Binaries tab can't answer.
+    """FR-INV: string-based applet-name matches, alternate command inventory
+    and init scripts. This is not a verified BusyBox build manifest; incidental
+    strings can match, while compressed or omitted tables can hide real names.
 
     See defile/inventory/busybox_audit.py for how each field is derived.
     """
     has_busybox: bool = False
     busybox_paths: list[str] = field(default_factory=list)
-    compiled_in: list[str] = field(default_factory=list)   # reference applets found in this busybox
-    missing: list[str] = field(default_factory=list)        # reference applets NOT found ("crippled")
+    compiled_in: list[str] = field(default_factory=list)   # legacy field name: literal applet-name matches
+    missing: list[str] = field(default_factory=list)        # reference names not observed, not vulnerabilities
     extra_commands: list[ExtraCommand] = field(default_factory=list)
     init_scripts: list[InitScript] = field(default_factory=list)
     truncated_extra: bool = False

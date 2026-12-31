@@ -1,8 +1,7 @@
 """FR-RE-5: detect enabled exploit mitigations per binary.
 
-Implemented with pyelftools by reading program headers, dynamic tags, and the
-symbol table — the same signals `checksec` uses — so we avoid an external
-dependency.
+Uses program headers, dynamic tags and symbol indicators. These observations
+do not establish complete mitigation coverage or equivalence to another tool.
 """
 
 from __future__ import annotations
@@ -12,6 +11,7 @@ from elftools.elf.dynamic import DynamicSection
 from elftools.elf.sections import SymbolTableSection
 
 from ..model import Mitigations
+from ..loader.elf import _is_pie_elf
 
 # Functions whose presence indicates _FORTIFY_SOURCE instrumentation.
 _FORTIFY_MARKERS = ("__memcpy_chk", "__strcpy_chk", "__sprintf_chk",
@@ -25,7 +25,7 @@ def detect_mitigations(path: str) -> Mitigations:
         elf = ELFFile(fh)
 
         m.nx = _nx(elf)
-        m.pie = elf["e_type"] == "ET_DYN"
+        m.pie = elf["e_type"] == "ET_DYN" and _is_pie_elf(elf)
         m.relro = _relro(elf)
 
         sym_names = _all_symbol_names(elf)
@@ -36,13 +36,14 @@ def detect_mitigations(path: str) -> Mitigations:
     return m
 
 
-def _nx(elf: ELFFile) -> bool:
+def _nx(elf: ELFFile) -> bool | None:
     # NX enabled when GNU_STACK is present and lacks the executable flag.
     for seg in elf.iter_segments():
         if seg["p_type"] == "PT_GNU_STACK":
             return not bool(seg["p_flags"] & 0x1)  # PF_X
-    # No GNU_STACK header -> executable stack (NX off) on most loaders.
-    return False
+    # Without this metadata, executable-stack behavior depends on architecture
+    # and loader policy. Absence is unknown, not evidence that NX is disabled.
+    return None
 
 
 def _relro(elf: ELFFile) -> str:

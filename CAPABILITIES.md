@@ -17,14 +17,14 @@ lead with evidence and confidence; it does not prove exploitability.
 |---|---|---|
 | Single ELF and extracted filesystem analysis | `pipeline.py`, `loader/elf.py` | Compiled x86-64 fixtures, directory scans and real local ELF analysis exercised. |
 | ELF metadata and mitigations | `loader/elf.py`, `re/mitigations.py` | Symbols, imports, libc and NX/canary/RELRO/PIE/FORTIFY metadata checked. An absent mitigation is not by itself a vulnerability. |
-| Disassembly and function recovery | `re/disasm.py`, `model.py` | x86-64 execution tested. ARM/Thumb, AArch64 and MIPS source paths are present; six cross-compiler fixtures were skipped. Stripping and missing metadata limit recovery. |
-| Unsafe calls and heuristic data flow | `vuln/dangerous_funcs.py`, `vuln/taint.py`, `vuln/crossbinary.py` | Regression-tested evidence and candidate paths; analyst review required. Dynamic emulation and an angr execution backend are not implemented. |
+| Disassembly and function recovery | `re/disasm.py`, `model.py` | x86-64 analysis tested; actual ARMv7/Thumb-2, AArch64 and MIPS LE/BE educational ELF recordings checked. Four separate GNU cross-compiler regression cases remain skipped. Sample binaries are not executed. Stripping and missing metadata limit recovery. |
+| Unsafe calls and heuristic data flow | `vuln/dangerous_funcs.py`, `vuln/taint.py`, `vuln/crossbinary.py` | Regression-tested evidence and name-based compatible-library candidates; loader dependency resolution and argument flow are not established. Analyst review required. Dynamic emulation and an angr execution backend are not implemented. |
 | Filesystem and configuration checks | `fs/hardening.py`, `vuln/config_audit.py` | Native Linux permissions, configuration evidence and special-file handling tested. Public certificates are distinguished from private-key material. |
 | Sensitive material and signatures | `inventory/secrets.py`, `rules/engine.py`, `data/secret_rules.json` | Rule matching, redacted evidence and certificate inventory checked. Optional YARA exercised with a harmless custom rule; no bundled YARA pack is implied. |
 | Script and embedded-system inventory | `scripts/shell.py`, `scripts/langs.py`, `inventory/` | Shell/script checks, BusyBox/startup metadata, strings, components and static service inference. Inferred ports are not network probes. |
 | Version and CVE correlation | `vuln/cve.py`, `vuln/cve_bin_tool.py` | Bundled references and scanner failure/coverage reporting checked. A populated external advisory feed was not exercised; version banners can be misleading. |
 | Firmware extraction | `ingest/__init__.py`, external Moria | Real tar extraction and nested-region regression fixtures tested. Every supported image/filesystem format has not been exercised. |
-| Structured exports | `report/json_report.py`, `report/markdown_report.py`, `report/sbom.py` | JSON, Markdown and CycloneDX exports checked against findings and triage. SPDX and PDF exports are not implemented. |
+| Structured exports | `report/json_report.py`, `report/markdown_report.py`, `report/sbom.py` | JSON/Markdown checked against recordings; all 15 Live CycloneDX 1.5 SBOMs schema-validated with unique and resolved references. SPDX and PDF exports are not implemented. |
 
 ## Service and investigation workbench
 
@@ -55,7 +55,16 @@ previews and exports operate on those records locally. Ghidra pseudocode and AI
 notes are labelled authored illustrations; CVEs are curated references. No upload,
 new analysis, inference or persistent server mutation runs in Live.
 
-## Recorded verification
+## Current correctness audit — 2026-12-31
+
+Engine `2.8.0+defile.3`: **83 Python tests passed, 6 skipped**; **102 Go test
+results passed**, with build/vet passing; **38 JavaScript tests passed**, with a
+successful Live build/privacy check. All 15 recorded SBOMs passed the official
+CycloneDX 1.5 JSON schema and reference-integrity checks. See [AUDIT.md](AUDIT.md)
+for fixes, exact skip reasons and limits. The current `npm run test:live` includes
+the comparison and SBOM regressions.
+
+## Historical release verification
 
 The [release report](RELEASE.md) records the clean-install environment and results:
 
@@ -84,10 +93,10 @@ Its curated catalogue contains 18 distinct public CVEs across eight components.
 Reference-only entries are excluded from engine correlation; actual synthetic-banner
 matches retain their applicability limits. See [sample provenance](demo/README.md).
 
-The expanded frontend/data suite has **35 passing tests**, including export identity,
+The initial library expansion frontend/data suite had **35 passing tests**, including export identity,
 recorded architecture metadata, correlation boundaries, composed filters, clean
-navigation, comparison and edition isolation. This documentation update does not
-claim a new run of the Full Python or Go suites above.
+navigation, comparison and edition isolation. Those were the expansion results; the later correctness-audit results above
+supersede them for the current source.
 
 ## Development checks
 

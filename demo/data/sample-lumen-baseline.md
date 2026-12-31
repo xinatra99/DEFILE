@@ -2,12 +2,12 @@
 
 # Firmware analysis report: samples/sample-lumen-baseline
 
-*Generated 2026-12-31T11:46:20.975974+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:20:59.514450+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
 - Binaries analyzed: **3**
-- Findings: **42** (critical 0, high 21, medium 13, low 7)
+- Findings: **28** (critical 0, high 13, medium 7, low 7)
 - Known CVEs correlated: CVE-2026-157324, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
 
 ## Binaries
@@ -38,15 +38,15 @@ Evidence — `samples/sample-lumen-baseline/etc/shadow` @ `(module)`:
 
 **Remediation:** chmod 600 (root-only).
 
-### 2. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 2. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-baseline/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `b071369ef794ad66` (triage: new)  
+- **Finding ID:** `05f1c978923fcbf7` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-baseline/bin/busybox` @ `copy_profile` `0x104b4`:
 
@@ -56,15 +56,15 @@ bl #0x1038c  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 3. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 3. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-baseline/usr/sbin/video-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4ea34e3a9f626244` (triage: new)  
+- **Finding ID:** `c06b7d125527029e` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-baseline/usr/sbin/video-agent` @ `copy_profile` `0x104b4`:
 
@@ -74,15 +74,15 @@ bl #0x1038c  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 4. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 4. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-baseline/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `6fe09abf90b8fa51` (triage: new)  
+- **Finding ID:** `309866e3fb5d482d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-baseline/usr/sbin/lighttpd` @ `copy_profile` `0x104b4`:
 
@@ -146,35 +146,7 @@ os.system(command)
 
 **Remediation:** Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.
 
-### 8. [HIGH] passwd: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/passwd`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `4eddf85095d95dac` (triage: new)  
-
-/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-lumen-baseline/etc/passwd` @ `(module)`:
-
-**Remediation:** Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 9. [HIGH] dropbear: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/config/dropbear`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `65891133d409a5ef` (triage: new)  
-
-/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-lumen-baseline/etc/config/dropbear` @ `(module)`:
-
-**Remediation:** Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 10. [HIGH] Hardcoded credential (admin_password)
+### 8. [HIGH] Hardcoded credential (admin_password)
 
 - **Class:** hardcoded_credential  
 - **Confidence:** 60%  
@@ -192,7 +164,7 @@ admin_password=DEM…RD (len 29)
 
 **Remediation:** Do not ship literal credentials; load from provisioned secure storage.
 
-### 11. [HIGH] Telnet service enabled in config
+### 9. [HIGH] Telnet service enabled in config
 
 - **Class:** insecure_service_enabled  
 - **Confidence:** 60%  
@@ -210,7 +182,7 @@ telnet_enable=1
 
 **Remediation:** Disable telnet; use SSH with key auth or a local-only management interface instead.
 
-### 12. [HIGH] Anonymous FTP enabled in config
+### 10. [HIGH] Anonymous FTP enabled in config
 
 - **Class:** insecure_service_enabled  
 - **Confidence:** 55%  
@@ -228,7 +200,7 @@ anonymous_ftp_enable=1
 
 **Remediation:** Disable anonymous FTP access; require authentication or remove the FTP service.
 
-### 13. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 11. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -246,7 +218,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 14. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 12. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -264,7 +236,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 15. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 13. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -282,115 +254,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 16. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `5f44d94bdb0eb398` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/bin/busybox` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ video-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 17. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `1aa0a2bde6b86803` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/bin/busybox` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ lighttpd (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 18. [HIGH] Cross-binary: getenv() in video-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/video-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `259f385f73130dbc` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/video-agent` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ video-agent -> normalize_profile @ video-agent -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 19. [HIGH] Cross-binary: getenv() in video-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/video-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `cf487a87c1391283` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/video-agent` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ video-agent -> normalize_profile @ video-agent -> copy_profile @ lighttpd (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 20. [HIGH] Cross-binary: getenv() in lighttpd may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `6d13711dc8e501da` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 21. [HIGH] Cross-binary: getenv() in lighttpd may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `dfffa1dbe4803052` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> copy_profile @ video-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 22. [MEDIUM] busybox 1.38.0: CVE-2026-157324
+### 14. [MEDIUM] busybox 1.38.0: CVE-2026-157324
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -409,7 +273,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 23. [MEDIUM] busybox 1.38.0: CVE-2026-38754
+### 15. [MEDIUM] busybox 1.38.0: CVE-2026-38754
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -428,7 +292,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 24. [MEDIUM] busybox 1.38.0: CVE-2026-38753
+### 16. [MEDIUM] busybox 1.38.0: CVE-2026-38753
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -447,7 +311,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 25. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 17. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -465,7 +329,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 26. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 18. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -483,7 +347,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 27. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 19. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -501,115 +365,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 28. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `69f512d52c75478e` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/bin/busybox` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ video-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 29. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `147dc468f147150d` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/bin/busybox` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 30. [MEDIUM] Cross-binary: getenv() in video-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/video-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `5421a0f4e1dedc48` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/video-agent` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ video-agent -> normalize_profile @ video-agent -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 31. [MEDIUM] Cross-binary: getenv() in video-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/video-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `d189249cba869095` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/video-agent` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ video-agent -> normalize_profile @ video-agent -> format_event @ lighttpd (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 32. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `8da8ff31b78af380` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 33. [MEDIUM] Cross-binary: getenv() in lighttpd may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-lumen-baseline/usr/sbin/lighttpd`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `8c5ec0444e9a050a` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-lumen-baseline/usr/sbin/lighttpd` @ `review_request_path` `0x10520`:
-
-```
-getenv() -> review_request_path @ lighttpd -> normalize_profile @ lighttpd -> format_event @ video-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 34. [MEDIUM] WPS enabled in config
+### 20. [MEDIUM] WPS enabled in config
 
 - **Class:** weak_wifi_config  
 - **Confidence:** 40%  
@@ -627,15 +383,15 @@ wps_enable=1
 
 **Remediation:** Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.
 
-### 35. [LOW] Call to unsafe function printf() in format_event
+### 21. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-baseline/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `08ea03946fd9ccfe` (triage: new)  
+- **Finding ID:** `b9c2a2b7d600b427` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-baseline/bin/busybox` @ `format_event` `0x104e4`:
 
@@ -645,15 +401,15 @@ bl #0x10380  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 36. [LOW] Call to unsafe function printf() in format_event
+### 22. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-baseline/usr/sbin/video-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8b99c5a7c2a5a547` (triage: new)  
+- **Finding ID:** `8109d907aec4b611` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-baseline/usr/sbin/video-agent` @ `format_event` `0x104e4`:
 
@@ -663,15 +419,15 @@ bl #0x10380  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 37. [LOW] Call to unsafe function printf() in format_event
+### 23. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-lumen-baseline/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `eecac2c33da7857f` (triage: new)  
+- **Finding ID:** `5a9d48a1cab16510` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-lumen-baseline/usr/sbin/lighttpd` @ `format_event` `0x104e4`:
 
@@ -681,7 +437,7 @@ bl #0x10380  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 38. [LOW] busybox 1.38.0: CVE-2026-38755
+### 24. [LOW] busybox 1.38.0: CVE-2026-38755
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -700,7 +456,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 39. [LOW] Debug/verbose mode enabled in config
+### 25. [LOW] Debug/verbose mode enabled in config
 
 - **Class:** debug_mode_enabled  
 - **Confidence:** 40%  
@@ -718,7 +474,7 @@ debug_capture=1
 
 **Remediation:** Disable debug logging in production builds; it can leak internal state and credentials.
 
-### 40. [LOW] Debug/verbose mode enabled in config
+### 26. [LOW] Debug/verbose mode enabled in config
 
 - **Class:** debug_mode_enabled  
 - **Confidence:** 40%  
@@ -736,7 +492,7 @@ debug_enable=1
 
 **Remediation:** Disable debug logging in production builds; it can leak internal state and credentials.
 
-### 41. [LOW] UPnP enabled in config
+### 27. [LOW] UPnP enabled in config
 
 - **Class:** expanded_attack_surface  
 - **Confidence:** 35%  
@@ -754,7 +510,7 @@ upnp_enable=1
 
 **Remediation:** Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.
 
-### 42. [INFO] Startup/service script: S20management
+### 28. [INFO] Startup/service script: S20management
 
 - **Class:** init_script  
 - **Confidence:** 60%  

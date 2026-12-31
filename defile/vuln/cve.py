@@ -58,13 +58,17 @@ def _ver_tuple(v: str) -> tuple:
 
 
 def _vulnerable(version: str, entry: dict) -> bool:
+    if entry.get("reference_only"):
+        return False
     if "versions" in entry:
         return version in entry["versions"]
-    if "version_lt" not in entry and "version_ge" not in entry:
+    if not any(field in entry for field in ("version_lt", "version_le", "version_ge")):
         return False
     try:
         v = _ver_tuple(version)
         if "version_lt" in entry and not v < _ver_tuple(entry["version_lt"]):
+            return False
+        if "version_le" in entry and not v <= _ver_tuple(entry["version_le"]):
             return False
         if "version_ge" in entry and not v >= _ver_tuple(entry["version_ge"]):
             return False

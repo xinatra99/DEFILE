@@ -2,12 +2,12 @@
 
 # Firmware analysis report: samples/sample-vista-applicability
 
-*Generated 2026-12-31T11:46:27.000226+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:21:08.975212+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
 - Binaries analyzed: **3**
-- Findings: **41** (critical 0, high 21, medium 13, low 6)
+- Findings: **26** (critical 0, high 12, medium 7, low 6)
 - Known CVEs correlated: CVE-2026-157324, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
 
 ## Binaries
@@ -38,15 +38,15 @@ Evidence — `samples/sample-vista-applicability/etc/shadow` @ `(module)`:
 
 **Remediation:** chmod 600 (root-only).
 
-### 2. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 2. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-vista-applicability/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0b70657487bc47aa` (triage: new)  
+- **Finding ID:** `85c37f67d665ffb4` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-vista-applicability/bin/busybox` @ `copy_profile` `0x4011bd`:
 
@@ -56,15 +56,15 @@ call 0x401080  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 3. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 3. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-vista-applicability/usr/sbin/document-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `439de21b8cdfe818` (triage: new)  
+- **Finding ID:** `9bf01b080d40e9d6` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-vista-applicability/usr/sbin/document-agent` @ `copy_profile` `0x4011bd`:
 
@@ -74,15 +74,15 @@ call 0x401080  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 4. [HIGH] Call to unsafe function strcpy() in copy_profile
+### 4. [HIGH] Review call to strcpy() in copy_profile
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-vista-applicability/usr/bin/curl`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `fe07d2c9f26182a0` (triage: new)  
+- **Finding ID:** `b1ac150a8ce89581` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-vista-applicability/usr/bin/curl` @ `copy_profile` `0x4011bd`:
 
@@ -146,49 +146,7 @@ os.system(command)
 
 **Remediation:** Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.
 
-### 8. [HIGH] passwd: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/passwd`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `062852e1c1f88439` (triage: new)  
-
-/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-vista-applicability/etc/passwd` @ `(module)`:
-
-**Remediation:** Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 9. [HIGH] dropbear: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/config/dropbear`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `5c763a06353750b5` (triage: new)  
-
-/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-vista-applicability/etc/config/dropbear` @ `(module)`:
-
-**Remediation:** Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 10. [HIGH] httpd: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/conf.d/httpd`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `c793413cca5b6d2f` (triage: new)  
-
-/etc/conf.d/httpd is a standalone file implementing 'httpd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-vista-applicability/etc/conf.d/httpd` @ `(module)`:
-
-**Remediation:** Verify /etc/conf.d/httpd's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 11. [HIGH] Hardcoded credential (admin_password)
+### 8. [HIGH] Hardcoded credential (admin_password)
 
 - **Class:** hardcoded_credential  
 - **Confidence:** 60%  
@@ -206,7 +164,7 @@ admin_password=DEM…RD (len 29)
 
 **Remediation:** Do not ship literal credentials; load from provisioned secure storage.
 
-### 12. [HIGH] Telnet service enabled in config
+### 9. [HIGH] Telnet service enabled in config
 
 - **Class:** insecure_service_enabled  
 - **Confidence:** 60%  
@@ -224,7 +182,7 @@ telnet_enable=1
 
 **Remediation:** Disable telnet; use SSH with key auth or a local-only management interface instead.
 
-### 13. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 10. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -242,7 +200,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 14. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 11. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -260,7 +218,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 15. [HIGH] Untrusted input from getenv() may reach strcpy()
+### 12. [HIGH] Untrusted input from getenv() may reach strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 50%  
@@ -278,115 +236,7 @@ getenv -> review_request_path -> normalize_profile -> copy_profile -> strcpy()
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 16. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `70c2a77263c4960d` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/bin/busybox` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ document-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 17. [HIGH] Cross-binary: getenv() in busybox may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `41282fc4b482320a` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/bin/busybox` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> copy_profile @ curl (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 18. [HIGH] Cross-binary: getenv() in document-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/sbin/document-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `0c9684590ec80779` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/sbin/document-agent` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ document-agent -> normalize_profile @ document-agent -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 19. [HIGH] Cross-binary: getenv() in document-agent may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/sbin/document-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `d4f74ea135febc75` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/sbin/document-agent` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ document-agent -> normalize_profile @ document-agent -> copy_profile @ curl (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 20. [HIGH] Cross-binary: getenv() in curl may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/bin/curl`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `5b1df834816e3b4f` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/bin/curl` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ curl -> normalize_profile @ curl -> copy_profile @ busybox (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 21. [HIGH] Cross-binary: getenv() in curl may reach strcpy()
-
-- **Class:** buffer_overflow  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/bin/curl`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `9f6d103b2df3423a` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/bin/curl` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ curl -> normalize_profile @ curl -> copy_profile @ document-agent (cross) -> strcpy()
-```
-
-**Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
-
-### 22. [MEDIUM] busybox 1.38.0: CVE-2026-157324
+### 13. [MEDIUM] busybox 1.38.0: CVE-2026-157324
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -405,7 +255,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 23. [MEDIUM] busybox 1.38.0: CVE-2026-38754
+### 14. [MEDIUM] busybox 1.38.0: CVE-2026-38754
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -424,7 +274,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 24. [MEDIUM] busybox 1.38.0: CVE-2026-38753
+### 15. [MEDIUM] busybox 1.38.0: CVE-2026-38753
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -443,7 +293,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 25. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 16. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -461,7 +311,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 26. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 17. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -479,7 +329,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 27. [MEDIUM] Untrusted input from getenv() may reach printf()
+### 18. [MEDIUM] Untrusted input from getenv() may reach printf()
 
 - **Class:** format_string  
 - **Confidence:** 50%  
@@ -497,115 +347,7 @@ getenv -> review_request_path -> normalize_profile -> format_event -> printf()
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 28. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `c0d3640a4f0f457d` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/bin/busybox` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ document-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 29. [MEDIUM] Cross-binary: getenv() in busybox may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/bin/busybox`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `2d8df815f63612fc` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/bin/busybox` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ busybox -> normalize_profile @ busybox -> format_event @ curl (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 30. [MEDIUM] Cross-binary: getenv() in document-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/sbin/document-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `5b7118938322be09` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/sbin/document-agent` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ document-agent -> normalize_profile @ document-agent -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 31. [MEDIUM] Cross-binary: getenv() in document-agent may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/sbin/document-agent`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `217697eeef4b9a4e` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/sbin/document-agent` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ document-agent -> normalize_profile @ document-agent -> format_event @ curl (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 32. [MEDIUM] Cross-binary: getenv() in curl may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/bin/curl`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `d19279367f463eff` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/bin/curl` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ curl -> normalize_profile @ curl -> format_event @ busybox (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 33. [MEDIUM] Cross-binary: getenv() in curl may reach printf()
-
-- **Class:** format_string  
-- **Confidence:** 45%  
-- **Component:** `samples/sample-vista-applicability/usr/bin/curl`  
-- **Rule:** `cross-binary-taint`  
-- **Finding ID:** `b2010585ca6fc6cf` (triage: new)  
-
-Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.
-
-Evidence — `samples/sample-vista-applicability/usr/bin/curl` @ `review_request_path` `0x401220`:
-
-```
-getenv() -> review_request_path @ curl -> normalize_profile @ curl -> format_event @ document-agent (cross) -> printf()
-```
-
-**Remediation:** Pass a constant format string; never let untrusted data be the format argument.
-
-### 34. [MEDIUM] WPS enabled in config
+### 19. [MEDIUM] WPS enabled in config
 
 - **Class:** weak_wifi_config  
 - **Confidence:** 40%  
@@ -623,15 +365,15 @@ wps_enable=1
 
 **Remediation:** Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.
 
-### 35. [LOW] Call to unsafe function printf() in format_event
+### 20. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-vista-applicability/bin/busybox`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0346b707fead0fe3` (triage: new)  
+- **Finding ID:** `ab62beb4f600217d` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-vista-applicability/bin/busybox` @ `format_event` `0x4011ed`:
 
@@ -641,15 +383,15 @@ call 0x4010a0  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 36. [LOW] Call to unsafe function printf() in format_event
+### 21. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-vista-applicability/usr/sbin/document-agent`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `1e12865b3bd88913` (triage: new)  
+- **Finding ID:** `9b83cbf0d102dbf8` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-vista-applicability/usr/sbin/document-agent` @ `format_event` `0x4011ed`:
 
@@ -659,15 +401,15 @@ call 0x4010a0  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 37. [LOW] Call to unsafe function printf() in format_event
+### 22. [LOW] Review call to printf() in format_event
 
 - **Class:** format_string  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-vista-applicability/usr/bin/curl`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `65bc613de22f45dc` (triage: new)  
+- **Finding ID:** `f62ca60f2736224f` (triage: new)  
 
-printf: format-string risk if arg is attacker-controlled.
+printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-vista-applicability/usr/bin/curl` @ `format_event` `0x4011ed`:
 
@@ -677,7 +419,7 @@ call 0x4010a0  <printf>
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 38. [LOW] busybox 1.38.0: CVE-2026-38755
+### 23. [LOW] busybox 1.38.0: CVE-2026-38755
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -696,7 +438,7 @@ BusyBox v1.38.0
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 39. [LOW] Debug/verbose mode enabled in config
+### 24. [LOW] Debug/verbose mode enabled in config
 
 - **Class:** debug_mode_enabled  
 - **Confidence:** 40%  
@@ -714,7 +456,7 @@ debug_enable=1
 
 **Remediation:** Disable debug logging in production builds; it can leak internal state and credentials.
 
-### 40. [LOW] UPnP enabled in config
+### 25. [LOW] UPnP enabled in config
 
 - **Class:** expanded_attack_surface  
 - **Confidence:** 35%  
@@ -732,7 +474,7 @@ upnp_enable=1
 
 **Remediation:** Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.
 
-### 41. [INFO] Startup/service script: S20management
+### 26. [INFO] Startup/service script: S20management
 
 - **Class:** init_script  
 - **Confidence:** 60%  

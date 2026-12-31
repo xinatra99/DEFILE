@@ -24974,14 +24974,14 @@
       "pseudocode": ""
     },
     {
-      "id": "2530a6c8bafaa619",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "55e5a30e86ae332c",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-026",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -24997,14 +24997,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ba9b4ee347ec287b",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e426c000f7c2952d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-085",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25020,14 +25020,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0dd1a52d87eb8a8a",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "6e37e76439b8567d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-038",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25043,14 +25043,14 @@
       "pseudocode": ""
     },
     {
-      "id": "062855ea869d97c4",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "9d34abeb3edc395f",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-027",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25066,14 +25066,14 @@
       "pseudocode": ""
     },
     {
-      "id": "d0cd985ab5cfdb1f",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "d481e8451c24c8a2",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-022",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25089,14 +25089,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ac6228222f458810",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e63d77d8753148c5",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-071",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25112,14 +25112,14 @@
       "pseudocode": ""
     },
     {
-      "id": "92e3e9fab9c9b4be",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "8d1030991a7325ea",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-015",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25135,14 +25135,14 @@
       "pseudocode": ""
     },
     {
-      "id": "1642c4c0fa6815b1",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "af932ea6311559dc",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-004",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25158,14 +25158,14 @@
       "pseudocode": ""
     },
     {
-      "id": "c5283f998fc64392",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "54fead78a8ec00f8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-064",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25181,14 +25181,14 @@
       "pseudocode": ""
     },
     {
-      "id": "78f240beebcaf4ed",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "f8fb19211d6b8fa2",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-006",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25204,14 +25204,14 @@
       "pseudocode": ""
     },
     {
-      "id": "b0dac32bb04c8934",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2ffc3c425d9183f7",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-045",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25227,14 +25227,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0b6c28a53ddc3363",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "0afa67c94a5bba3d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-089",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25250,14 +25250,14 @@
       "pseudocode": ""
     },
     {
-      "id": "2f82736b80fd2e93",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "18ade878d2cc72a7",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-090",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25273,14 +25273,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ed1ccd5adbd77a67",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "df5a2ace0e2264cb",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-012",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25296,14 +25296,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ca5a49aea70ef91b",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "eac365e5f1305a7d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-043",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25319,14 +25319,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f971bad395f6cfd2",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "d7dd451005685858",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-051",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25342,14 +25342,14 @@
       "pseudocode": ""
     },
     {
-      "id": "e6d8e6002f881e79",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "eeea09258d4c8d10",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-070",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25365,14 +25365,14 @@
       "pseudocode": ""
     },
     {
-      "id": "816b63dda338c947",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "bfa2e44b71a7ca9f",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-060",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25388,14 +25388,14 @@
       "pseudocode": ""
     },
     {
-      "id": "b5dc7a200b44ce05",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "68041d4d01d718ff",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-061",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25411,14 +25411,14 @@
       "pseudocode": ""
     },
     {
-      "id": "38edb26d24eb75db",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "76cf6502eb91b801",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-016",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25434,14 +25434,14 @@
       "pseudocode": ""
     },
     {
-      "id": "721f5b24c410dde9",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "204258aa6310121b",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-049",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25457,14 +25457,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0342943abb6a0060",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "20211d3a6bef7328",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-058",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25480,14 +25480,14 @@
       "pseudocode": ""
     },
     {
-      "id": "b6559629cd5e3ec5",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "d477f58af847ef79",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-098",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25503,14 +25503,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4e83005b91bd8bbc",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "6a218c50d46afe65",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-076",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25526,14 +25526,14 @@
       "pseudocode": ""
     },
     {
-      "id": "493afda4a443a175",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "c010eb5d9fe6896c",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-011",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25549,14 +25549,14 @@
       "pseudocode": ""
     },
     {
-      "id": "3ee538c1527a8388",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2dab275e5d8a4675",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-034",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25572,14 +25572,14 @@
       "pseudocode": ""
     },
     {
-      "id": "c666b3eb784be4d4",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "b224cbb267f8a685",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-069",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25595,14 +25595,14 @@
       "pseudocode": ""
     },
     {
-      "id": "47b270137d1e2ccb",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a1fdb0a1bb075c2b",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25618,14 +25618,14 @@
       "pseudocode": ""
     },
     {
-      "id": "1d16732d59f9968c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "c6d5c13665dd75d9",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-024",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25641,14 +25641,14 @@
       "pseudocode": ""
     },
     {
-      "id": "1587d4a38c6ea00c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e2c38cac0d692aac",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-009",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25664,14 +25664,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ad6cd7ed270a8be2",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "44e87a4dbb01b82e",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-047",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25687,14 +25687,14 @@
       "pseudocode": ""
     },
     {
-      "id": "6d0d6409ac4439c3",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2950d383336cc89a",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-099",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25710,14 +25710,14 @@
       "pseudocode": ""
     },
     {
-      "id": "00f6258aac4290fb",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "b53e5c0dbd84e1a8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-018",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25733,14 +25733,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4127ba834dd6458c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "93bd0bccf9548bb7",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-037",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25756,14 +25756,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8755a483c9a85447",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "0296ef181e7c048c",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-072",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25779,14 +25779,14 @@
       "pseudocode": ""
     },
     {
-      "id": "7ebc459f92a3cc86",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "61efb5ebd41647ea",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-053",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25802,14 +25802,14 @@
       "pseudocode": ""
     },
     {
-      "id": "3fc04b5237f0a675",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "819561cdd859d0c5",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-084",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25825,14 +25825,14 @@
       "pseudocode": ""
     },
     {
-      "id": "6dbb00f494de0e09",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "032bc4990d320894",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-075",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25848,14 +25848,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0d6076c522995b59",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2c11801ab456b374",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-092",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25871,14 +25871,14 @@
       "pseudocode": ""
     },
     {
-      "id": "dc4a0b470a3e9943",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "bd43cb8a2627f058",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-091",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25894,14 +25894,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8b659b76b106f507",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "5ee201f456b63be6",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-042",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25917,14 +25917,14 @@
       "pseudocode": ""
     },
     {
-      "id": "d444747619078b49",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "95b00c9ad24892b0",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-077",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25940,14 +25940,14 @@
       "pseudocode": ""
     },
     {
-      "id": "c4b4040462bfb597",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "4a19b633d6366d9f",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-086",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25963,14 +25963,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8c6feeec12bf9c52",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a44bcdfa535adcc1",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-097",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -25986,14 +25986,14 @@
       "pseudocode": ""
     },
     {
-      "id": "2c2c2b02aca43430",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "0ecae47ff6c00627",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-010",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26009,14 +26009,14 @@
       "pseudocode": ""
     },
     {
-      "id": "23d216edf2181f1a",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e63adf2bfd2aae3e",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-067",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26032,14 +26032,14 @@
       "pseudocode": ""
     },
     {
-      "id": "3359c59bbabdec7b",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "7ce85f2b7c5736e8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-021",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26055,14 +26055,14 @@
       "pseudocode": ""
     },
     {
-      "id": "900e46a8f08bce9a",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "8664f5713b34e12f",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-056",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26078,14 +26078,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f600abbcf8dd2ae8",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a9771825ba7fe8bc",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-000",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26101,14 +26101,14 @@
       "pseudocode": ""
     },
     {
-      "id": "cec69462efe2dd30",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "7a716327638261d8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-048",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26124,14 +26124,14 @@
       "pseudocode": ""
     },
     {
-      "id": "af5f8baedd316d01",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "af62ccdaafbcdc83",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-083",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26147,14 +26147,14 @@
       "pseudocode": ""
     },
     {
-      "id": "7c8c3db7988a22b8",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "1fb4b037c5cca820",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-029",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26170,14 +26170,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f4f41792bf18c239",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "5559390501c05926",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-096",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26193,14 +26193,14 @@
       "pseudocode": ""
     },
     {
-      "id": "10ba841725921f11",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "9d6c938320f7adea",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-052",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26216,14 +26216,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ac737f5334cec32e",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "6a475f8fbabdeddf",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-050",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26239,14 +26239,14 @@
       "pseudocode": ""
     },
     {
-      "id": "aab387958d036c10",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "9a7e606c8363e810",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-003",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26262,14 +26262,14 @@
       "pseudocode": ""
     },
     {
-      "id": "5584ab3991eed4d0",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "18cdf45f1e979317",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-082",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26285,14 +26285,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4356b12cba515335",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "7b9b419105465819",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-002",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26308,14 +26308,14 @@
       "pseudocode": ""
     },
     {
-      "id": "29b9d649b3939623",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "769708b555a6f3d3",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-014",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26331,14 +26331,14 @@
       "pseudocode": ""
     },
     {
-      "id": "9d9396618a963fee",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "b78cf497950246e5",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-032",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26354,14 +26354,14 @@
       "pseudocode": ""
     },
     {
-      "id": "b525b86eea3d0a25",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "b8bec4357908ce02",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-079",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26377,14 +26377,14 @@
       "pseudocode": ""
     },
     {
-      "id": "1e5d2a3b9319961a",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "9d71d1b5492f14cf",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-073",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26400,14 +26400,14 @@
       "pseudocode": ""
     },
     {
-      "id": "43ac83d4bbe69e98",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "fd210b9f638e71bc",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-030",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26423,14 +26423,14 @@
       "pseudocode": ""
     },
     {
-      "id": "22324bccda6ff62b",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "f77ee63555b88a6d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-078",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26446,14 +26446,14 @@
       "pseudocode": ""
     },
     {
-      "id": "149945015af3116c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a3d8467270ea61bd",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-088",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26469,14 +26469,14 @@
       "pseudocode": ""
     },
     {
-      "id": "a321f0b5e3cf5aec",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "1abac41f5f5971a8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-007",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26492,14 +26492,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4a8068c4e25ea64e",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "4a779f76bffac2d6",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-036",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26515,14 +26515,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0d1a5da0ccb79113",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "065b6e32143740fe",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-095",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26538,14 +26538,14 @@
       "pseudocode": ""
     },
     {
-      "id": "56f9dbf3b0480e90",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2951b49d85f14f35",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-040",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26561,14 +26561,14 @@
       "pseudocode": ""
     },
     {
-      "id": "457b17619ba02ede",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "3db50f94045cbd2c",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-005",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26584,14 +26584,14 @@
       "pseudocode": ""
     },
     {
-      "id": "7520db4ed764957c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "ae2a8687725cd38f",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-023",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26607,14 +26607,14 @@
       "pseudocode": ""
     },
     {
-      "id": "6b6e8262c0782fb1",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "efdaee37efb24d7d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-019",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26630,14 +26630,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0d00ad436658670b",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a15bef3c0f01c6bd",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-008",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26653,14 +26653,14 @@
       "pseudocode": ""
     },
     {
-      "id": "89c3186f419a73fc",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e2cb30cfff938727",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-035",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26676,14 +26676,14 @@
       "pseudocode": ""
     },
     {
-      "id": "84b8118858115aac",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "bfe9fa7ce11b9edd",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-046",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26699,14 +26699,14 @@
       "pseudocode": ""
     },
     {
-      "id": "babd56e6c469a628",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "3cb7f1cff91ed152",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-059",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26722,14 +26722,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ac6a44e66eb2fd44",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2bcc5cf0373ba962",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-074",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26745,14 +26745,14 @@
       "pseudocode": ""
     },
     {
-      "id": "33d940a5e55f616c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "5fd46a06a649d857",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-066",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26768,14 +26768,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8fff7f61e097ee45",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "52452bd8923941b8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-041",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26791,14 +26791,14 @@
       "pseudocode": ""
     },
     {
-      "id": "2ffa8e609c76ef96",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "6f9c7ebaae290e91",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-031",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26814,14 +26814,14 @@
       "pseudocode": ""
     },
     {
-      "id": "7dabd88f988ae159",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "70985f2dc7fc9b5c",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-028",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26837,14 +26837,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f9e757ce9cf9c615",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "d203dfa5e48b5e96",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-087",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26860,14 +26860,14 @@
       "pseudocode": ""
     },
     {
-      "id": "2d94309dfc2b7a35",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "2d0339d70bab385d",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-065",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26883,14 +26883,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4cff412a2ee0b0f1",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "3c5ff084f4c7bc03",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-044",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26906,14 +26906,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4ed77502aa72bd16",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "ef812d7fae314fe7",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-055",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26929,14 +26929,14 @@
       "pseudocode": ""
     },
     {
-      "id": "49fd448428a92d2c",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "8461735b90acf5c6",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-033",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26952,14 +26952,14 @@
       "pseudocode": ""
     },
     {
-      "id": "77b9fbe00acf7114",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a90380bc94b37215",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-057",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26975,14 +26975,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ae6a21a5df02a5fb",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "f266f0d21ed8b5fe",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-025",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -26998,14 +26998,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f0b15ba5be84fa30",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "a9a70a708b44f841",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-081",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27021,14 +27021,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0b53aa9af28bd1aa",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e97aafef15703ac2",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-020",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27044,14 +27044,14 @@
       "pseudocode": ""
     },
     {
-      "id": "5ded40f5f3bddccf",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "e1e69767587262bf",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-068",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27067,14 +27067,14 @@
       "pseudocode": ""
     },
     {
-      "id": "69f4b670d9b36835",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "47bb990b95fd51b1",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-054",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27090,14 +27090,14 @@
       "pseudocode": ""
     },
     {
-      "id": "02e82c72a32336bf",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "99f627906aad1575",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-017",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27113,14 +27113,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8a01aec38679c819",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "531538ebdc28f3a8",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-062",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27136,14 +27136,14 @@
       "pseudocode": ""
     },
     {
-      "id": "da4b3e884cc26901",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "87b4b6d44af10fd5",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-094",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27159,14 +27159,14 @@
       "pseudocode": ""
     },
     {
-      "id": "89931e5df6ac79aa",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "dd5b67bf714ae7c4",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-063",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27182,14 +27182,14 @@
       "pseudocode": ""
     },
     {
-      "id": "6c5fa0bfbefe55a3",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "1ddaae310363a172",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-093",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27205,14 +27205,14 @@
       "pseudocode": ""
     },
     {
-      "id": "dd6b482bd5a3e9f2",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "8bcbc8c1e5056b70",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-080",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27228,14 +27228,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0ea52bc36dca8f1e",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "be6c49d781e604ae",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-039",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27251,14 +27251,14 @@
       "pseudocode": ""
     },
     {
-      "id": "120c9ecafe645981",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "357d0548b162f36a",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-013",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -27274,14 +27274,14 @@
       "pseudocode": ""
     },
     {
-      "id": "54203d39a14dba75",
-      "title": "Call to unsafe function strcpy() in sample_copy",
+      "id": "9b07ccf737aa7fed",
+      "title": "Review call to strcpy() in sample_copy",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-corpus/bin/probe-001",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -32435,8 +32435,8 @@
     "truncated_init": false
   },
   "services": [],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-11-19T06:50:04.339493+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:20:49.423825+00:00",
   "kernel_version": "",
   "arch_summary": "x86_64",
   "endian_summary": "little",

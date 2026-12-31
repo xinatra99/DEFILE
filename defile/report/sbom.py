@@ -10,7 +10,7 @@ import json
 import uuid
 from datetime import datetime, timezone
 
-from ..model import AnalysisReport
+from ..model import AnalysisReport, SEVERITY_RANK
 from ..vuln.cve import extract_sbom
 
 
@@ -30,21 +30,54 @@ def render_cyclonedx(report: AnalysisReport) -> str:
                 },
             )
 
-    # Map correlated CVE findings onto the CycloneDX vulnerabilities array.
-    vulns = []
+    # Include pipeline components such as the kernel and external-scanner
+    # inventory, not just identities recovered by the small banner matcher.
+    for comp in report.components:
+        components.setdefault((comp.name, comp.version), {
+            "type": "operating-system" if comp.name == "linux_kernel" else "library",
+            "name": comp.name, "version": comp.version,
+            "bom-ref": f"{comp.name}@{comp.version}",
+            "purl": f"pkg:generic/{comp.name}@{comp.version}",
+        })
+    for comp in components.values():
+        comp["properties"] = [{"name": "defile:identity:method", "value": "heuristic-component-identification"}]
+
+    # One vulnerability per CVE with unique references and deduplicated targets.
+    # Repeating a banner in 101 binaries is not 101 distinct CVEs, and a
+    # vulnerability must not reuse its component's bom-ref.
+    component_refs = {comp["bom-ref"] for comp in components.values()}
+    grouped = {}
     for f in report.findings:
         if not f.cve_ids:
             continue
         for cve in f.cve_ids:
-            vulns.append(
-                {
-                    "id": cve,
-                    "bom-ref": f.component,
-                    "ratings": [{"severity": f.severity.value}],
-                    "description": f.description,
-                    "affects": [{"ref": f.component}],
-                }
-            )
+            entry = grouped.setdefault(cve, {"findings": [], "targets": set()})
+            entry["findings"].append(f)
+            if f.component in component_refs:
+                entry["targets"].add(f.component)
+            else:
+                evidence_paths = {e.binary for e in f.evidence}
+                for comp in report.components:
+                    if cve in comp.cve_ids and (f.component in comp.binaries or evidence_paths.intersection(comp.binaries)):
+                        entry["targets"].add(f"{comp.name}@{comp.version}")
+    vulns = []
+    for cve, entry in sorted(grouped.items()):
+        findings = entry["findings"]
+        priority = max(findings, key=lambda f: SEVERITY_RANK[f.severity]).severity.value
+        vulnerability = {
+            "id": cve, "bom-ref": "vulnerability:" + cve,
+            "source": {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/" + cve},
+            "ratings": [{"source": {"name": "DEFILE detector priority"}, "method": "other",
+                         "severity": "informational" if priority == "info" else priority}],
+            "description": "\n\n".join(dict.fromkeys(f.description for f in findings if f.description)),
+            "analysis": {"state": "in_triage", "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."},
+            "properties": [{"name": "defile:finding:ids", "value": ",".join(sorted({f.id for f in findings}))}],
+        }
+        if entry["targets"]:
+            vulnerability["affects"] = [{"ref": ref} for ref in sorted(entry["targets"])]
+        else:
+            vulnerability["properties"].append({"name": "defile:target:resolution", "value": "No component association established from recorded evidence"})
+        vulns.append(vulnerability)
 
     doc = {
         "bomFormat": "CycloneDX",

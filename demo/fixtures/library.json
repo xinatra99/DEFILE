@@ -99,7 +99,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n/usr/sbin/dropbear -p 2222\n",
           "mode": "755"
         },
         {
@@ -232,7 +232,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n/usr/sbin/dropbear -p 2222\n",
           "mode": "755"
         },
         {
@@ -356,7 +356,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n",
           "mode": "755"
         },
         {
@@ -478,7 +478,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n",
           "mode": "755"
         },
         {
@@ -595,7 +595,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n",
           "mode": "755"
         },
         {
@@ -717,7 +717,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n",
           "mode": "755"
         },
         {
@@ -833,7 +833,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/dropbear -p 2222\n",
           "mode": "755"
         },
         {
@@ -963,7 +963,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/sshd -f /etc/ssh/sshd_config\n",
           "mode": "755"
         },
         {
@@ -1103,7 +1103,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/sshd -f /etc/ssh/sshd_config\n",
           "mode": "755"
         },
         {
@@ -1225,7 +1225,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\nprintf \"%s\\n\" \"No daemon startup in this fixture\"\n",
           "mode": "755"
         },
         {
@@ -1373,7 +1373,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\nprintf \"%s\\n\" \"No daemon startup in this fixture\"\n",
           "mode": "755"
         },
         {
@@ -1498,7 +1498,7 @@
         },
         {
           "path": "etc/init.d/S20management",
-          "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+          "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\nprintf \"%s\\n\" \"No daemon startup in this fixture\"\n",
           "mode": "755"
         },
         {
@@ -1543,5 +1543,6 @@
         }
       ]
     }
-  ]
+  ],
+  "fixture_model": "Shared authored C code with scenario-specific configuration, compiler flags and architecture builds. These are not independent vendor implementations or bootable device images."
 }

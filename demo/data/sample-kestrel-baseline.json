@@ -11,12 +11,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -154,12 +154,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -289,12 +289,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -427,8 +427,8 @@
       "path": "samples/sample-kestrel-baseline/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+      "sha256": "ae6dca88bc64cce04d786bbb05540b55e2a6fd818f9960348ee18dd5f4eb37f1",
+      "md5": "26f9c51037ddfa09e00d122404b1aacf"
     },
     {
       "path": "samples/sample-kestrel-baseline/www/status.php",
@@ -560,52 +560,6 @@
       "pseudocode": ""
     },
     {
-      "id": "a55c05d499439835",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-kestrel-baseline/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "336c1f9d40d71265",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-kestrel-baseline/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
       "id": "7bbc61649bd0c648",
       "title": "Hardcoded credential (admin_password)",
       "vuln_class": "hardcoded_credential",
@@ -677,14 +631,14 @@
       "pseudocode": ""
     },
     {
-      "id": "d1e1747ec9d5f012",
-      "title": "Imports unsafe function strcpy()",
+      "id": "3e1dadc1ba40a0b2",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-kestrel-baseline/bin/busybox",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -700,14 +654,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f1ea00a75110c782",
-      "title": "Imports unsafe function strcpy()",
+      "id": "d7142d3eb9685d21",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -723,14 +677,14 @@
       "pseudocode": ""
     },
     {
-      "id": "bf14d49817dfd193",
-      "title": "Imports unsafe function strcpy()",
+      "id": "bdf94f8a2485b6ba",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -886,14 +840,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4a5033eff07cdff2",
-      "title": "Imports unsafe function printf()",
+      "id": "7dd79d5ebeae0b41",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-kestrel-baseline/bin/busybox",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -909,14 +863,14 @@
       "pseudocode": ""
     },
     {
-      "id": "febb1a67a13cadb2",
-      "title": "Imports unsafe function printf()",
+      "id": "bef578f520142b0a",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -932,14 +886,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f7c782e7a64b2a9a",
-      "title": "Imports unsafe function printf()",
+      "id": "20849a78f29f93a9",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-kestrel-baseline/usr/sbin/route-agent",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -1027,13 +981,12 @@
     {
       "path": "samples/sample-kestrel-baseline/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "size": 127,
+      "md5": "26f9c51037ddfa09e00d122404b1aacf",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8080",
-        "/usr/sbin/dropbear -p 2222"
+        "# Educational startup configuration; never executed by the recorder.",
+        "/usr/sbin/lighttpd -f /etc/config/lighttpd.conf"
       ]
     },
     {
@@ -1566,7 +1519,7 @@
     "init_scripts": [
       {
         "path": "samples/sample-kestrel-baseline/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n",
         "truncated": false
       }
     ],
@@ -1580,42 +1533,41 @@
       "binary_path": "samples/sample-kestrel-baseline/usr/sbin/lighttpd",
       "version": "1.4.76",
       "ports": [
-        80,
-        443
+        8080
       ],
-      "port_source": "default",
+      "port_source": "config",
       "confidence": 0.95
     }
   ],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:19.618488+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:20:58.038048+00:00",
   "kernel_version": "",
   "arch_summary": "mips",
   "endian_summary": "little",
   "file_count": 17,
-  "firmware_size": 12319,
+  "firmware_size": 12321,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/usr",
       "bytes": 7607,
-      "pct": 61.75014205698515
+      "pct": 61.740118496875255
     },
     {
       "name": "/bin",
       "bytes": 3504,
-      "pct": 28.443867197012747
+      "pct": 28.439250060871686
     },
     {
       "name": "/etc",
-      "bytes": 911,
-      "pct": 7.395080769542981
+      "bytes": 913,
+      "pct": 7.41011281551822
     },
     {
       "name": "/www",
       "bytes": 297,
-      "pct": 2.410909976459128
+      "pct": 2.410518626734843
     }
   ],
   "dir_chart_renderer": "",
@@ -1624,7 +1576,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

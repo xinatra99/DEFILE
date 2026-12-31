@@ -679,8 +679,8 @@ def test_backdoor_scan(tmp_path):
     by_component = {f.component: f for f in findings}
 
     assert "/bin/ls" not in by_component
-    assert by_component["/bin/login"].severity is Severity.HIGH
-    assert by_component["/bin/login"].vuln_class == "suspected_backdoor"
+    assert by_component["/bin/login"].severity is Severity.LOW
+    assert by_component["/bin/login"].vuln_class == "command_provider_review"
 
 
 def test_backdoor_scan_no_busybox_no_noise(tmp_path):

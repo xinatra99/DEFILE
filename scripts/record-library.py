@@ -7,6 +7,7 @@ reference-only advisories never become generated findings.
 """
 from collections import Counter
 from pathlib import Path
+from _recording_workspace import ensure_posix_workspace
 from unittest.mock import patch
 import datetime
 import hashlib
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.environ['DEFILE_DISABLE_CVE_BIN_TOOL'] = '1'
 from defile.pipeline import analyze
+from defile import __version__
 from defile.report.json_report import to_json_str
 from defile.report.markdown_report import render_markdown
 from defile.report.sbom import render_cyclonedx
@@ -80,6 +82,8 @@ def compile_fixture(source, binary):
     target.chmod(0o755)
     return {'path': binary['path'], 'architecture': arch,
             'compiler': subprocess.check_output([compiler, '--version'], text=True).splitlines()[0],
+            'command': [compiler, *args[1:-3], 'demo/fixtures/workbench.c', '-o', binary['path']],
+            'source_sha256': hashlib.sha256((ROOT / 'demo/fixtures/workbench.c').read_bytes()).hexdigest(),
             'format': 'ELF shared object' if arch.startswith('MIPS') else 'ELF executable',
             'executed': False}
 
@@ -97,8 +101,7 @@ def summary(report):
     return result
 
 def main():
-    if not os.path.ismount(ROOT / '.tools/local-runtime'):
-        raise SystemExit('Mount the workspace native Linux recording filesystem first; do not record permission evidence on NTFS.')
+    ensure_posix_workspace(WORK.parent)
     WORK.mkdir(parents=True, exist_ok=True)
     specifications = json.loads(SPEC.read_text())
     references = json.loads((ROOT / 'demo/curated-cves.json').read_text())
@@ -190,6 +193,9 @@ def main():
                        'scenario_count': len(specifications['samples']), 'families': sorted({s['family'] for s in specifications['samples']}),
                        'architectures': sorted({s['architecture'] for s in specifications['samples']})}
     data['vulndb']['curated'] = references['curated']
+    data['engine_version'] = __version__
+    data['vulndb']['cve_bin_tool']['available'] = False
+    data['vulndb']['cve_bin_tool']['recorded_catalogue'] = True
     data['vulndb']['source_references'] = references['sources']
     data['vulndb']['reviewed_at'] = references['reviewed_at']
     data['vulndb']['notice'] = references['notice']

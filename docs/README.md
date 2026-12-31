@@ -12,6 +12,7 @@
 | Full service and REST interfaces | [Service](../service/README.md) |
 | Static build/deployment boundary | [Live demo](../LIVE_DEMO.md) |
 | Functional comparison and evidence | [Capabilities and verification](../CAPABILITIES.md) |
+| Correctness and public-evidence audit | [Audit](../AUDIT.md) |
 | Executed verification | [Release](../RELEASE.md) |
 | Feature history | [Changelog](../CHANGELOG.md) |
 | Historical engineering records | [History](history/README.md) |

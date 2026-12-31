@@ -1291,8 +1291,8 @@
       "path": "samples/sample-harbor-hardened/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "cef11a0c5a4b534044cbf85ad71ffbed54e02928b564945d5851f92bbe3cb30e",
-      "md5": "d1e158a3ffc6dc3ee7594b020199c789"
+      "sha256": "41ae74e11696b81cda1dee8aeb2f3c0a955a3c8867cb3a272255c61a99507632",
+      "md5": "a67a8639f416a1eebe61df59af267ea0"
     },
     {
       "path": "samples/sample-harbor-hardened/usr/lib/maintenance.py",
@@ -1318,75 +1318,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "7fd99ff64906435b",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "db93fa607b90c77f",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "be1e3b5ec50b323a",
-      "title": "sshd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/usr/sbin/sshd",
-      "rule": "non-busybox-command",
-      "description": "/usr/sbin/sshd is a standalone ELF binary implementing 'sshd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /usr/sbin/sshd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/sshd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
     {
       "id": "7a9ad28a6f43f3c7",
       "title": "busybox 1.38.0: CVE-2026-157324",
@@ -1579,362 +1510,14 @@
       "pseudocode": ""
     },
     {
-      "id": "34f876ae443dc257",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/bin/busybox",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ sshd (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "e5c50fd1271fc8b8",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/bin/busybox",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ edge-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5d2e7479287dfd9d",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/bin/busybox",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ sudo (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "15af77a4d03cbd18",
-      "title": "Cross-binary: getenv() in sshd may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/sbin/sshd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/sshd",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sshd",
-            "normalize_profile @ sshd",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "57081b2cdd6909f1",
-      "title": "Cross-binary: getenv() in sshd may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/sbin/sshd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/sshd",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sshd",
-            "normalize_profile @ sshd",
-            "format_event @ edge-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "91bc04938aa19797",
-      "title": "Cross-binary: getenv() in sshd may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/sbin/sshd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/sshd",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sshd",
-            "normalize_profile @ sshd",
-            "format_event @ sudo (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "f513d63aae1d306f",
-      "title": "Cross-binary: getenv() in edge-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ edge-agent",
-            "normalize_profile @ edge-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "4a20c622ab7e1460",
-      "title": "Cross-binary: getenv() in edge-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ edge-agent",
-            "normalize_profile @ edge-agent",
-            "format_event @ sshd (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "4a6634eae4af9a44",
-      "title": "Cross-binary: getenv() in edge-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ edge-agent",
-            "normalize_profile @ edge-agent",
-            "format_event @ sudo (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "7db4c36c5b6c0d05",
-      "title": "Cross-binary: getenv() in sudo may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/bin/sudo",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/bin/sudo",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sudo",
-            "normalize_profile @ sudo",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "2bbd946c19c8afd4",
-      "title": "Cross-binary: getenv() in sudo may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/bin/sudo",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/bin/sudo",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sudo",
-            "normalize_profile @ sudo",
-            "format_event @ sshd (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "81885fc9f5a6586e",
-      "title": "Cross-binary: getenv() in sudo may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-harbor-hardened/usr/bin/sudo",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-harbor-hardened/usr/bin/sudo",
-          "function": "review_request_path",
-          "address": 4762,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ sudo",
-            "normalize_profile @ sudo",
-            "format_event @ edge-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "6300818ad47a7b3e",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "649121babeee1273",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-harbor-hardened/bin/busybox",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -1950,14 +1533,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ae00006d335567e6",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "1e111e60050f557f",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-harbor-hardened/usr/sbin/sshd",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -1973,14 +1556,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8a01c79a773bfdf2",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "1332778ca52aaba4",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-harbor-hardened/usr/sbin/edge-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -1996,14 +1579,14 @@
       "pseudocode": ""
     },
     {
-      "id": "5bd4255ca993476d",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "9638b91bb1ecc14e",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-harbor-hardened/usr/bin/sudo",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2146,13 +1729,12 @@
     {
       "path": "samples/sample-harbor-hardened/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "d1e158a3ffc6dc3ee7594b020199c789",
+      "size": 118,
+      "md5": "a67a8639f416a1eebe61df59af267ea0",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8443",
-        "/usr/sbin/dropbear -p 2222"
+        "# Educational startup configuration; never executed by the recorder.",
+        "/usr/sbin/sshd -f /etc/ssh/sshd_config"
       ]
     },
     {
@@ -2694,7 +2276,7 @@
     "init_scripts": [
       {
         "path": "samples/sample-harbor-hardened/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8443\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/sshd -f /etc/ssh/sshd_config\n",
         "truncated": false
       }
     ],
@@ -2708,41 +2290,41 @@
       "binary_path": "samples/sample-harbor-hardened/usr/sbin/sshd",
       "version": "9.9p2",
       "ports": [
-        22
+        2222
       ],
-      "port_source": "default",
+      "port_source": "config",
       "confidence": 0.95
     }
   ],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:24.546906+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:21:04.675358+00:00",
   "kernel_version": "",
   "arch_summary": "x86_64",
   "endian_summary": "little",
   "file_count": 19,
-  "firmware_size": 67681,
+  "firmware_size": 67674,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/usr",
       "bytes": 50127,
-      "pct": 74.06362199140084
+      "pct": 74.07128291515205
     },
     {
       "name": "/bin",
       "bytes": 16400,
-      "pct": 24.231320459213073
+      "pct": 24.233826875905073
     },
     {
       "name": "/etc",
-      "bytes": 970,
-      "pct": 1.4331939539900413
+      "bytes": 963,
+      "pct": 1.422998492774182
     },
     {
       "name": "/www",
       "bytes": 184,
-      "pct": 0.2718635953960491
+      "pct": 0.27189171616869107
     }
   ],
   "dir_chart_renderer": "",
@@ -2751,7 +2333,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

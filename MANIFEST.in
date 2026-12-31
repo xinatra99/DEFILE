@@ -5,3 +5,5 @@ include PRODUCT.md DESIGN.md firmware-analysis-requirements.md CHANGELOG.md
 recursive-include docs *.md *.png
 recursive-include defile/data *.json
 recursive-include defile/re/ghidra_scripts *.py
+
+include AUDIT.md

@@ -1051,8 +1051,8 @@
       "path": "samples/sample-lumen-baseline/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+      "sha256": "ae6dca88bc64cce04d786bbb05540b55e2a6fd818f9960348ee18dd5f4eb37f1",
+      "md5": "26f9c51037ddfa09e00d122404b1aacf"
     },
     {
       "path": "samples/sample-lumen-baseline/www/status.php",
@@ -1117,14 +1117,14 @@
       "pseudocode": ""
     },
     {
-      "id": "b071369ef794ad66",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "05f1c978923fcbf7",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-lumen-baseline/bin/busybox",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1140,14 +1140,14 @@
       "pseudocode": ""
     },
     {
-      "id": "4ea34e3a9f626244",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "c06b7d125527029e",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-lumen-baseline/usr/sbin/video-agent",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1163,14 +1163,14 @@
       "pseudocode": ""
     },
     {
-      "id": "6fe09abf90b8fa51",
-      "title": "Call to unsafe function strcpy() in copy_profile",
+      "id": "309866e3fb5d482d",
+      "title": "Review call to strcpy() in copy_profile",
       "vuln_class": "buffer_overflow",
       "severity": "high",
       "confidence": 0.8,
       "component": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
       "rule": "unsafe-api",
-      "description": "strcpy: unbounded copy into fixed buffer.",
+      "description": "strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -1248,52 +1248,6 @@
           "function": "line 5",
           "address": 0,
           "snippet": "os.system(command)",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "4eddf85095d95dac",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "65891133d409a5ef",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
           "taint_path": []
         }
       ],
@@ -1449,180 +1403,6 @@
             "review_request_path",
             "normalize_profile",
             "copy_profile",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5f44d94bdb0eb398",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/bin/busybox",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ video-agent (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "1aa0a2bde6b86803",
-      "title": "Cross-binary: getenv() in busybox may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/bin/busybox",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "copy_profile @ lighttpd (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "259f385f73130dbc",
-      "title": "Cross-binary: getenv() in video-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ video-agent",
-            "normalize_profile @ video-agent",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "cf487a87c1391283",
-      "title": "Cross-binary: getenv() in video-agent may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ video-agent",
-            "normalize_profile @ video-agent",
-            "copy_profile @ lighttpd (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "6d13711dc8e501da",
-      "title": "Cross-binary: getenv() in lighttpd may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ lighttpd",
-            "normalize_profile @ lighttpd",
-            "copy_profile @ busybox (cross)",
-            "strcpy()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "dfffa1dbe4803052",
-      "title": "Cross-binary: getenv() in lighttpd may reach strcpy()",
-      "vuln_class": "buffer_overflow",
-      "severity": "high",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink strcpy() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> strcpy() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ lighttpd",
-            "normalize_profile @ lighttpd",
-            "copy_profile @ video-agent (cross)",
             "strcpy()"
           ]
         }
@@ -1793,180 +1573,6 @@
       "pseudocode": ""
     },
     {
-      "id": "69f512d52c75478e",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/bin/busybox",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ video-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "147dc468f147150d",
-      "title": "Cross-binary: getenv() in busybox may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/bin/busybox",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/bin/busybox",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ busybox",
-            "normalize_profile @ busybox",
-            "format_event @ lighttpd (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "5421a0f4e1dedc48",
-      "title": "Cross-binary: getenv() in video-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ video-agent",
-            "normalize_profile @ video-agent",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "d189249cba869095",
-      "title": "Cross-binary: getenv() in video-agent may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/video-agent",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ video-agent",
-            "normalize_profile @ video-agent",
-            "format_event @ lighttpd (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "8da8ff31b78af380",
-      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ lighttpd",
-            "normalize_profile @ lighttpd",
-            "format_event @ busybox (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "8c5ec0444e9a050a",
-      "title": "Cross-binary: getenv() in lighttpd may reach printf()",
-      "vuln_class": "format_string",
-      "severity": "medium",
-      "confidence": 0.45,
-      "component": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-      "rule": "cross-binary-taint",
-      "description": "Untrusted data from getenv() enters review_request_path and can reach sink printf() in another binary via the global call graph. Heuristic; verify the argument actually flows across the boundary.",
-      "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
-          "function": "review_request_path",
-          "address": 66848,
-          "snippet": "getenv() in review_request_path -> ... -> printf() across binaries",
-          "taint_path": [
-            "getenv()",
-            "review_request_path @ lighttpd",
-            "normalize_profile @ lighttpd",
-            "format_event @ video-agent (cross)",
-            "printf()"
-          ]
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
       "id": "bff487f5b4c66028",
       "title": "WPS enabled in config",
       "vuln_class": "weak_wifi_config",
@@ -1990,14 +1596,14 @@
       "pseudocode": ""
     },
     {
-      "id": "08ea03946fd9ccfe",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "b9c2a2b7d600b427",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-lumen-baseline/bin/busybox",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2013,14 +1619,14 @@
       "pseudocode": ""
     },
     {
-      "id": "8b99c5a7c2a5a547",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "8109d907aec4b611",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-lumen-baseline/usr/sbin/video-agent",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2036,14 +1642,14 @@
       "pseudocode": ""
     },
     {
-      "id": "eecac2c33da7857f",
-      "title": "Call to unsafe function printf() in format_event",
+      "id": "5a9d48a1cab16510",
+      "title": "Review call to printf() in format_event",
       "vuln_class": "format_string",
       "severity": "low",
       "confidence": 0.8,
       "component": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
       "rule": "unsafe-api",
-      "description": "printf: format-string risk if arg is attacker-controlled.",
+      "description": "printf: format-string risk if arg is attacker-controlled. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -2248,13 +1854,12 @@
     {
       "path": "samples/sample-lumen-baseline/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "size": 127,
+      "md5": "26f9c51037ddfa09e00d122404b1aacf",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8080",
-        "/usr/sbin/dropbear -p 2222"
+        "# Educational startup configuration; never executed by the recorder.",
+        "/usr/sbin/lighttpd -f /etc/config/lighttpd.conf"
       ]
     },
     {
@@ -2788,7 +2393,7 @@
     "init_scripts": [
       {
         "path": "samples/sample-lumen-baseline/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\n/usr/sbin/lighttpd -f /etc/config/lighttpd.conf\n",
         "truncated": false
       }
     ],
@@ -2802,42 +2407,41 @@
       "binary_path": "samples/sample-lumen-baseline/usr/sbin/lighttpd",
       "version": "1.4.76",
       "ports": [
-        80,
-        443
+        8080
       ],
-      "port_source": "default",
+      "port_source": "config",
       "confidence": 0.95
     }
   ],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:20.975974+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:20:59.514450+00:00",
   "kernel_version": "",
   "arch_summary": "arm",
   "endian_summary": "little",
   "file_count": 17,
-  "firmware_size": 210050,
+  "firmware_size": 210052,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/usr",
       "bytes": 139450,
-      "pct": 66.38895501071174
+      "pct": 66.38832289147449
     },
     {
       "name": "/bin",
       "bytes": 69380,
-      "pct": 33.030230897405374
+      "pct": 33.029916401652926
     },
     {
       "name": "/etc",
-      "bytes": 923,
-      "pct": 0.4394191859081171
+      "bytes": 925,
+      "pct": 0.4403671471826024
     },
     {
       "name": "/www",
       "bytes": 297,
-      "pct": 0.14139490597476792
+      "pct": 0.14139355968998152
     }
   ],
   "dir_chart_renderer": "",
@@ -2846,7 +2450,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

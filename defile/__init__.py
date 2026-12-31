@@ -1,13 +1,9 @@
 """defile — automated IoT firmware binary analysis core.
 
-First iteration scope (per requirements doc): binary reverse engineering (FR-RE)
-and vulnerability discovery (FR-VUL). Ingestion/extraction (FR-ING/FR-EXT) are
-assumed to have already produced extracted artifacts on disk; this core analyzes
-the binaries within them.
-
-Design: Python analysis core wrapping existing tooling (capstone, pyelftools,
-binutils). A separate service/orchestration layer (Go) is intended to drive this
-core for batch/corpus work — see README.
+The Python core analyzes ELF binaries and extracted filesystems, produces static
+investigation leads and exports structured evidence. The authenticated Go service
+orchestrates jobs and the browser workbench; optional Moria handles extraction.
+See README and CAPABILITIES.md for implemented scope and verification limits.
 """
 
-__version__ = "2.8.0+defile.2"
+__version__ = "2.8.0+defile.3"

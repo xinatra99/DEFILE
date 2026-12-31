@@ -102,7 +102,7 @@ def load_elf(path: str, max_strings: int = 5000) -> BinaryInfo:
         info.bits = elf.elfclass
         info.endian = _ENDIAN.get(elf.header["e_ident"]["EI_DATA"], "")
         info.arch = _MACHINE.get(elf["e_machine"], elf["e_machine"])
-        info.is_library = elf["e_type"] == "ET_DYN" and not _has_entry_main(elf)
+        info.is_library = elf["e_type"] == "ET_DYN" and not _is_pie_elf(elf)
         info.abi = _abi(elf)
 
         imports, exports = _symbols(elf)
@@ -118,12 +118,15 @@ def load_elf(path: str, max_strings: int = 5000) -> BinaryInfo:
     return info
 
 
-def _has_entry_main(elf: ELFFile) -> bool:
-    # Heuristic: ET_DYN with a defined `main` is a PIE executable, not a lib.
-    for sec in elf.iter_sections():
-        if isinstance(sec, SymbolTableSection):
-            for sym in sec.iter_symbols():
-                if sym.name == "main" and sym["st_shndx"] != "SHN_UNDEF":
+def _is_pie_elf(elf: ELFFile) -> bool:
+    # A stripped PIE may have no main symbol, while a shared object can export
+    # one. Use the interpreter segment or the explicit DF_1_PIE dynamic flag.
+    if any(segment["p_type"] == "PT_INTERP" for segment in elf.iter_segments()):
+        return True
+    for section in elf.iter_sections():
+        if isinstance(section, DynamicSection):
+            for tag in section.iter_tags():
+                if tag.entry.d_tag == "DT_FLAGS_1" and int(tag.entry.d_val) & 0x08000000:
                     return True
     return False
 

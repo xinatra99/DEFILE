@@ -8,18 +8,24 @@ implementation, vendor firmware, executable or usable credential is distributed.
 
 | Scenario | Compiled ELF variant | Binaries | Heuristic findings |
 |---|---|---:|---:|
-| Forge industrial gateway · baseline | AArch64 | 4 | 57 |
-| Forge industrial gateway · hardened | AArch64 | 4 | 28 |
-| Kestrel router · baseline | MIPS32 LE | 3 | 21 |
-| Kestrel router · hardened | MIPS32 LE | 3 | 7 |
-| Lumen camera · baseline | ARMv7 | 3 | 42 |
-| Lumen camera · hardened | ARMv7 | 3 | 19 |
-| Relay telemetry hub · Thumb-2 | Thumb-2 | 3 | 42 |
-| Harbor edge appliance · baseline | x86_64 | 4 | 58 |
-| Harbor edge appliance · hardened | x86_64 | 4 | 28 |
-| Drift recovery image · MIPS BE | MIPS32 BE | 2 | 20 |
-| Atlas fleet bundle · mixed architectures | Mixed | 6 | 60 |
-| Vista advisory review · conditional exposure | x86_64 | 3 | 41 |
+| Forge industrial gateway · baseline | AArch64 | 4 | 30 |
+| Forge industrial gateway · hardened | AArch64 | 4 | 13 |
+| Kestrel router · baseline | MIPS32 LE | 3 | 19 |
+| Kestrel router · hardened | MIPS32 LE | 3 | 5 |
+| Lumen camera · baseline | ARMv7 | 3 | 28 |
+| Lumen camera · hardened | ARMv7 | 3 | 11 |
+| Relay telemetry hub · Thumb-2 | Thumb-2 | 3 | 27 |
+| Harbor edge appliance · baseline | x86_64 | 4 | 31 |
+| Harbor edge appliance · hardened | x86_64 | 4 | 13 |
+| Drift recovery image · MIPS BE | MIPS32 BE | 2 | 18 |
+| Atlas fleet bundle · mixed architectures | Mixed | 6 | 34 |
+| Vista advisory review · conditional exposure | x86_64 | 3 | 26 |
+
+Counts above were regenerated with engine `2.8.0+defile.3` after the
+[correctness audit](../AUDIT.md). Lower counts reflect corrected false positives,
+not manually suppressed findings. The scenarios share authored C source with
+compile-time variants; their diversity is in architecture, configuration and
+investigation tasks, rather than independent vendor implementations.
 
 Four baseline/hardened pairs show changes in API patterns, permissions, scripts and
 configuration. Remaining findings and version correlations stay visible. The mixed

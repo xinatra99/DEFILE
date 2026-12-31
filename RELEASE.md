@@ -18,7 +18,21 @@ The release build uses Node.js **24.x**, `npm ci --ignore-scripts`,
 `npm run build`, and output **dist/live**. No npm dependencies or build secrets
 are required. No hosting/domain configuration change is needed for this audit.
 
-The audited DEFILE release is commit `2ecaa11c6d6d013a9cf63562d072bb84ab1abe7e`.
+## Current correctness audit — 2026-12-31
+
+Engine `2.8.0+defile.3` corrects false cross-binary paths, command-provider
+classification, PIE/NX metadata, configured service ports, CVE bounds, Live
+comparison and SBOM references. All 15 analysis recordings and their exports were
+regenerated. Verification: **83 Python passed, 6 skipped; 102 Go test results
+passed, build/vet passed; 38 JavaScript passed; Live build/privacy check passed;
+15 CycloneDX 1.5 SBOMs schema/reference checks passed**. Exact scope and remaining
+limits are in [AUDIT.md](AUDIT.md).
+
+The following clean-install report is historical release evidence. Its tool
+versions and narrower results describe that run, rather than a new clean install
+of the current engine.
+
+The earlier audited DEFILE release is commit `2ecaa11c6d6d013a9cf63562d072bb84ab1abe7e`.
 The [capabilities guide](CAPABILITIES.md) maps current features to their source,
 verification evidence and limitations. Release commits and subsequent documentation
 changes are identified by Git history.

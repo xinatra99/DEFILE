@@ -11,12 +11,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -148,12 +148,12 @@
       "bits": 32,
       "abi": "sysv",
       "libc": "",
-      "is_library": false,
+      "is_library": true,
       "mitigations": {
         "nx": true,
         "canary": false,
         "relro": "none",
-        "pie": true,
+        "pie": false,
         "fortify": false,
         "stripped": false
       },
@@ -299,8 +299,8 @@
       "path": "samples/sample-drift-recovery/etc/init.d/S20management",
       "kind": "shell",
       "findings": 0,
-      "sha256": "6fb426f1560328d6e38376226b9f3c7997c72ad44ab3800277fa87b3ee17e30b",
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e"
+      "sha256": "e4e26569ff8682848712aeafe0447d28fb467b286cf7920ae893bff4b053e619",
+      "md5": "52b84562f7fab792b3428a27a2f429d3"
     },
     {
       "path": "samples/sample-drift-recovery/www/status.php",
@@ -424,52 +424,6 @@
       "pseudocode": ""
     },
     {
-      "id": "3c126fb7d81a0a0b",
-      "title": "passwd: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/passwd",
-      "rule": "non-busybox-command",
-      "description": "/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-drift-recovery/etc/passwd",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
-      "id": "8894a3ac5484733c",
-      "title": "dropbear: standalone binary shadows busybox applet",
-      "vuln_class": "suspected_backdoor",
-      "severity": "high",
-      "confidence": 0.65,
-      "component": "/etc/config/dropbear",
-      "rule": "non-busybox-command",
-      "description": "/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.",
-      "remediation": "Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.",
-      "cve_ids": [],
-      "evidence": [
-        {
-          "binary": "samples/sample-drift-recovery/etc/config/dropbear",
-          "function": "",
-          "address": 0,
-          "snippet": "",
-          "taint_path": []
-        }
-      ],
-      "triage": "new",
-      "pseudocode": ""
-    },
-    {
       "id": "a8e1c023ab050650",
       "title": "Hardcoded credential (admin_password)",
       "vuln_class": "hardcoded_credential",
@@ -541,14 +495,14 @@
       "pseudocode": ""
     },
     {
-      "id": "5a9d8a67749c88cb",
-      "title": "Imports unsafe function strcpy()",
+      "id": "0503146e6e3d2f79",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-drift-recovery/sbin/recovery-agent",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -564,14 +518,14 @@
       "pseudocode": ""
     },
     {
-      "id": "ad8e2bd81545c2fd",
-      "title": "Imports unsafe function strcpy()",
+      "id": "4a42eba9ef3c8fbb",
+      "title": "Imported API requires review: strcpy()",
       "vuln_class": "buffer_overflow",
       "severity": "medium",
       "confidence": 0.4,
       "component": "samples/sample-drift-recovery/bin/busybox",
       "rule": "unsafe-api:import",
-      "description": "strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.",
+      "description": "strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.",
       "cve_ids": [],
       "evidence": [
@@ -750,14 +704,14 @@
       "pseudocode": ""
     },
     {
-      "id": "0257282373805adb",
-      "title": "Imports unsafe function printf()",
+      "id": "45f1c185921a1dd8",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-drift-recovery/sbin/recovery-agent",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -773,14 +727,14 @@
       "pseudocode": ""
     },
     {
-      "id": "f2251f1180a81d13",
-      "title": "Imports unsafe function printf()",
+      "id": "783f6ec0e8f0c2bc",
+      "title": "Imported API requires review: printf()",
       "vuln_class": "format_string",
       "severity": "info",
       "confidence": 0.4,
       "component": "samples/sample-drift-recovery/bin/busybox",
       "rule": "unsafe-api:import",
-      "description": "printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.",
+      "description": "printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.",
       "remediation": "Pass a constant format string; never let untrusted data be the format argument.",
       "cve_ids": [],
       "evidence": [
@@ -886,13 +840,12 @@
     {
       "path": "samples/sample-drift-recovery/etc/init.d/S20management",
       "kind": "script",
-      "size": 125,
-      "md5": "451e33bcf351ca2eb1f82a8a6638997e",
+      "size": 129,
+      "md5": "52b84562f7fab792b3428a27a2f429d3",
       "strings": [
         "#!/bin/sh",
-        "# Educational startup script; recording does not execute it.",
-        "/usr/sbin/lighttpd -p 8080",
-        "/usr/sbin/dropbear -p 2222"
+        "# Educational startup configuration; never executed by the recorder.",
+        "printf \"%s\\n\" \"No daemon startup in this fixture\""
       ]
     },
     {
@@ -1411,7 +1364,7 @@
       },
       {
         "path": "samples/sample-drift-recovery/etc/init.d/S20management",
-        "content": "#!/bin/sh\n# Educational startup script; recording does not execute it.\n/usr/sbin/lighttpd -p 8080\n/usr/sbin/dropbear -p 2222\n",
+        "content": "#!/bin/sh\n# Educational startup configuration; never executed by the recorder.\nprintf \"%s\\n\" \"No daemon startup in this fixture\"\n",
         "truncated": false
       }
     ],
@@ -1419,40 +1372,40 @@
     "truncated_init": false
   },
   "services": [],
-  "tool_version": "2.8.0+defile.2",
-  "generated_at": "2026-12-31T11:46:25.056332+00:00",
+  "tool_version": "2.8.0+defile.3",
+  "generated_at": "2026-12-31T13:21:05.214807+00:00",
   "kernel_version": "",
   "arch_summary": "mips",
   "endian_summary": "big",
   "file_count": 17,
-  "firmware_size": 9046,
+  "firmware_size": 9050,
   "cert_count": 0,
   "rsa_cert_count": 0,
   "dir_breakdown": [
     {
       "name": "/bin",
       "bytes": 3488,
-      "pct": 38.55847888569534
+      "pct": 38.5414364640884
     },
     {
       "name": "/sbin",
       "bytes": 3456,
-      "pct": 38.20473137298253
+      "pct": 38.1878453038674
     },
     {
       "name": "/etc",
-      "bytes": 1100,
-      "pct": 12.160070749502543
+      "bytes": 1104,
+      "pct": 12.19889502762431
     },
     {
       "name": "/usr",
       "bytes": 705,
-      "pct": 7.793499889453901
+      "pct": 7.790055248618785
     },
     {
       "name": "/www",
       "bytes": 297,
-      "pct": 3.2832191023656865
+      "pct": 3.281767955801105
     }
   ],
   "dir_chart_renderer": "",
@@ -1461,7 +1414,7 @@
     "educational_fixture": true,
     "synthetic_version_banners": true,
     "notice": "Recorded engine heuristics over project-authored fixtures. Component banners and applet names are synthetic; third-party software and CVE implementations are not bundled. A version match is not proof of applicability or exploitability.",
-    "cve_snapshot_sha256": "6595d3692494b58defa6cd3216a9473418cff54c12633f8179cbf708204499cb",
+    "cve_snapshot_sha256": "b104b3574f262cea5cf90bf39265c7b87745d14af0fb4f4961706c29bf1da63b",
     "cve_reviewed_at": "2026-12-31",
     "binaries_executed": false
   }

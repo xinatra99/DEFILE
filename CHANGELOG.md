@@ -1,5 +1,17 @@
 # Changelog
 
+## Correctness and public-evidence audit — 2026-12-31
+
+- Bump engine/package to `2.8.0+defile.3` and regenerate all 15 Live reports/exports.
+- Restrict cross-binary candidates to unresolved imports and compatible libraries.
+- Replace unsupported backdoor claims with bounded command-provider review.
+- Correct stripped PIE/library classification, unknown NX metadata and configured ports.
+- Deduplicate CVE SBOM entries and resolve unique component references.
+- Compare recovered function fingerprints in Live; clarify coarse comparison limits.
+- Support inclusive CVE bounds and distinguish priority, confidence and applicability.
+- Make recording checks portable to ordinary Linux directories.
+- Record current tests and remaining limits in [AUDIT.md](AUDIT.md).
+
 ## DEFILE project documentation
 
 - Present DEFILE as Austin BC's personal firmware security engineering project.

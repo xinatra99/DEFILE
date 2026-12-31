@@ -2,7 +2,7 @@
 
 # Firmware analysis report: samples/sample-original
 
-*Generated 2026-11-19T06:50:03.438559+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:20:48.596227+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
@@ -37,15 +37,15 @@ OpenSSL 1.0.1f
 
 **Remediation:** Upgrade openssl to a fixed release.
 
-### 2. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 2. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-original/bin/probe`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `60871fcc3f21a5c1` (triage: new)  
+- **Finding ID:** `fc95713bd05be1fd` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-original/bin/probe` @ `sample_copy` `0x40117d`:
 

@@ -40,6 +40,11 @@ html=html.replaceAll("'Decompiled pseudocode (Ghidra)'","'Illustrative pseudocod
 html=html.replace("'Ghidra is not installed on this server.'","'Live decompilation is unavailable in this public demo.'");
 html=html.replace("vulnDBCoverage?.available ? 'cve-bin-tool: available' : 'cve-bin-tool: unavailable (missing or disabled)'","'Recorded checker catalogue · no live scanner'");
 html=html.replace("'CVE entries in the local synced database'","'Live synchronization unavailable in demo'");
+html=html.replace('class="chip" :class="vulnDBCoverage?.available ? \'ok\' : \'bad\'"','class="chip neutral"');
+html=html.replace("vulnDBCoverage?.available && vulnDBCoverage.checkers?.length","vulnDBCoverage?.checkers?.length");
+html=html.replace("'Show covered component checkers'","'Show recorded checker names (not advisory coverage)'");
+html=html.replaceAll("'components covered'","'recorded checker names'");
+html=html.replace("<th x-text=\"'Severity'\"></th><th x-text=\"'Affected versions'\"></th>","<th>Review priority</th><th x-text=\"'Affected versions'\"></th>");
 html=html.replace("'Too many to list individually (often 10,000s–100,000s per source) — matched against your scan\\u0027s actual components instead of browsed here.'","'The checker catalogue is recorded. No live synchronization or comprehensive component matching occurs in this static edition.'");
 html=html.replace("'AI-assisted triage over this job\\u0027s findings — pick a configured provider and run an on-demand analysis. The AI only ever reads findings already computed by the scan; it does not re-scan the firmware.'","'Explore an illustrative investigation response written for this sample. Supporting findings are real engine output; no provider is configured or contacted.'");
 html=html.replace("'Extracted regions'","'Recorded extracted regions'");

@@ -1,30 +1,12 @@
-"""Non-busybox command detector (suspected backdoor signal).
+"""Low-priority inventory review for alternate BusyBox command providers.
 
-Embedded Linux firmware conventionally implements most standard utilities
-(ls, ps, ifconfig, telnetd, sh, ...) as symlinks into a single busybox
-multi-call binary rather than as separate standalone executables -- this is
-almost always true whenever busybox is present at all, since duplicating each
-applet as its own binary would waste the flash space the toolchain is
-specifically trying to save. A standalone, non-symlink binary that
-nonetheless implements one of these conventionally-busybox-provided command
-names is therefore a real anomaly worth surfacing: either a legitimate (if
-unusual) separately-built utility, or -- the case this exists to catch --
-something planted to shadow/replace the expected implementation. Dropping a
-standalone `/bin/login` or `/usr/sbin/telnetd` that authenticates however the
-attacker likes, alongside or instead of the busybox-provided one, is a
-well-known IoT backdoor technique.
+Mixed BusyBox and standalone utility installations are legitimate. This rule
+locates alternate providers of known applet names in bin/sbin directories; it
+does not establish a backdoor, tampering or even that an applet was compiled in.
+Configuration files and ordinary separate SSH implementations are excluded.
 
-This only fires when busybox itself is present somewhere in the same tree --
-without it, "should be a busybox symlink" doesn't apply, and flagging every
-standalone coreutils build in a non-busybox rootfs would be pure noise.
-
-Symlinks are checked by their literal link-target text (os.readlink), never
-resolved with os.path.realpath: an extracted firmware tree isn't a chroot, so
-an absolute symlink (e.g. "/bin/busybox", valid on the real device root)
-would otherwise resolve against *this host's* filesystem instead of the
-extracted tree -- the same reason every other scanner in this codebase
-(inventory/secrets.py, scripts/shell.py, scripts/langs.py) skips symlinks
-outright rather than following them.
+Symlink targets are inspected as text, never resolved against the analysis host.
+The public function name is retained for compatibility with existing callers.
 """
 
 from __future__ import annotations
@@ -33,6 +15,7 @@ import os
 import stat
 
 from ..loader import is_elf
+from ..inventory.busybox_audit import REFERENCE_APPLETS
 from ..model import Finding, Evidence, Severity
 
 RULE = "non-busybox-command"
@@ -42,8 +25,8 @@ RULE = "non-busybox-command"
 # silently take over the name. Not exhaustive -- busybox ships ~400 applets --
 # just the common, security-relevant subset likely to appear in IoT firmware.
 _HIGH_RISK_APPLETS = {
-    "login", "sh", "ash", "bash", "sshd", "telnetd", "ftpd", "httpd",
-    "passwd", "su", "adduser", "useradd", "inetd", "dropbear",
+    "login", "sh", "ash", "telnetd", "ftpd", "httpd",
+    "passwd", "su", "adduser", "inetd",
 }
 _APPLETS = _HIGH_RISK_APPLETS | {
     "ls", "cat", "ps", "mount", "umount", "ifconfig", "route", "ping",
@@ -72,13 +55,18 @@ def scan_backdoors(target: str, max_entries: int = 200000) -> list[Finding]:
                 break
             n += 1
             path = os.path.join(root, f)
+            # /etc/passwd and /etc/config/dropbear are configuration evidence,
+            # not executable command providers. Restrict this inventory heuristic
+            # to command directories and names BusyBox can actually provide.
+            if os.path.basename(root) not in ("bin", "sbin"):
+                continue
             if f == "busybox":
                 try:
-                    if not stat.S_ISLNK(os.lstat(path).st_mode):
+                    if not stat.S_ISLNK(os.lstat(path).st_mode) and is_elf(path):
                         has_busybox = True
                 except OSError:
                     pass
-            elif f in _APPLETS:
+            elif f in _APPLETS and f in REFERENCE_APPLETS:
                 candidates.append(path)
         if n >= max_entries:
             break
@@ -102,6 +90,17 @@ def scan_backdoors(target: str, max_entries: int = 200000) -> list[Finding]:
             continue
         if not stat.S_ISREG(st.st_mode):
             continue
+        if not is_elf(path):
+            # Executable scripts can also be alternate command providers. A
+            # non-executable text file or an empty placeholder cannot.
+            if not st.st_mode & 0o111:
+                continue
+            try:
+                with open(path, "rb") as stream:
+                    if not stream.read(2) == b"#!":
+                        continue
+            except OSError:
+                continue
         out.append(_mk(path, target, symlink_target=None))
     return out
 
@@ -112,27 +111,27 @@ def _mk(path: str, target: str, symlink_target: str | None) -> Finding:
     high_risk = base in _HIGH_RISK_APPLETS
 
     if symlink_target is not None:
-        sev, conf = Severity.LOW, 0.4
-        title = f"{base}: symlink bypasses busybox"
+        sev, conf = Severity.LOW, 0.35
+        title = f"{base}: alternate command-provider link"
         desc = (f"{rel} is a symlink to '{symlink_target}', not busybox, even though "
                 "busybox is present and conventionally provides this command. Could be "
                 "an intentional alternate provider, or worth reviewing.")
     else:
         elf = is_elf(path)
-        sev = Severity.HIGH if high_risk else Severity.MEDIUM
-        conf = 0.65 if high_risk else 0.45
-        title = f"{base}: standalone binary shadows busybox applet"
+        sev = Severity.LOW
+        conf = 0.35
+        title = f"{base}: standalone command provider requires review"
         desc = (f"{rel} is a standalone {'ELF binary' if elf else 'file'} implementing "
                 f"'{base}', a command busybox (present in this firmware) conventionally "
                 "provides via symlink. This deviates from the expected pattern"
                 + (" for a security-sensitive command" if high_risk else "")
-                + " and may indicate a planted replacement (backdoor) rather than a "
-                  "legitimate separately-built utility.")
+                + ". Mixed BusyBox/standalone installations are legitimate; this "
+                  "inventory difference alone is not evidence of a backdoor.")
 
     f = Finding(
         id="",
         title=title,
-        vuln_class="suspected_backdoor",
+        vuln_class="command_provider_review",
         severity=sev,
         confidence=conf,
         component=rel,

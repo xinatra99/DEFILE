@@ -1378,10 +1378,11 @@ function app() {
       for (const [component, entries] of Object.entries(this.vulnDB?.curated || {})) {
         for (const e of (entries || [])) {
           const versionText = e.affected_text || (e.versions ? e.versions.join(", ")
-            : [e.version_ge ? `>= ${e.version_ge}` : "", e.version_lt ? `< ${e.version_lt}` : ""].filter(Boolean).join(", "));
+            : [e.version_ge ? `>= ${e.version_ge}` : "", e.version_lt ? `< ${e.version_lt}` : "", e.version_le ? `<= ${e.version_le}` : ""].filter(Boolean).join(", "));
           rows.push({component, cve: e.cve, severity: e.severity, summary: e.summary, versionText,
             applicability: e.applicability || '', referenceOnly: !!e.reference_only,
-            reviewedAt: e.reviewed_at || '', sourceUpdatedAt: e.source_updated_at || '', sources: e.sources || []});
+            reviewedAt: e.reviewed_at || '', sourceUpdatedAt: e.source_updated_at || '', sources: e.sources || [],
+            priorityBasis: e.priority_basis || 'Curated review priority; not a CVSS score'});
         }
       }
       rows.sort((a, b) => a.component.localeCompare(b.component) || b.cve.localeCompare(a.cve));

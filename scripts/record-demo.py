@@ -1,5 +1,6 @@
 """Record real engine results; sanitize and export public data. Run under Linux/WSL."""
 from pathlib import Path
+from _recording_workspace import ensure_posix_workspace
 from collections import Counter
 import dataclasses,datetime,hashlib,json,os,re,shutil,subprocess,sys,tarfile
 
@@ -7,12 +8,15 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 os.environ['DEFILE_DISABLE_CVE_BIN_TOOL']='1'
 from defile.pipeline import analyze
+from defile import __version__
 from defile.report.json_report import to_json_str
 from defile.report.markdown_report import render_markdown
 from defile.report.sbom import render_cyclonedx
 from defile.report.piechart import render_dir_pie_chart
 
-WORK=ROOT/'.tools/local-runtime/live-recording';WORK.mkdir(parents=True,exist_ok=True)
+WORK=ROOT/'.tools/local-runtime/live-recording'
+ensure_posix_workspace(WORK.parent)
+WORK.mkdir(parents=True,exist_ok=True)
 OUT=ROOT/'demo/data';OUT.mkdir(parents=True,exist_ok=True)
 reports={};jobs=[];previews={};manifests=[]
 def clean(value,source,public):
@@ -97,7 +101,7 @@ jobs.append(timeline)
 
 archive=WORK/'educational-firmware.tar.gz'
 with tarfile.open(archive,'w:gz') as t:t.add(source,arcname='rootfs')
-from defile.ingest import identify_and_extract
+from defile.ingest import identify_and_extract, moria_version
 regions=identify_and_extract(str(archive),str(WORK/'extraction'))
 if dataclasses.is_dataclass(regions):regions=dataclasses.asdict(regions)
 if not isinstance(regions,(dict,list)):regions=json.loads(json.dumps(regions,default=lambda x:dataclasses.asdict(x)))
@@ -110,6 +114,6 @@ jobs.append(dict(id='sample-extraction',target='samples/educational-firmware.tar
 from defile.vuln.cve import load_db
 from defile.vuln.cve_bin_tool import list_checkers
 references=json.loads((ROOT/'demo/curated-cves.json').read_text())
-data=dict(schema=1,engine_version=first.get('analyzer_version','2.8.0+defile.2'),jobs=jobs,reports=reports,previews=previews,vulndb={'curated':references['curated'],'source_references':references['sources'],'cve_bin_tool':{'available':True,'demo_preview':True,'checkers':list_checkers(),'checker_count':len(list_checkers()),'data_sources':['Bundled curated references'],'cve_counts':{},'cve_count_total':0}})
+data=dict(schema=1,engine_version=__version__,jobs=jobs,reports=reports,previews=previews,vulndb={'curated':references['curated'],'source_references':references['sources'],'cve_bin_tool':{'available':False,'recorded_catalogue':True,'demo_preview':True,'checkers':list_checkers(),'checker_count':len(list_checkers()),'data_sources':['Recorded checker catalogue; no feed coverage claim'],'cve_counts':{},'cve_count_total':0}})
 (OUT/'data.json').write_text(json.dumps(data,indent=2)+'\n')
-(OUT/'manifest.json').write_text(json.dumps({'samples':manifests,'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'timeline':'Presentation of actual completed events, labelled Recorded in the static edition. No live work is simulated.','extraction_regions':len(entries),'redactions':['Private absolute path prefixes replaced with samples/...','Finding IDs re-keyed from sanitized content'],'distribution':'No compiled executables, private runtime, credentials or third-party libraries are included in Live.'},indent=2)+'\n')
+(OUT/'manifest.json').write_text(json.dumps({'samples':manifests,'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'timeline':'Presentation of actual completed events, labelled Recorded in the static edition. No live work is simulated.','extraction_tool':{'name':'moria','version':moria_version()},'extraction_regions':len(entries),'redactions':['Private absolute path prefixes replaced with samples/...','Finding IDs re-keyed from sanitized content'],'distribution':'No compiled executables, private runtime, credentials or third-party libraries are included in Live.'},indent=2)+'\n')

@@ -2,21 +2,21 @@
 
 # Firmware analysis report: samples/sample-kestrel-baseline
 
-*Generated 2026-12-31T11:46:19.618488+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:20:58.038048+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
 - Binaries analyzed: **3**
-- Findings: **21** (critical 0, high 8, medium 6, low 3)
+- Findings: **19** (critical 0, high 6, medium 6, low 3)
 - Known CVEs correlated: CVE-2025-46394, CVE-2026-76014
 
 ## Binaries
 
 | Path | Arch | Bits | Endian | NX | Canary | RELRO | PIE | Stripped |
 |------|------|------|--------|----|--------|-------|-----|----------|
-| `samples/sample-kestrel-baseline/bin/busybox` | mips | 32 | little | yes | **no** | none | yes | **no** |
-| `samples/sample-kestrel-baseline/usr/sbin/lighttpd` | mips | 32 | little | yes | **no** | none | yes | **no** |
-| `samples/sample-kestrel-baseline/usr/sbin/route-agent` | mips | 32 | little | yes | **no** | none | yes | **no** |
+| `samples/sample-kestrel-baseline/bin/busybox` | mips | 32 | little | yes | **no** | none | **no** | **no** |
+| `samples/sample-kestrel-baseline/usr/sbin/lighttpd` | mips | 32 | little | yes | **no** | none | **no** | **no** |
+| `samples/sample-kestrel-baseline/usr/sbin/route-agent` | mips | 32 | little | yes | **no** | none | **no** | **no** |
 
 ## Findings
 
@@ -92,35 +92,7 @@ os.system(command)
 
 **Remediation:** Validate/allowlist inputs; avoid eval and shell interpolation; use parameterized/argument-vector APIs; for includes use a fixed allowlist of paths.
 
-### 5. [HIGH] passwd: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/passwd`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `a55c05d499439835` (triage: new)  
-
-/etc/passwd is a standalone file implementing 'passwd', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-kestrel-baseline/etc/passwd` @ `(module)`:
-
-**Remediation:** Verify /etc/passwd's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 6. [HIGH] dropbear: standalone binary shadows busybox applet
-
-- **Class:** suspected_backdoor  
-- **Confidence:** 65%  
-- **Component:** `/etc/config/dropbear`  
-- **Rule:** `non-busybox-command`  
-- **Finding ID:** `336c1f9d40d71265` (triage: new)  
-
-/etc/config/dropbear is a standalone file implementing 'dropbear', a command busybox (present in this firmware) conventionally provides via symlink. This deviates from the expected pattern for a security-sensitive command and may indicate a planted replacement (backdoor) rather than a legitimate separately-built utility.
-
-Evidence — `samples/sample-kestrel-baseline/etc/config/dropbear` @ `(module)`:
-
-**Remediation:** Verify /etc/config/dropbear's provenance and behavior; if unintended, remove it and restore the busybox symlink.
-
-### 7. [HIGH] Hardcoded credential (admin_password)
+### 5. [HIGH] Hardcoded credential (admin_password)
 
 - **Class:** hardcoded_credential  
 - **Confidence:** 60%  
@@ -138,7 +110,7 @@ admin_password=DEM…RD (len 29)
 
 **Remediation:** Do not ship literal credentials; load from provisioned secure storage.
 
-### 8. [HIGH] Telnet service enabled in config
+### 6. [HIGH] Telnet service enabled in config
 
 - **Class:** insecure_service_enabled  
 - **Confidence:** 60%  
@@ -156,7 +128,7 @@ telnet_enable=1
 
 **Remediation:** Disable telnet; use SSH with key auth or a local-only management interface instead.
 
-### 9. [MEDIUM] busybox 1.30.1: CVE-2026-76014
+### 7. [MEDIUM] busybox 1.30.1: CVE-2026-76014
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -175,15 +147,15 @@ BusyBox v1.30.1
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 10. [MEDIUM] Imports unsafe function strcpy()
+### 8. [MEDIUM] Imported API requires review: strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 40%  
 - **Component:** `samples/sample-kestrel-baseline/bin/busybox`  
 - **Rule:** `unsafe-api:import`  
-- **Finding ID:** `d1e1747ec9d5f012` (triage: new)  
+- **Finding ID:** `3e1dadc1ba40a0b2` (triage: new)  
 
-strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.
+strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.
 
 Evidence — `samples/sample-kestrel-baseline/bin/busybox` @ `(module)`:
 
@@ -193,15 +165,15 @@ imports strcpy
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 11. [MEDIUM] Imports unsafe function strcpy()
+### 9. [MEDIUM] Imported API requires review: strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 40%  
 - **Component:** `samples/sample-kestrel-baseline/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api:import`  
-- **Finding ID:** `f1ea00a75110c782` (triage: new)  
+- **Finding ID:** `d7142d3eb9685d21` (triage: new)  
 
-strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.
+strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.
 
 Evidence — `samples/sample-kestrel-baseline/usr/sbin/lighttpd` @ `(module)`:
 
@@ -211,15 +183,15 @@ imports strcpy
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 12. [MEDIUM] Imports unsafe function strcpy()
+### 10. [MEDIUM] Imported API requires review: strcpy()
 
 - **Class:** buffer_overflow  
 - **Confidence:** 40%  
 - **Component:** `samples/sample-kestrel-baseline/usr/sbin/route-agent`  
 - **Rule:** `unsafe-api:import`  
-- **Finding ID:** `bf14d49817dfd193` (triage: new)  
+- **Finding ID:** `bdf94f8a2485b6ba` (triage: new)  
 
-strcpy is imported (unbounded copy into fixed buffer); call sites not resolved on this arch.
+strcpy is imported (unbounded string copy; verify destination capacity). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.
 
 Evidence — `samples/sample-kestrel-baseline/usr/sbin/route-agent` @ `(module)`:
 
@@ -229,7 +201,7 @@ imports strcpy
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 13. [MEDIUM] WPS enabled in config
+### 11. [MEDIUM] WPS enabled in config
 
 - **Class:** weak_wifi_config  
 - **Confidence:** 40%  
@@ -247,7 +219,7 @@ wps_enable=1
 
 **Remediation:** Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.
 
-### 14. [MEDIUM] WPS enabled in config
+### 12. [MEDIUM] WPS enabled in config
 
 - **Class:** weak_wifi_config  
 - **Confidence:** 40%  
@@ -265,7 +237,7 @@ option wps_enable '1'
 
 **Remediation:** Disable WPS; its PIN mechanism is brute-forceable and a common Wi-Fi compromise vector.
 
-### 15. [LOW] busybox 1.30.1: CVE-2025-46394
+### 13. [LOW] busybox 1.30.1: CVE-2025-46394
 
 - **Class:** known_cve  
 - **Confidence:** 70%  
@@ -284,7 +256,7 @@ BusyBox v1.30.1
 
 **Remediation:** Upgrade busybox to a fixed release.
 
-### 16. [LOW] Debug/verbose mode enabled in config
+### 14. [LOW] Debug/verbose mode enabled in config
 
 - **Class:** debug_mode_enabled  
 - **Confidence:** 40%  
@@ -302,7 +274,7 @@ debug_enable=1
 
 **Remediation:** Disable debug logging in production builds; it can leak internal state and credentials.
 
-### 17. [LOW] UPnP enabled in config
+### 15. [LOW] UPnP enabled in config
 
 - **Class:** expanded_attack_surface  
 - **Confidence:** 35%  
@@ -320,7 +292,7 @@ upnp_enable=1
 
 **Remediation:** Disable UPnP unless required; it lets LAN devices open arbitrary ports on the WAN side.
 
-### 18. [INFO] Startup/service script: S20management
+### 16. [INFO] Startup/service script: S20management
 
 - **Class:** init_script  
 - **Confidence:** 60%  
@@ -338,15 +310,15 @@ Evidence — `samples/sample-kestrel-baseline/etc/init.d/S20management` @ `(modu
 
 **Remediation:** Disable unnecessary services.
 
-### 19. [INFO] Imports unsafe function printf()
+### 17. [INFO] Imported API requires review: printf()
 
 - **Class:** format_string  
 - **Confidence:** 40%  
 - **Component:** `samples/sample-kestrel-baseline/bin/busybox`  
 - **Rule:** `unsafe-api:import`  
-- **Finding ID:** `4a5033eff07cdff2` (triage: new)  
+- **Finding ID:** `7dd79d5ebeae0b41` (triage: new)  
 
-printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.
+printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.
 
 Evidence — `samples/sample-kestrel-baseline/bin/busybox` @ `(module)`:
 
@@ -356,15 +328,15 @@ imports printf
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 20. [INFO] Imports unsafe function printf()
+### 18. [INFO] Imported API requires review: printf()
 
 - **Class:** format_string  
 - **Confidence:** 40%  
 - **Component:** `samples/sample-kestrel-baseline/usr/sbin/lighttpd`  
 - **Rule:** `unsafe-api:import`  
-- **Finding ID:** `febb1a67a13cadb2` (triage: new)  
+- **Finding ID:** `bef578f520142b0a` (triage: new)  
 
-printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.
+printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.
 
 Evidence — `samples/sample-kestrel-baseline/usr/sbin/lighttpd` @ `(module)`:
 
@@ -374,15 +346,15 @@ imports printf
 
 **Remediation:** Pass a constant format string; never let untrusted data be the format argument.
 
-### 21. [INFO] Imports unsafe function printf()
+### 19. [INFO] Imported API requires review: printf()
 
 - **Class:** format_string  
 - **Confidence:** 40%  
 - **Component:** `samples/sample-kestrel-baseline/usr/sbin/route-agent`  
 - **Rule:** `unsafe-api:import`  
-- **Finding ID:** `f7c782e7a64b2a9a` (triage: new)  
+- **Finding ID:** `20849a78f29f93a9` (triage: new)  
 
-printf is imported (format-string risk if arg is attacker-controlled); call sites not resolved on this arch.
+printf is imported (format-string risk if arg is attacker-controlled). No call-site evidence was resolved for this import; presence does not prove execution or a vulnerability.
 
 Evidence — `samples/sample-kestrel-baseline/usr/sbin/route-agent` @ `(module)`:
 

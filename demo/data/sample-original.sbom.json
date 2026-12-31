@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:a4ec214f-8355-4664-bc60-98a59472d52a",
+  "serialNumber": "urn:uuid:fd5a79e1-1554-4c96-9846-b0d7d824acb7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-19T06:50:03.738063+00:00",
+    "timestamp": "2026-12-31T13:20:48.850503+00:00",
     "tools": [
       {
         "vendor": "defile",
         "name": "defile",
-        "version": "2.8.0+defile.2"
+        "version": "2.8.0+defile.3"
       }
     ],
     "component": {
@@ -29,19 +29,43 @@
       "name": "openssl",
       "version": "1.0.1f",
       "bom-ref": "openssl@1.0.1f",
-      "purl": "pkg:generic/openssl@1.0.1f"
+      "purl": "pkg:generic/openssl@1.0.1f",
+      "properties": [
+        {
+          "name": "defile:identity:method",
+          "value": "heuristic-component-identification"
+        }
+      ]
     }
   ],
   "vulnerabilities": [
     {
       "id": "CVE-2014-0160",
-      "bom-ref": "openssl@1.0.1f",
+      "bom-ref": "vulnerability:CVE-2014-0160",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160"
+      },
       "ratings": [
         {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
           "severity": "critical"
         }
       ],
       "description": "Heartbleed: TLS heartbeat OOB read",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "25fe0de25498fb37"
+        }
+      ],
       "affects": [
         {
           "ref": "openssl@1.0.1f"
@@ -50,13 +74,31 @@
     },
     {
       "id": "CVE-2016-2107",
-      "bom-ref": "openssl@1.0.1f",
+      "bom-ref": "vulnerability:CVE-2016-2107",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-2107"
+      },
       "ratings": [
         {
+          "source": {
+            "name": "DEFILE detector priority"
+          },
+          "method": "other",
           "severity": "high"
         }
       ],
       "description": "OpenSSL AES-NI CBC padding oracle",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Heuristic correlation candidate; exact build, prerequisites and vendor patches require analyst validation. Review priority is not a CVSS score."
+      },
+      "properties": [
+        {
+          "name": "defile:finding:ids",
+          "value": "7ff0e3e86f767207"
+        }
+      ],
       "affects": [
         {
           "ref": "openssl@1.0.1f"

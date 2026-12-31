@@ -2,7 +2,7 @@
 
 # Firmware analysis report: samples/sample-corpus
 
-*Generated 2026-11-19T06:50:04.339493+00:00 by defile 2.8.0+defile.2*
+*Generated 2026-12-31T13:20:49.423825+00:00 by defile 2.8.0+defile.3*
 
 ## Executive summary
 
@@ -2037,15 +2037,15 @@ OpenSSL 1.0.1f
 
 **Remediation:** Upgrade openssl to a fixed release.
 
-### 102. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 102. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-026`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `2530a6c8bafaa619` (triage: new)  
+- **Finding ID:** `55e5a30e86ae332c` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-026` @ `sample_copy` `0x40117d`:
 
@@ -2055,15 +2055,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 103. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 103. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-085`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ba9b4ee347ec287b` (triage: new)  
+- **Finding ID:** `e426c000f7c2952d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-085` @ `sample_copy` `0x40117d`:
 
@@ -2073,15 +2073,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 104. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 104. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-038`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0dd1a52d87eb8a8a` (triage: new)  
+- **Finding ID:** `6e37e76439b8567d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-038` @ `sample_copy` `0x40117d`:
 
@@ -2091,15 +2091,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 105. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 105. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-027`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `062855ea869d97c4` (triage: new)  
+- **Finding ID:** `9d34abeb3edc395f` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-027` @ `sample_copy` `0x40117d`:
 
@@ -2109,15 +2109,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 106. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 106. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-022`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `d0cd985ab5cfdb1f` (triage: new)  
+- **Finding ID:** `d481e8451c24c8a2` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-022` @ `sample_copy` `0x40117d`:
 
@@ -2127,15 +2127,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 107. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 107. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-071`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ac6228222f458810` (triage: new)  
+- **Finding ID:** `e63d77d8753148c5` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-071` @ `sample_copy` `0x40117d`:
 
@@ -2145,15 +2145,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 108. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 108. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-015`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `92e3e9fab9c9b4be` (triage: new)  
+- **Finding ID:** `8d1030991a7325ea` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-015` @ `sample_copy` `0x40117d`:
 
@@ -2163,15 +2163,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 109. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 109. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-004`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `1642c4c0fa6815b1` (triage: new)  
+- **Finding ID:** `af932ea6311559dc` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-004` @ `sample_copy` `0x40117d`:
 
@@ -2181,15 +2181,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 110. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 110. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-064`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `c5283f998fc64392` (triage: new)  
+- **Finding ID:** `54fead78a8ec00f8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-064` @ `sample_copy` `0x40117d`:
 
@@ -2199,15 +2199,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 111. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 111. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-006`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `78f240beebcaf4ed` (triage: new)  
+- **Finding ID:** `f8fb19211d6b8fa2` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-006` @ `sample_copy` `0x40117d`:
 
@@ -2217,15 +2217,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 112. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 112. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-045`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `b0dac32bb04c8934` (triage: new)  
+- **Finding ID:** `2ffc3c425d9183f7` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-045` @ `sample_copy` `0x40117d`:
 
@@ -2235,15 +2235,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 113. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 113. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-089`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0b6c28a53ddc3363` (triage: new)  
+- **Finding ID:** `0afa67c94a5bba3d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-089` @ `sample_copy` `0x40117d`:
 
@@ -2253,15 +2253,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 114. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 114. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-090`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `2f82736b80fd2e93` (triage: new)  
+- **Finding ID:** `18ade878d2cc72a7` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-090` @ `sample_copy` `0x40117d`:
 
@@ -2271,15 +2271,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 115. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 115. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-012`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ed1ccd5adbd77a67` (triage: new)  
+- **Finding ID:** `df5a2ace0e2264cb` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-012` @ `sample_copy` `0x40117d`:
 
@@ -2289,15 +2289,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 116. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 116. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-043`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ca5a49aea70ef91b` (triage: new)  
+- **Finding ID:** `eac365e5f1305a7d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-043` @ `sample_copy` `0x40117d`:
 
@@ -2307,15 +2307,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 117. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 117. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-051`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `f971bad395f6cfd2` (triage: new)  
+- **Finding ID:** `d7dd451005685858` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-051` @ `sample_copy` `0x40117d`:
 
@@ -2325,15 +2325,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 118. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 118. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-070`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `e6d8e6002f881e79` (triage: new)  
+- **Finding ID:** `eeea09258d4c8d10` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-070` @ `sample_copy` `0x40117d`:
 
@@ -2343,15 +2343,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 119. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 119. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-060`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `816b63dda338c947` (triage: new)  
+- **Finding ID:** `bfa2e44b71a7ca9f` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-060` @ `sample_copy` `0x40117d`:
 
@@ -2361,15 +2361,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 120. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 120. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-061`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `b5dc7a200b44ce05` (triage: new)  
+- **Finding ID:** `68041d4d01d718ff` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-061` @ `sample_copy` `0x40117d`:
 
@@ -2379,15 +2379,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 121. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 121. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-016`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `38edb26d24eb75db` (triage: new)  
+- **Finding ID:** `76cf6502eb91b801` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-016` @ `sample_copy` `0x40117d`:
 
@@ -2397,15 +2397,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 122. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 122. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-049`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `721f5b24c410dde9` (triage: new)  
+- **Finding ID:** `204258aa6310121b` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-049` @ `sample_copy` `0x40117d`:
 
@@ -2415,15 +2415,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 123. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 123. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-058`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0342943abb6a0060` (triage: new)  
+- **Finding ID:** `20211d3a6bef7328` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-058` @ `sample_copy` `0x40117d`:
 
@@ -2433,15 +2433,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 124. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 124. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-098`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `b6559629cd5e3ec5` (triage: new)  
+- **Finding ID:** `d477f58af847ef79` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-098` @ `sample_copy` `0x40117d`:
 
@@ -2451,15 +2451,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 125. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 125. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-076`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4e83005b91bd8bbc` (triage: new)  
+- **Finding ID:** `6a218c50d46afe65` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-076` @ `sample_copy` `0x40117d`:
 
@@ -2469,15 +2469,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 126. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 126. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-011`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `493afda4a443a175` (triage: new)  
+- **Finding ID:** `c010eb5d9fe6896c` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-011` @ `sample_copy` `0x40117d`:
 
@@ -2487,15 +2487,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 127. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 127. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-034`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `3ee538c1527a8388` (triage: new)  
+- **Finding ID:** `2dab275e5d8a4675` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-034` @ `sample_copy` `0x40117d`:
 
@@ -2505,15 +2505,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 128. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 128. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-069`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `c666b3eb784be4d4` (triage: new)  
+- **Finding ID:** `b224cbb267f8a685` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-069` @ `sample_copy` `0x40117d`:
 
@@ -2523,15 +2523,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 129. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 129. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `47b270137d1e2ccb` (triage: new)  
+- **Finding ID:** `a1fdb0a1bb075c2b` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe` @ `sample_copy` `0x40117d`:
 
@@ -2541,15 +2541,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 130. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 130. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-024`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `1d16732d59f9968c` (triage: new)  
+- **Finding ID:** `c6d5c13665dd75d9` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-024` @ `sample_copy` `0x40117d`:
 
@@ -2559,15 +2559,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 131. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 131. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-009`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `1587d4a38c6ea00c` (triage: new)  
+- **Finding ID:** `e2c38cac0d692aac` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-009` @ `sample_copy` `0x40117d`:
 
@@ -2577,15 +2577,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 132. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 132. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-047`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ad6cd7ed270a8be2` (triage: new)  
+- **Finding ID:** `44e87a4dbb01b82e` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-047` @ `sample_copy` `0x40117d`:
 
@@ -2595,15 +2595,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 133. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 133. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-099`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `6d0d6409ac4439c3` (triage: new)  
+- **Finding ID:** `2950d383336cc89a` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-099` @ `sample_copy` `0x40117d`:
 
@@ -2613,15 +2613,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 134. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 134. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-018`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `00f6258aac4290fb` (triage: new)  
+- **Finding ID:** `b53e5c0dbd84e1a8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-018` @ `sample_copy` `0x40117d`:
 
@@ -2631,15 +2631,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 135. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 135. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-037`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4127ba834dd6458c` (triage: new)  
+- **Finding ID:** `93bd0bccf9548bb7` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-037` @ `sample_copy` `0x40117d`:
 
@@ -2649,15 +2649,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 136. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 136. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-072`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8755a483c9a85447` (triage: new)  
+- **Finding ID:** `0296ef181e7c048c` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-072` @ `sample_copy` `0x40117d`:
 
@@ -2667,15 +2667,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 137. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 137. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-053`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `7ebc459f92a3cc86` (triage: new)  
+- **Finding ID:** `61efb5ebd41647ea` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-053` @ `sample_copy` `0x40117d`:
 
@@ -2685,15 +2685,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 138. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 138. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-084`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `3fc04b5237f0a675` (triage: new)  
+- **Finding ID:** `819561cdd859d0c5` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-084` @ `sample_copy` `0x40117d`:
 
@@ -2703,15 +2703,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 139. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 139. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-075`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `6dbb00f494de0e09` (triage: new)  
+- **Finding ID:** `032bc4990d320894` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-075` @ `sample_copy` `0x40117d`:
 
@@ -2721,15 +2721,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 140. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 140. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-092`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0d6076c522995b59` (triage: new)  
+- **Finding ID:** `2c11801ab456b374` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-092` @ `sample_copy` `0x40117d`:
 
@@ -2739,15 +2739,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 141. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 141. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-091`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `dc4a0b470a3e9943` (triage: new)  
+- **Finding ID:** `bd43cb8a2627f058` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-091` @ `sample_copy` `0x40117d`:
 
@@ -2757,15 +2757,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 142. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 142. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-042`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8b659b76b106f507` (triage: new)  
+- **Finding ID:** `5ee201f456b63be6` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-042` @ `sample_copy` `0x40117d`:
 
@@ -2775,15 +2775,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 143. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 143. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-077`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `d444747619078b49` (triage: new)  
+- **Finding ID:** `95b00c9ad24892b0` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-077` @ `sample_copy` `0x40117d`:
 
@@ -2793,15 +2793,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 144. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 144. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-086`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `c4b4040462bfb597` (triage: new)  
+- **Finding ID:** `4a19b633d6366d9f` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-086` @ `sample_copy` `0x40117d`:
 
@@ -2811,15 +2811,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 145. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 145. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-097`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8c6feeec12bf9c52` (triage: new)  
+- **Finding ID:** `a44bcdfa535adcc1` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-097` @ `sample_copy` `0x40117d`:
 
@@ -2829,15 +2829,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 146. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 146. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-010`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `2c2c2b02aca43430` (triage: new)  
+- **Finding ID:** `0ecae47ff6c00627` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-010` @ `sample_copy` `0x40117d`:
 
@@ -2847,15 +2847,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 147. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 147. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-067`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `23d216edf2181f1a` (triage: new)  
+- **Finding ID:** `e63adf2bfd2aae3e` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-067` @ `sample_copy` `0x40117d`:
 
@@ -2865,15 +2865,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 148. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 148. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-021`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `3359c59bbabdec7b` (triage: new)  
+- **Finding ID:** `7ce85f2b7c5736e8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-021` @ `sample_copy` `0x40117d`:
 
@@ -2883,15 +2883,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 149. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 149. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-056`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `900e46a8f08bce9a` (triage: new)  
+- **Finding ID:** `8664f5713b34e12f` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-056` @ `sample_copy` `0x40117d`:
 
@@ -2901,15 +2901,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 150. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 150. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-000`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `f600abbcf8dd2ae8` (triage: new)  
+- **Finding ID:** `a9771825ba7fe8bc` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-000` @ `sample_copy` `0x40117d`:
 
@@ -2919,15 +2919,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 151. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 151. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-048`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `cec69462efe2dd30` (triage: new)  
+- **Finding ID:** `7a716327638261d8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-048` @ `sample_copy` `0x40117d`:
 
@@ -2937,15 +2937,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 152. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 152. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-083`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `af5f8baedd316d01` (triage: new)  
+- **Finding ID:** `af62ccdaafbcdc83` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-083` @ `sample_copy` `0x40117d`:
 
@@ -2955,15 +2955,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 153. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 153. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-029`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `7c8c3db7988a22b8` (triage: new)  
+- **Finding ID:** `1fb4b037c5cca820` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-029` @ `sample_copy` `0x40117d`:
 
@@ -2973,15 +2973,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 154. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 154. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-096`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `f4f41792bf18c239` (triage: new)  
+- **Finding ID:** `5559390501c05926` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-096` @ `sample_copy` `0x40117d`:
 
@@ -2991,15 +2991,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 155. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 155. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-052`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `10ba841725921f11` (triage: new)  
+- **Finding ID:** `9d6c938320f7adea` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-052` @ `sample_copy` `0x40117d`:
 
@@ -3009,15 +3009,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 156. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 156. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-050`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ac737f5334cec32e` (triage: new)  
+- **Finding ID:** `6a475f8fbabdeddf` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-050` @ `sample_copy` `0x40117d`:
 
@@ -3027,15 +3027,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 157. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 157. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-003`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `aab387958d036c10` (triage: new)  
+- **Finding ID:** `9a7e606c8363e810` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-003` @ `sample_copy` `0x40117d`:
 
@@ -3045,15 +3045,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 158. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 158. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-082`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `5584ab3991eed4d0` (triage: new)  
+- **Finding ID:** `18cdf45f1e979317` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-082` @ `sample_copy` `0x40117d`:
 
@@ -3063,15 +3063,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 159. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 159. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-002`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4356b12cba515335` (triage: new)  
+- **Finding ID:** `7b9b419105465819` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-002` @ `sample_copy` `0x40117d`:
 
@@ -3081,15 +3081,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 160. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 160. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-014`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `29b9d649b3939623` (triage: new)  
+- **Finding ID:** `769708b555a6f3d3` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-014` @ `sample_copy` `0x40117d`:
 
@@ -3099,15 +3099,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 161. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 161. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-032`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `9d9396618a963fee` (triage: new)  
+- **Finding ID:** `b78cf497950246e5` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-032` @ `sample_copy` `0x40117d`:
 
@@ -3117,15 +3117,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 162. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 162. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-079`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `b525b86eea3d0a25` (triage: new)  
+- **Finding ID:** `b8bec4357908ce02` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-079` @ `sample_copy` `0x40117d`:
 
@@ -3135,15 +3135,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 163. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 163. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-073`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `1e5d2a3b9319961a` (triage: new)  
+- **Finding ID:** `9d71d1b5492f14cf` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-073` @ `sample_copy` `0x40117d`:
 
@@ -3153,15 +3153,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 164. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 164. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-030`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `43ac83d4bbe69e98` (triage: new)  
+- **Finding ID:** `fd210b9f638e71bc` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-030` @ `sample_copy` `0x40117d`:
 
@@ -3171,15 +3171,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 165. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 165. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-078`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `22324bccda6ff62b` (triage: new)  
+- **Finding ID:** `f77ee63555b88a6d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-078` @ `sample_copy` `0x40117d`:
 
@@ -3189,15 +3189,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 166. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 166. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-088`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `149945015af3116c` (triage: new)  
+- **Finding ID:** `a3d8467270ea61bd` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-088` @ `sample_copy` `0x40117d`:
 
@@ -3207,15 +3207,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 167. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 167. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-007`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `a321f0b5e3cf5aec` (triage: new)  
+- **Finding ID:** `1abac41f5f5971a8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-007` @ `sample_copy` `0x40117d`:
 
@@ -3225,15 +3225,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 168. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 168. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-036`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4a8068c4e25ea64e` (triage: new)  
+- **Finding ID:** `4a779f76bffac2d6` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-036` @ `sample_copy` `0x40117d`:
 
@@ -3243,15 +3243,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 169. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 169. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-095`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0d1a5da0ccb79113` (triage: new)  
+- **Finding ID:** `065b6e32143740fe` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-095` @ `sample_copy` `0x40117d`:
 
@@ -3261,15 +3261,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 170. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 170. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-040`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `56f9dbf3b0480e90` (triage: new)  
+- **Finding ID:** `2951b49d85f14f35` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-040` @ `sample_copy` `0x40117d`:
 
@@ -3279,15 +3279,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 171. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 171. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-005`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `457b17619ba02ede` (triage: new)  
+- **Finding ID:** `3db50f94045cbd2c` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-005` @ `sample_copy` `0x40117d`:
 
@@ -3297,15 +3297,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 172. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 172. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-023`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `7520db4ed764957c` (triage: new)  
+- **Finding ID:** `ae2a8687725cd38f` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-023` @ `sample_copy` `0x40117d`:
 
@@ -3315,15 +3315,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 173. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 173. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-019`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `6b6e8262c0782fb1` (triage: new)  
+- **Finding ID:** `efdaee37efb24d7d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-019` @ `sample_copy` `0x40117d`:
 
@@ -3333,15 +3333,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 174. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 174. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-008`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0d00ad436658670b` (triage: new)  
+- **Finding ID:** `a15bef3c0f01c6bd` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-008` @ `sample_copy` `0x40117d`:
 
@@ -3351,15 +3351,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 175. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 175. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-035`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `89c3186f419a73fc` (triage: new)  
+- **Finding ID:** `e2cb30cfff938727` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-035` @ `sample_copy` `0x40117d`:
 
@@ -3369,15 +3369,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 176. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 176. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-046`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `84b8118858115aac` (triage: new)  
+- **Finding ID:** `bfe9fa7ce11b9edd` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-046` @ `sample_copy` `0x40117d`:
 
@@ -3387,15 +3387,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 177. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 177. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-059`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `babd56e6c469a628` (triage: new)  
+- **Finding ID:** `3cb7f1cff91ed152` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-059` @ `sample_copy` `0x40117d`:
 
@@ -3405,15 +3405,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 178. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 178. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-074`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ac6a44e66eb2fd44` (triage: new)  
+- **Finding ID:** `2bcc5cf0373ba962` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-074` @ `sample_copy` `0x40117d`:
 
@@ -3423,15 +3423,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 179. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 179. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-066`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `33d940a5e55f616c` (triage: new)  
+- **Finding ID:** `5fd46a06a649d857` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-066` @ `sample_copy` `0x40117d`:
 
@@ -3441,15 +3441,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 180. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 180. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-041`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8fff7f61e097ee45` (triage: new)  
+- **Finding ID:** `52452bd8923941b8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-041` @ `sample_copy` `0x40117d`:
 
@@ -3459,15 +3459,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 181. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 181. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-031`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `2ffa8e609c76ef96` (triage: new)  
+- **Finding ID:** `6f9c7ebaae290e91` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-031` @ `sample_copy` `0x40117d`:
 
@@ -3477,15 +3477,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 182. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 182. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-028`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `7dabd88f988ae159` (triage: new)  
+- **Finding ID:** `70985f2dc7fc9b5c` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-028` @ `sample_copy` `0x40117d`:
 
@@ -3495,15 +3495,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 183. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 183. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-087`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `f9e757ce9cf9c615` (triage: new)  
+- **Finding ID:** `d203dfa5e48b5e96` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-087` @ `sample_copy` `0x40117d`:
 
@@ -3513,15 +3513,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 184. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 184. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-065`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `2d94309dfc2b7a35` (triage: new)  
+- **Finding ID:** `2d0339d70bab385d` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-065` @ `sample_copy` `0x40117d`:
 
@@ -3531,15 +3531,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 185. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 185. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-044`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4cff412a2ee0b0f1` (triage: new)  
+- **Finding ID:** `3c5ff084f4c7bc03` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-044` @ `sample_copy` `0x40117d`:
 
@@ -3549,15 +3549,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 186. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 186. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-055`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `4ed77502aa72bd16` (triage: new)  
+- **Finding ID:** `ef812d7fae314fe7` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-055` @ `sample_copy` `0x40117d`:
 
@@ -3567,15 +3567,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 187. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 187. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-033`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `49fd448428a92d2c` (triage: new)  
+- **Finding ID:** `8461735b90acf5c6` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-033` @ `sample_copy` `0x40117d`:
 
@@ -3585,15 +3585,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 188. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 188. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-057`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `77b9fbe00acf7114` (triage: new)  
+- **Finding ID:** `a90380bc94b37215` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-057` @ `sample_copy` `0x40117d`:
 
@@ -3603,15 +3603,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 189. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 189. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-025`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `ae6a21a5df02a5fb` (triage: new)  
+- **Finding ID:** `f266f0d21ed8b5fe` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-025` @ `sample_copy` `0x40117d`:
 
@@ -3621,15 +3621,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 190. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 190. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-081`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `f0b15ba5be84fa30` (triage: new)  
+- **Finding ID:** `a9a70a708b44f841` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-081` @ `sample_copy` `0x40117d`:
 
@@ -3639,15 +3639,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 191. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 191. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-020`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0b53aa9af28bd1aa` (triage: new)  
+- **Finding ID:** `e97aafef15703ac2` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-020` @ `sample_copy` `0x40117d`:
 
@@ -3657,15 +3657,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 192. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 192. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-068`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `5ded40f5f3bddccf` (triage: new)  
+- **Finding ID:** `e1e69767587262bf` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-068` @ `sample_copy` `0x40117d`:
 
@@ -3675,15 +3675,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 193. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 193. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-054`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `69f4b670d9b36835` (triage: new)  
+- **Finding ID:** `47bb990b95fd51b1` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-054` @ `sample_copy` `0x40117d`:
 
@@ -3693,15 +3693,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 194. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 194. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-017`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `02e82c72a32336bf` (triage: new)  
+- **Finding ID:** `99f627906aad1575` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-017` @ `sample_copy` `0x40117d`:
 
@@ -3711,15 +3711,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 195. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 195. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-062`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `8a01aec38679c819` (triage: new)  
+- **Finding ID:** `531538ebdc28f3a8` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-062` @ `sample_copy` `0x40117d`:
 
@@ -3729,15 +3729,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 196. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 196. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-094`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `da4b3e884cc26901` (triage: new)  
+- **Finding ID:** `87b4b6d44af10fd5` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-094` @ `sample_copy` `0x40117d`:
 
@@ -3747,15 +3747,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 197. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 197. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-063`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `89931e5df6ac79aa` (triage: new)  
+- **Finding ID:** `dd5b67bf714ae7c4` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-063` @ `sample_copy` `0x40117d`:
 
@@ -3765,15 +3765,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 198. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 198. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-093`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `6c5fa0bfbefe55a3` (triage: new)  
+- **Finding ID:** `1ddaae310363a172` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-093` @ `sample_copy` `0x40117d`:
 
@@ -3783,15 +3783,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 199. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 199. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-080`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `dd6b482bd5a3e9f2` (triage: new)  
+- **Finding ID:** `8bcbc8c1e5056b70` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-080` @ `sample_copy` `0x40117d`:
 
@@ -3801,15 +3801,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 200. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 200. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-039`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `0ea52bc36dca8f1e` (triage: new)  
+- **Finding ID:** `be6c49d781e604ae` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-039` @ `sample_copy` `0x40117d`:
 
@@ -3819,15 +3819,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 201. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 201. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-013`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `120c9ecafe645981` (triage: new)  
+- **Finding ID:** `357d0548b162f36a` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-013` @ `sample_copy` `0x40117d`:
 
@@ -3837,15 +3837,15 @@ call 0x401050  <strcpy>
 
 **Remediation:** Use bounded operations (strlcpy/snprintf), validate lengths, and enable FORTIFY_SOURCE.
 
-### 202. [HIGH] Call to unsafe function strcpy() in sample_copy
+### 202. [HIGH] Review call to strcpy() in sample_copy
 
 - **Class:** buffer_overflow  
 - **Confidence:** 80%  
 - **Component:** `samples/sample-corpus/bin/probe-001`  
 - **Rule:** `unsafe-api`  
-- **Finding ID:** `54203d39a14dba75` (triage: new)  
+- **Finding ID:** `9b07ccf737aa7fed` (triage: new)  
 
-strcpy: unbounded copy into fixed buffer.
+strcpy: unbounded string copy; verify destination capacity. This rule identifies API use; it does not establish argument bounds, format control, runtime reachability or exploitability.
 
 Evidence — `samples/sample-corpus/bin/probe-001` @ `sample_copy` `0x40117d`:
 
